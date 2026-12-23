@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hakimimohammadyounes27-netizen.github.io/hakimi-online/sitemap.xml
+Sitemap: https://hakimionline.online/sitemap.xml
