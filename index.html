@@ -293,6 +293,17 @@ h1{font-size:clamp(40px,6vw,72px);line-height:1.35}
 h2{font-size:clamp(32px,4.4vw,52px)}
 .sv h3{font-size:22px}.wc h3,.step h3{font-size:20px}.btn{font-size:18px}.btn.sm{font-size:15.5px}.ey{font-size:15px}
 .sv p,.wc p,.step p{font-size:16px}
+.nav a{white-space:nowrap}
+html[lang=en] h1{font-size:clamp(36px,5vw,62px);line-height:1.2}
+html[lang=en] .nav a{padding:8px 9px;font-size:14.5px}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;flex:none}
+.lang button{all:unset;cursor:pointer;padding:5px 10px;border-radius:9px;font:700 13.5px Vazirmatn,sans-serif;color:#fff;opacity:.85}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep);opacity:1}
+.lang button:focus-visible{outline:2px solid var(--or)}
+html[lang=en] body{font-family:Vazirmatn,system-ui,sans-serif}
+html[lang=en] .sv .enn{display:none}
+@media (max-width:920px){.lang{margin-inline-start:auto}.burger{margin-inline-start:6px}}
+@media (max-width:600px){.top .wrap{gap:8px}.brand small{display:none}.brand b{font-size:15px!important}.brand .mk{width:36px!important;height:36px!important}.lang button{padding:5px 7px;font-size:12.5px}.burger{width:38px;height:38px}}
 @media (max-width:1100px){.top .soc{display:none}.why,.pays{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:920px){
   .nav{display:none}.top .cta{display:none}.burger{display:grid}
@@ -324,20 +335,21 @@ h2{font-size:clamp(32px,4.4vw,52px)}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="حکیمی آنلاین">
       <span class="mk" id="logoMark"></span>
-      <span><b>HAKIMI <span>ONLINE</span></b><small id="brandFa">حکیمی آنلاین</small></span>
+      <span><b>HAKIMI <span>ONLINE</span></b><small id="brandFa" data-t="brandFa">حکیمی آنلاین</small></span>
     </a>
     <ul class="nav" id="nav">
-      <li><a href="#services">خدمات</a></li>
-      <li><a href="#youtube">درآمد یوتیوب</a></li>
-      <li><a href="#prices">قیمت VPN</a></li>
-      <li><a href="#about">درباره ما</a></li>
-      <li><a href="#order">نحوه سفارش</a></li>
-      <li><a href="#faq">سؤال‌ها</a></li>
-      <li><a href="#contact">تماس</a></li>
+      <li><a href="#services" data-t="nServices">خدمات</a></li>
+      <li><a href="#youtube" data-t="nYt">درآمد یوتیوب</a></li>
+      <li><a href="#prices" data-t="nVpn">قیمت VPN</a></li>
+      <li><a href="#about" data-t="nAbout">درباره ما</a></li>
+      <li><a href="#order" data-t="nOrder">نحوه سفارش</a></li>
+      <li><a href="#faq" data-t="nFaq">سؤال‌ها</a></li>
+      <li><a href="#contact" data-t="nContact">تماس</a></li>
     </ul>
     <div class="soc" data-soc></div>
-    <a class="btn or sm cta" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" data-s="whatsapp"></svg>سفارش</a>
-    <button class="burger" id="burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="nav"><i></i></button>
+    <a class="btn or sm cta" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" data-s="whatsapp"></svg><span data-t="order">سفارش</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="fa" lang="fa">دری</button><button type="button" data-l="ps" lang="ps">پښتو</button><button type="button" data-l="en" lang="en">EN</button></div>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
   </div>
 </header>
 
@@ -356,16 +368,16 @@ h2{font-size:clamp(32px,4.4vw,52px)}
     </div>
     <div class="art rvl" aria-hidden="true">
       <div class="ring"></div><div class="blob"></div><div class="logo-big" id="logoBig"></div>
-      <div class="fl a"><i><svg viewBox="0 0 24 24" data-s="tiktok"></svg></i><span>تیک‌تاک<small>اکانت پروفشنال و لایف</small></span></div>
-      <div class="fl b"><i><svg viewBox="0 0 24 24" class="ic" data-i="game"></svg></i><span>یوسی پابجی<small>PUBG UC</small></span></div>
-      <div class="fl c"><i><svg viewBox="0 0 24 24" data-s="youtube"></svg></i><span>درآمد یوتیوب<small>کمک در دریافت</small></span></div>
+      <div class="fl a"><i><svg viewBox="0 0 24 24" data-s="tiktok"></svg></i><span><span data-t="fTk">تیک‌تاک</span><small data-t="fTk2">اکانت پروفشنال و لایف</small></span></div>
+      <div class="fl b"><i><svg viewBox="0 0 24 24" class="ic" data-i="game"></svg></i><span><span data-t="fUc">یوسی پابجی</span><small>PUBG UC</small></span></div>
+      <div class="fl c"><i><svg viewBox="0 0 24 24" data-s="youtube"></svg></i><span><span data-t="fYt">درآمد یوتیوب</span><small data-t="fYt2">کمک در دریافت</small></span></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="featured" style="padding-top:20px">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">پیشنهادهای ویژه</span><h2>خدمات <em>محبوب</em></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eyFeat">پیشنهادهای ویژه</span><h2 data-t="hFeat">خدمات محبوب</h2></div>
     <div class="grid" id="featGrid"></div>
   </div>
 </section>
@@ -379,14 +391,14 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 
 <section class="sec" id="services" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">فهرست کامل</span><h2>همه <em>خدمات</em> ما</h2><p>روی دکمه سفارش هر خدمت بزنید؛ واتس‌اپ با پیام آماده باز می‌شود.</p></div>
-    <div class="tabs" id="tabs" role="group" aria-label="دسته‌بندی خدمات"></div>
+    <div class="hd rvl"><span class="ey" data-t="eyAll">فهرست کامل</span><h2 data-t="hAll">همه خدمات ما</h2><p data-t="pAll">روی دکمه سفارش هر خدمت بزنید؛ واتس‌اپ با پیام آماده باز می‌شود.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="gridEmpty" hidden>در این دسته فعلاً خدمتی نیست.</p>
+    <p class="empty" id="gridEmpty" hidden data-t="empty">در این دسته فعلاً خدمتی نیست.</p>
   </div>
 </section>
 
-<section class="wrap rvl" aria-label="درآمد یوتیوب">
+<section class="wrap rvl" aria-label="YouTube">
   <div class="ban">
     <div class="yi"><svg viewBox="0 0 24 24" data-s="youtube"></svg></div>
     <div><h3 id="ybTitle"></h3><p id="ybText"></p></div>
@@ -418,7 +430,7 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 
 <section class="sec" id="why" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">مزایا</span><h2 id="wTitle"></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eyWhy">مزایا</span><h2 id="wTitle"></h2></div>
     <div class="why" id="whyGrid"></div>
   </div>
 </section>
@@ -434,35 +446,35 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 
 <section class="sec" id="payments" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">پرداخت</span><h2 id="pTitle"></h2><p id="pLead"></p></div>
+    <div class="hd rvl"><span class="ey" data-t="eyPay">پرداخت</span><h2 id="pTitle"></h2><p id="pLead"></p></div>
     <div class="pays" id="payGrid"></div>
   </div>
 </section>
 
 <section class="sec" id="order" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">۴ قدم ساده</span><h2 id="sTitle"></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eySteps">۴ قدم ساده</span><h2 id="sTitle"></h2></div>
     <div class="steps" id="stepGrid"></div>
   </div>
 </section>
 
 <section class="sec" id="trust" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">اعتماد</span><h2 id="tTitle"></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eyTrust">اعتماد</span><h2 id="tTitle"></h2></div>
     <div class="trust" id="trustGrid"></div>
   </div>
 </section>
 
 <section class="sec" id="reviews" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">نظرات</span><h2 id="rvTitle"></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eyRev">نظرات</span><h2 id="rvTitle"></h2></div>
     <div id="revWrap"></div>
   </div>
 </section>
 
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap">
-    <div class="hd rvl"><span class="ey">سؤال‌ها</span><h2 id="fTitle"></h2></div>
+    <div class="hd rvl"><span class="ey" data-t="eyFaq">سؤال‌ها</span><h2 id="fTitle"></h2></div>
     <div class="faq rvl" id="faqList"></div>
   </div>
 </section>
@@ -471,7 +483,7 @@ h2{font-size:clamp(32px,4.4vw,52px)}
   <div class="wrap">
     <div class="ct rvl">
       <div><h2 id="cTitle"></h2><p id="cText"></p><div class="soc" data-soc data-big></div><div class="cinfo" id="cInfo"></div></div>
-      <a class="wa" data-wa target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" data-s="whatsapp"></svg></i><div><b>واتس‌اپ</b><span class="en" id="cWa"></span></div></a>
+      <a class="wa" data-wa target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" data-s="whatsapp"></svg></i><div><b data-t="wa">واتس‌اپ</b><span class="en" id="cWa"></span></div></a>
     </div>
   </div>
 </section>
@@ -479,22 +491,32 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 
 <footer>
   <div class="wrap">
-    <div><a class="brand" href="#home"><span class="mk" id="logoFoot"></span><span><b>HAKIMI <span>ONLINE</span></b><small>حکیمی آنلاین</small></span></a><p id="fSlogan"></p></div>
+    <div><a class="brand" href="#home"><span class="mk" id="logoFoot"></span><span><b>HAKIMI <span>ONLINE</span></b><small data-t="brandFa">حکیمی آنلاین</small></span></a><p id="fSlogan"></p></div>
     <div class="soc" data-soc></div>
-    <div class="copy"><span>© <span id="yr"></span> حکیمی آنلاین — HAKIMI ONLINE</span><span id="fCity"></span></div>
+    <div class="copy"><span>© <span id="yr"></span> HAKIMI ONLINE</span><span id="fCity"></span></div>
   </div>
 </footer>
 
-<a class="fab" data-wa target="_blank" rel="noopener" aria-label="واتس‌اپ"><svg viewBox="0 0 24 24" data-s="whatsapp"></svg></a>
+<a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" data-s="whatsapp"></svg></a>
 
 <script>
 (async()=>{
+const U={"brandFa": ["حکیمی آنلاین", "حکیمي آنلاین", "Hakimi Online"], "nServices": ["خدمات", "خدمات", "Services"], "nYt": ["درآمد یوتیوب", "د یوټیوب عاید", "YouTube earnings"], "nVpn": ["قیمت VPN", "د VPN بیې", "VPN prices"], "nAbout": ["درباره ما", "زموږ په اړه", "About"], "nOrder": ["نحوه سفارش", "د فرمایش طریقه", "How to order"], "nFaq": ["سؤال‌ها", "پوښتنې", "FAQ"], "nContact": ["تماس", "اړیکه", "Contact"], "order": ["سفارش", "فرمایش", "Order"], "fTk": ["تیک‌تاک", "ټیک‌ټاک", "TikTok"], "fTk2": ["اکانت پروفشنال و لایف", "مسلکي اکاونټ او لایف", "Pro account & LIVE"], "fUc": ["یوسی پابجی", "پبجي یوسي", "PUBG UC"], "fYt": ["درآمد یوتیوب", "د یوټیوب عاید", "YouTube earnings"], "fYt2": ["کمک در دریافت", "په ترلاسه کولو کې مرسته", "Help receiving"], "eyFeat": ["پیشنهادهای ویژه", "ځانګړي وړاندیزونه", "Featured"], "hFeat": ["خدمات محبوب", "مشهور خدمات", "Popular services"], "eyAll": ["فهرست کامل", "بشپړ لېست", "Full list"], "hAll": ["همه خدمات ما", "زموږ ټول خدمات", "All our services"], "pAll": ["روی دکمه سفارش هر خدمت بزنید؛ واتس‌اپ با پیام آماده باز می‌شود.", "د هر خدمت د فرمایش تڼۍ کېکاږئ؛ واټساپ له چمتو پیغام سره پرانیستل کېږي.", "Tap order on any service; WhatsApp opens with a ready message."], "empty": ["در این دسته فعلاً خدمتی نیست.", "په دې برخه کې اوس مهال خدمت نشته.", "No services in this category yet."], "eyWhy": ["مزایا", "ګټې", "Benefits"], "eyPay": ["پرداخت", "تادیه", "Payment"], "eySteps": ["۴ قدم ساده", "۴ اسانه ګامونه", "4 simple steps"], "eyTrust": ["اعتماد", "باور", "Trust"], "eyRev": ["نظرات", "نظرونه", "Reviews"], "eyFaq": ["سؤال‌ها", "پوښتنې", "Questions"], "wa": ["واتس‌اپ", "واټساپ", "WhatsApp"], "loadErr": ["در بارگذاری معلومات مشکلی پیش آمد. لطفاً صفحه را دوباره باز کنید.", "د معلوماتو په بارولو کې ستونزه راغله. مهرباني وکړئ پاڼه بیا پرانیزئ.", "Could not load the content. Please reload the page."], "hello": ["سلام حکیمی آنلاین", "سلام حکیمي آنلاین", "Hello Hakimi Online"], "special": ["ویژه", "ځانګړی", "Featured"], "avail": ["موجود", "شته", "Available"], "unavail": ["فعلاً موجود نیست", "اوس مهال نشته", "Not available now"], "more": ["معلومات بیشتر", "نور معلومات", "More details"], "price": ["قیمت", "بیه", "Price"], "ask": ["در واتس‌اپ بپرسید", "په واټساپ کې وپوښتئ", "Ask on WhatsApp"], "all": ["همه خدمات", "ټول خدمات", "All services"], "best": ["پرفروش‌ترین", "تر ټولو پلورل شوی", "Best seller"], "sendRev": ["فرستادن نظر", "نظر لېږل", "Send a review"], "revMsg": ["سلام حکیمی آنلاین، نظر من درباره خدمات شما:", "سلام حکیمي آنلاین، ستاسو د خدماتو په اړه زما نظر:", "Hello Hakimi Online, my review of your services:"], "tel": ["تلفن: ", "تلیفون: ", "Phone: "], "mail": ["ایمیل: ", "بریښنالیک: ", "Email: "], "menu": ["منو", "مینو", "Menu"]};
+const LANGS={fa:{file:'data.json',dir:'rtl',html:'fa-AF'},ps:{file:'data.ps.json',dir:'rtl',html:'ps'},en:{file:'data.en.json',dir:'ltr',html:'en'}};
+let LG=new URLSearchParams(location.search).get('lang');
+if(!LANGS[LG]){try{LG=localStorage.getItem('hk_lang')}catch(e){}}
+if(!LANGS[LG])LG='fa';
+const LI={fa:0,ps:1,en:2}[LG];
+const t=k=>(U[k]||[k])[LI];
+document.documentElement.lang=LANGS[LG].html;document.documentElement.dir=LANGS[LG].dir;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll('.lang button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===LG);b.onclick=()=>{try{localStorage.setItem('hk_lang',b.dataset.l)}catch(e){};const u=new URL(location.href);u.searchParams.set('lang',b.dataset.l);location.href=u.pathname+u.search}});
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=n=>`<svg viewBox="0 0 24 24" class="ic">${HK_ICONS[n]||HK_ICONS.check}</svg>`;
 const S=n=>`<svg viewBox="0 0 24 24">${HK_SOCIAL[n]||''}</svg>`;
 let D;
-try{const r=await fetch('data.json?v='+Date.now(),{cache:'no-store'});D=await r.json()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px;text-align:center">در بارگذاری معلومات مشکلی پیش آمد. لطفاً صفحه را دوباره باز کنید.</p>');return}
+try{const r=await fetch(LANGS[LG].file+'?v='+Date.now(),{cache:'no-store'});D=await r.json()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px;text-align:center">'+t('loadErr')+'</p>');return}
 const C=D.contact||{};
 const wa=msg=>`https://wa.me/${encodeURIComponent(C.whatsapp||'')}${msg?'?text='+encodeURIComponent(msg):''}`;
 const txt=(id,v)=>{const e=$('#'+id);if(e)e.textContent=v??''};
@@ -504,7 +526,7 @@ const logo=D.brand&&D.brand.logoImage?`<img src="${esc(D.brand.logoImage)}" alt=
 ['#logoMark','#logoBig','#logoFoot'].forEach(s=>$(s).innerHTML=logo);
 $$('svg[data-s]').forEach(e=>e.innerHTML=HK_SOCIAL[e.dataset.s]||'');
 $$('svg[data-i]').forEach(e=>e.innerHTML=HK_ICONS[e.dataset.i]||'');
-$$('[data-wa]').forEach(a=>a.href=wa('سلام حکیمی آنلاین'));
+$$('[data-wa]').forEach(a=>a.href=wa(t('hello')));
 
 /* socials */
 const socs=(D.socials||[]).filter(s=>s.enabled&&s.url);
@@ -521,17 +543,17 @@ const all=(D.services||[]);
 const card=s=>{
   const on=s.available!==false;
   return `<article class="sv">
-  <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">ویژه</span>':''}<span class="st${on?'':' off'}">${on?'موجود':'فعلاً موجود نیست'}</span></div>
+  <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
   <div class="bd"><h3>${esc(s.title)}</h3>${s.en?`<div class="enn">${esc(s.en)}</div>`:''}<p>${esc(s.short)}</p>
-  ${s.details?`<details><summary>معلومات بیشتر</summary><p>${esc(s.details)}</p></details>`:''}
-  <div class="row"><div class="pr">قیمت<b>${s.price?esc(s.price):'در واتس‌اپ بپرسید'}</b></div>
-  <a class="btn or sm" href="${wa((C.orderMessage||'')+s.title)}" target="_blank" rel="noopener"${on?'':' aria-disabled="true" style="opacity:.55"'}>${S('whatsapp').replace('<svg','<svg style="width:18px;height:18px"')}سفارش</a></div></div></article>`};
+  ${s.details?`<details><summary>${t('more')}</summary><p>${esc(s.details)}</p></details>`:''}
+  <div class="row"><div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>
+  <a class="btn or sm" href="${wa((C.orderMessage||'')+s.title)}" target="_blank" rel="noopener"${on?'':' aria-disabled="true" style="opacity:.55"'}>${S('whatsapp').replace('<svg','<svg style="width:18px;height:18px"')}${t('order')}</a></div></div></article>`};
 const visible=all.filter(s=>!s.hidden);
 $('#featGrid').innerHTML=visible.filter(s=>s.featured).map(card).join('');
 if(!visible.some(s=>s.featured))$('#featured').hidden=true;
 const cats=(D.categories||[]).filter(c=>visible.some(s=>s.category===c.id));
 let cur='all';
-const tabs=[{id:'all',name:'همه خدمات',icon:'star'},...cats];
+const tabs=[{id:'all',name:t('all'),icon:'star'},...cats];
 $('#tabs').innerHTML=tabs.map(c=>`<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id===cur}">${I(c.icon||'check')}${esc(c.name)}</button>`).join('');
 const drawGrid=()=>{const list=visible.filter(s=>cur==='all'||s.category===cur);$('#grid').innerHTML=list.map(card).join('');$('#gridEmpty').hidden=list.length>0};
 drawGrid();
@@ -550,7 +572,7 @@ txt('ybTitle',Y.bannerTitle);txt('ybText',Y.bannerText);$('#ybBtn').textContent=
 
 /* vpn */
 const V=D.vpn||{};txt('vTitle',V.title);txt('vLead',V.lead);
-$('#plans').innerHTML=(V.plans||[]).map(p=>`<div class="plan${p.best?' best':''}">${p.best?'<span class="fl2">پرفروش‌ترین</span>':''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b><small>${esc(V.currency)}</small></div><ul>${(p.features||[]).map(f=>`<li>${I('check')}${esc(f)}</li>`).join('')}</ul><a class="btn ${p.best?'or':'out'} full" href="${wa((C.orderMessage||'')+'VPN '+p.name)}" target="_blank" rel="noopener">سفارش</a></div>`).join('');
+$('#plans').innerHTML=(V.plans||[]).map(p=>`<div class="plan${p.best?' best':''}">${p.best?'<span class="fl2">'+t('best')+'</span>':''}<h3>${esc(p.name)}</h3><div class="amt"><b>${esc(p.price)}</b><small>${esc(V.currency)}</small></div><ul>${(p.features||[]).map(f=>`<li>${I('check')}${esc(f)}</li>`).join('')}</ul><a class="btn ${p.best?'or':'out'} full" href="${wa((C.orderMessage||'')+'VPN '+p.name)}" target="_blank" rel="noopener">${t('order')}</a></div>`).join('');
 if(!(V.plans||[]).length)$('#prices').hidden=true;
 
 /* why */
@@ -568,7 +590,7 @@ $('#payGrid').innerHTML=(P.items||[]).filter(p=>!p.hidden).map(p=>`<div class="p
 
 /* steps */
 const ST=D.steps||{};txt('sTitle',ST.title);
-const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fa=n=>LG==='en'?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('#stepGrid').innerHTML=(ST.items||[]).map((s,i)=>`<div class="step"><div class="n">${fa(i+1)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
 
 /* trust */
@@ -578,7 +600,7 @@ $('#trustGrid').innerHTML=(T.items||[]).map(t=>`<div class="tr">${I('check')}${e
 /* reviews (real ones only, added by the owner) */
 const RV=D.reviews||{};txt('rvTitle',RV.title);
 const rl=(RV.items||[]).filter(r=>r.text);
-$('#revWrap').innerHTML=rl.length?`<div class="revs">${rl.map(r=>`<div class="rv"><p>«${esc(r.text)}»</p><b>${esc(r.name)}</b></div>`).join('')}</div>`:`<div class="rev-empty"><p style="margin:0">${esc(RV.empty)}</p><a class="btn or sm" href="${wa('سلام حکیمی آنلاین، نظر من درباره خدمات شما:')}" target="_blank" rel="noopener">فرستادن نظر</a></div>`;
+$('#revWrap').innerHTML=rl.length?`<div class="revs">${rl.map(r=>`<div class="rv"><p>«${esc(r.text)}»</p><b>${esc(r.name)}</b></div>`).join('')}</div>`:`<div class="rev-empty"><p style="margin:0">${esc(RV.empty)}</p><a class="btn or sm" href="${wa(t('revMsg'))}" target="_blank" rel="noopener">${t('sendRev')}</a></div>`;
 
 /* faq */
 const F=D.faq||{};txt('fTitle',F.title);
@@ -586,7 +608,7 @@ $('#faqList').innerHTML=(F.items||[]).map((f,i)=>`<details${i?'':' open'}><summa
 
 /* contact + footer */
 const CS=D.contactSection||{};txt('cTitle',CS.title);txt('cText',CS.text);txt('cWa',C.whatsappDisplay);
-$('#cInfo').innerHTML=[C.hours,C.city,C.phone&&('تلفن: '+C.phone),C.email&&('ایمیل: '+C.email)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+$('#cInfo').innerHTML=[C.hours,C.city,C.phone&&(t('tel')+C.phone),C.email&&(t('mail')+C.email)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
 txt('fSlogan',(D.brand||{}).slogan);txt('fCity',C.city);txt('yr',new Date().getFullYear());
 
 /* nav + reveal */
