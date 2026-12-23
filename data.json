@@ -99,6 +99,11 @@
       "id": "extra",
       "name": "خدمات دیگر",
       "icon": "plus"
+    },
+    {
+      "id": "courses",
+      "name": "کورس‌های آموزشی",
+      "icon": "star"
     }
   ],
   "services": [
@@ -387,6 +392,45 @@
       "available": true,
       "featured": false,
       "image": ""
+    },
+    {
+      "id": "course-facebook",
+      "category": "courses",
+      "icon": "facebook",
+      "title": "کورس آموزش فیسبوک",
+      "en": "Facebook Course",
+      "short": "یاد بگیرید پیج فیسبوک را درست بسازید، مدیریت کنید و بزرگ کنید.",
+      "details": "آموزش قدم‌به‌قدم ساخت و مدیریت پیج، پست‌گذاری و رشد مخاطب. برای زمان، شیوه و قیمت کورس در واتس‌اپ پیام بدهید.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "course-tiktok",
+      "category": "courses",
+      "icon": "tiktok",
+      "title": "کورس آموزش تیک‌تاک",
+      "en": "TikTok Course",
+      "short": "از ساخت اکانت تا ساخت ویدیو و لایف؛ تیک‌تاک را حرفه‌ای یاد بگیرید.",
+      "details": "آموزش تنظیم اکانت، ساخت محتوا، لایف و رشد فالوور. برای زمان، شیوه و قیمت کورس در واتس‌اپ پیام بدهید.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "course-monetize",
+      "category": "courses",
+      "icon": "wallet",
+      "title": "کورس مونتایز و درآمدزایی",
+      "en": "Monetization Course",
+      "short": "یاد بگیرید چطور از فیسبوک، تیک‌تاک و یوتیوب درآمد داشته باشید.",
+      "details": "آموزش شرایط درآمدزایی هر پلتفرم، فعال‌سازی مونتایز و راه‌های دریافت درآمد. برای زمان، شیوه و قیمت کورس در واتس‌اپ پیام بدهید.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
     }
   ],
   "vpn": {
@@ -413,6 +457,16 @@
           "۴۷ افغانی صرفه‌جویی"
         ],
         "best": true
+      },
+      {
+        "name": "شش ماهه",
+        "price": "۴۹۹",
+        "features": [
+          "شش ماه انترنت آزاد",
+          "یک دستگاه",
+          "۹۵ افغانی صرفه‌جویی"
+        ],
+        "best": false
       },
       {
         "name": "یک ساله",
