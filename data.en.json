@@ -117,8 +117,8 @@
       "details": "Professional TikTok account setup, US, Germany, London or Japan region, LIVE enabled, guidance for activating monetization, plus full settings and account troubleshooting.",
       "price": "299 AFN",
       "available": true,
-      "featured": false,
-      "image": ""
+      "featured": true,
+      "image": "img/tiktok-pro.avif"
     },
     {
       "id": "tiktok-live",
