@@ -117,8 +117,8 @@
       "details": "د ټیک‌ټاک مسلکي اکاونټ جوړول، د امریکا، جرمني، لندن یا جاپان ریجن، د لایف (LIVE) پرانیستل، د عاید (Monetization) فعالولو لارښوونه، او د اکاونټ بشپړ تنظیمات او ستونزو حل.",
       "price": "۲۹۹ افغانۍ",
       "available": true,
-      "featured": false,
-      "image": ""
+      "featured": true,
+      "image": "img/tiktok-pro.avif"
     },
     {
       "id": "tiktok-live",
