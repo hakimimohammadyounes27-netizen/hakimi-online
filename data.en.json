@@ -455,7 +455,7 @@
     "name": "1 month",
     "price": "99",
     "features": [
-     "One month of free internet",
+     "1-month VPN package",
      "One device",
      "WhatsApp support"
     ],
@@ -465,7 +465,7 @@
     "name": "3 months",
     "price": "250",
     "features": [
-     "Three months of free internet",
+     "3-month VPN package",
      "One device",
      "Save 47 AFN"
     ],
@@ -475,7 +475,7 @@
     "name": "6 months",
     "price": "499",
     "features": [
-     "Six months of free internet",
+     "6-month VPN package",
      "One device",
      "Save 95 AFN"
     ],
@@ -485,7 +485,7 @@
     "name": "1 year",
     "price": "699",
     "features": [
-     "One year of free internet",
+     "1-year VPN package",
      "One device",
      "Save 489 AFN"
     ],
