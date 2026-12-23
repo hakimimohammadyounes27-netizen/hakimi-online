@@ -541,7 +541,7 @@ $$('[data-wa]').forEach(a=>a.href=wa(t('hello')));
 
 /* socials */
 const socs=(D.socials||[]).filter(s=>s.enabled&&s.url);
-$$('[data-soc]').forEach(box=>box.innerHTML=socs.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}" title="${esc(s.name)}${s.username?' — '+esc(s.username):''}">${S(s.id)}</a>`).join(''));
+$$('[data-soc]').forEach(box=>box.innerHTML=socs.map(s=>`<a href="${esc(/wa\.me\//.test(s.url)?wa(t('hello')):s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}" title="${esc(s.name)}${s.username?' — '+esc(s.username):''}">${S(s.id)}</a>`).join(''));
 
 /* hero */
 const H=D.hero||{};
