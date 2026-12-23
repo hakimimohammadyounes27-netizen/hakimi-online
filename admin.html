@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مدیریت حکیمی آنلاین</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="icons.js"></script>
+<style>
+:root{--em:#00A86B;--deep:#087F5B;--or:#F97316;--bg:#F5FAF7;--ink:#123C32;--soft:#4b6b61;--line:#dcebe4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif}
+header{background:linear-gradient(135deg,#0b9a68,#087F5B);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .mk{width:38px;height:38px;border-radius:12px;overflow:hidden}
+header b{font-size:18px}
+header .sp{flex:1}
+button,.b{font:700 14px Vazirmatn,sans-serif;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--deep);border:1px solid var(--line)}
+button.or{background:var(--or);color:#fff;border-color:var(--or)}
+button.gr{background:var(--em);color:#fff;border-color:var(--em)}
+button.rd{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+button.sm{padding:4px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button[aria-pressed=true]{background:var(--em);color:#fff;border-color:var(--em)}
+label.f{display:block;margin:0 0 12px}
+label.f>span{display:block;font-weight:700;font-size:13.5px;color:var(--soft);margin-bottom:4px}
+input[type=text],input[type=password],textarea,select{width:100%;font:15px Vazirmatn,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--em);border-color:var(--em)}
+.chk{display:inline-flex;gap:8px;align-items:center;margin:0 0 12px 18px;font-weight:700}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fbfdfc}
+.item>.ih{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.item>.ih b{flex:1;font-size:15.5px}
+.item.closed>.ib{display:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.icsel{display:flex;gap:8px;align-items:center}
+.icsel svg{width:28px;height:28px;flex:none;color:var(--deep);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;display:none;z-index:9}
+.help{color:var(--soft);font-size:14px}
+.help code{background:#eef6f2;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+fieldset{border:1px dashed var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+legend{font-weight:800;color:var(--deep);padding:0 6px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span class="mk" id="mk"></span><b>مدیریت حکیمی آنلاین</b><span class="sp"></span>
+<a class="b" href="./" target="_blank">دیدن سایت</a>
+<button class="or" id="save" disabled>ذخیره و انتشار</button>
+<button id="logout" hidden>خروج</button></header>
+<main>
+<div class="card" id="login">
+  <h2 style="margin-top:0">ورود</h2>
+  <p class="help">برای ورود، یک «توکن گیت‌هاب» لازم است. فقط یک بار آن را می‌سازید:</p>
+  <ol class="help">
+    <li>در گیت‌هاب بروید به: <code>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</code></li>
+    <li>در «Repository access» فقط مخزن <code>hakimi-online</code> را انتخاب کنید.</li>
+    <li>در «Permissions» بخش <code>Contents</code> را روی <code>Read and write</code> بگذارید و توکن را بسازید.</li>
+    <li>توکن را این‌جا بچسبانید. توکن فقط در همین مرورگر و تا بستن صفحه نگه داشته می‌شود و هیچ‌جای سایت ذخیره نمی‌شود.</li>
+  </ol>
+  <label class="f"><span>توکن گیت‌هاب</span><input type="password" id="tok" autocomplete="off" dir="ltr"></label>
+  <button class="gr" id="go">ورود</button> <span id="lerr" style="color:#b91c1c"></span>
+</div>
+<div id="app" hidden>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="panel"></div>
+  <p class="help">پیام‌ها و سفارش‌های مشتریان مستقیم به واتس‌اپ شما می‌آیند. بعد از «ذخیره و انتشار»، تغییرات معمولاً تا ۱ دقیقه در سایت دیده می‌شوند.</p>
+</div>
+</main>
+<div class="msg" id="msg"></div>
+<script>
+const OWNER='hakimimohammadyounes27-netizen',REPO='hakimi-online',FILE='data.json',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const $=s=>document.querySelector(s);
+$('#mk').innerHTML=HK_LOGO;
+let TOK='',D=null,SHA='',tab='services',dirty=false;
+const L={brand:'برند و لوگو',contact:'معلومات تماس',socials:'شبکه‌های اجتماعی',hero:'بخش بالای صفحه',about:'درباره ما',categories:'دسته‌های خدمات',services:'خدمات',vpn:'قیمت VPN',youtube:'درآمد یوتیوب',why:'چرا ما',refund:'بازپرداخت',payments:'روش‌های پرداخت',steps:'نحوه سفارش',trust:'اعتماد',reviews:'نظر مشتریان',faq:'سؤال‌ها',contactSection:'بخش تماس',
+name:'نام',nameEn:'نام انگلیسی',slogan:'شعار',logoImage:'عکس لوگو (اختیاری)',whatsapp:'شماره واتس‌اپ (فقط عدد با کد کشور)',whatsappDisplay:'شماره واتس‌اپ برای نمایش',phone:'تلفن',email:'ایمیل',city:'شهر',hours:'ساعت کاری',orderMessage:'پیام آماده سفارش',id:'شناسه (انگلیسی، بدون فاصله)',username:'نام کاربری',url:'لینک صفحه',enabled:'فعال',badge:'نشان بالا',title:'عنوان',highlight:'بخش رنگی عنوان',text:'متن',button:'متن دکمه',button2:'متن دکمه دوم',chips:'برچسب‌ها (هر خط یکی)',image:'عکس (اختیاری)',eyebrow:'برچسب کوچک',lead:'متن کوتاه',paragraphs:'پاراگراف‌ها (هر خط یکی)',quote:'جمله ویژه',icon:'آیکن',category:'دسته',en:'نام انگلیسی',short:'توضیح کوتاه',details:'معلومات کامل',price:'قیمت (خالی = در واتس‌اپ بپرسید)',available:'موجود است',featured:'نمایش در خدمات ویژه',hidden:'پنهان',currency:'واحد پول',plans:'بسته‌ها',features:'ویژگی‌ها (هر خط یکی)',best:'پرفروش‌ترین',items:'موارد',message:'پیام آماده واتس‌اپ',note:'یادداشت',bannerTitle:'عنوان بنر',bannerText:'متن بنر',bannerButton:'دکمه بنر',badges:'نشان‌ها (هر خط یکی)',conditionsTitle:'عنوان شرایط',conditions:'شرایط (هر خط یکی)',info:'توضیح',empty:'متن وقتی نظری نیست',q:'سؤال',a:'جواب'};
+const TABS=['services','categories','vpn','hero','about','youtube','refund','payments','why','steps','trust','reviews','faq','socials','contact','contactSection','brand','json'];
+const lab=k=>L[k]||k;
+const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',3000)};
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return r.json()}
+async function load(){const j=await gh(FILE+'?ref=main&t='+Date.now());SHA=j.sha;D=JSON.parse(b64d(j.content))}
+function mark(){dirty=true;$('#save').disabled=false}
+const blank=o=>{if(Array.isArray(o))return o.length&&typeof o[0]==='object'?[]:[];if(o&&typeof o==='object'){const n={};for(const k in o)n[k]=blank(o[k]);return n}if(typeof o==='boolean')return o;return ''};
+function field(obj,k,box){
+  const v=obj[k];
+  if(typeof v==='boolean'){const l=document.createElement('label');l.className='chk';l.innerHTML=`<input type="checkbox"${v?' checked':''}> ${lab(k)}`;l.querySelector('input').onchange=e=>{obj[k]=e.target.checked;mark()};box.append(l);return}
+  if(Array.isArray(v)&&(v.length===0?k!=='items'&&k!=='services'&&k!=='plans'&&k!=='socials'&&k!=='categories'&&k!=='payments':typeof v[0]!=='object')){const l=document.createElement('label');l.className='f';l.innerHTML=`<span>${lab(k)}</span><textarea></textarea>`;const t=l.querySelector('textarea');t.value=v.join('\n');t.oninput=()=>{obj[k]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);mark()};box.append(l);return}
+  if(Array.isArray(v)){const fs=document.createElement('fieldset');fs.innerHTML=`<legend>${lab(k)}</legend>`;list(v,fs,k);box.append(fs);return}
+  if(v&&typeof v==='object'){const fs=document.createElement('fieldset');fs.innerHTML=`<legend>${lab(k)}</legend>`;form(v,fs);box.append(fs);return}
+  const l=document.createElement('label');l.className='f';l.innerHTML=`<span>${lab(k)}</span>`;
+  if(k==='icon'){const w=document.createElement('div');w.className='icsel';const s=document.createElement('select');const pv=document.createElementNS('http://www.w3.org/2000/svg','svg');pv.setAttribute('viewBox','0 0 24 24');const up=()=>pv.innerHTML=HK_ICONS[s.value]||'';Object.keys(HK_ICONS).forEach(n=>s.add(new Option(n,n,false,n===v)));s.onchange=()=>{obj[k]=s.value;up();mark()};up();w.append(pv,s);l.append(w)}
+  else if(k==='category'){const s=document.createElement('select');(D.categories||[]).forEach(c=>s.add(new Option(c.name,c.id,false,c.id===v)));s.onchange=()=>{obj[k]=s.value;mark()};l.append(s)}
+  else if(k==='image'||k==='logoImage'){const i=document.createElement('input');i.type='text';i.dir='ltr';i.value=v||'';i.placeholder='img/....jpg';i.oninput=()=>{obj[k]=i.value;mark()};const f=document.createElement('input');f.type='file';f.accept='image/*';f.style.marginTop='6px';f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>1.5e6){toast('عکس باید کمتر از ۱.۵ مگابایت باشد');return}toast('در حال آپلود عکس...');const b=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(file)});const name='img/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9.]/g,'');try{await gh(name,{method:'PUT',body:JSON.stringify({message:'Upload image',content:b,branch:'main'})});i.value=name;obj[k]=name;mark();toast('عکس آپلود شد. حالا «ذخیره و انتشار» را بزنید.')}catch(e){toast('آپلود نشد: '+e.message)}};l.append(i,f)}
+  else{const long=(v||'').length>70||['text','details','short','a','info','note','bannerText','lead','orderMessage'].includes(k);const i=document.createElement(long?'textarea':'input');if(!long)i.type='text';if(['url','whatsapp','id','nameEn','en'].includes(k))i.dir='ltr';i.value=v??'';i.oninput=()=>{obj[k]=i.value;mark()};l.append(i)}
+  box.append(l);
+}
+function form(obj,box){const g=document.createElement('div');g.className='grid2';const big=document.createElement('div');for(const k in obj){const v=obj[k];(typeof v==='object'||(typeof v==='string'&&(v.length>70)))?field(obj,k,big):field(obj,k,g)}box.append(g,big)}
+function list(arr,box,key){
+  const wrap=document.createElement('div');box.append(wrap);
+  const draw=()=>{wrap.innerHTML='';arr.forEach((it,i)=>{const d=document.createElement('div');d.className='item'+(arr.length>4?' closed':'');const h=document.createElement('div');h.className='ih';h.innerHTML=`<b>${(it.title||it.name||it.q||it.id||('مورد '+(i+1))).toString().replace(/</g,'')}${it.hidden?' (پنهان)':''}${it.available===false?' (ناموجود)':''}</b>`;
+    const bt=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='sm '+(c||'');b.textContent=t;b.onclick=f;h.append(b)};
+    bt('باز/بسته','',()=>d.classList.toggle('closed'));
+    bt('▲','',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];mark();draw()}});
+    bt('▼','',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];mark();draw()}});
+    bt('حذف','rd',()=>{if(confirm('این مورد حذف شود؟')){arr.splice(i,1);mark();draw()}});
+    const b=document.createElement('div');b.className='ib';form(it,b);d.append(h,b);wrap.append(d)});
+    const add=document.createElement('button');add.type='button';add.className='gr';add.textContent='+ افزودن مورد تازه';add.onclick=()=>{const n=arr.length?blank(arr[0]):{title:''};if('id' in n)n.id=(key||'item')+'-'+Date.now().toString(36);if('available' in n)n.available=true;if('enabled' in n)n.enabled=true;if('featured' in n)n.featured=false;if('icon' in n)n.icon='check';if(key==='services'&&D.categories&&D.categories[0])n.category=D.categories[0].id;arr.push(n);mark();draw();wrap.lastElementChild.previousElementSibling.classList.remove('closed')};wrap.append(add)};
+  draw();
+}
+function render(){
+  $('#tabs').innerHTML='';TABS.forEach(t=>{const b=document.createElement('button');b.textContent=t==='json'?'همه معلومات (پیشرفته)':lab(t);b.setAttribute('aria-pressed',t===tab);b.onclick=()=>{tab=t;render()};$('#tabs').append(b)});
+  const p=$('#panel');p.innerHTML='';
+  if(tab==='json'){p.innerHTML='<p class="help">ویرایش مستقیم همه معلومات. فقط اگر مطمئن هستید.</p>';const t=document.createElement('textarea');t.dir='ltr';t.style.minHeight='60vh';t.style.fontFamily='monospace';t.value=JSON.stringify(D,null,2);t.oninput=()=>{try{D=JSON.parse(t.value);mark();t.style.outlineColor=''}catch(e){t.style.outlineColor='red'}};p.append(t);return}
+  const v=D[tab];const h=document.createElement('h2');h.style.marginTop='0';h.textContent=lab(tab);p.append(h);
+  if(tab==='socials')p.insertAdjacentHTML('beforeend','<p class="help">برای هر شبکه لینک صفحه را بگذارید. شبکه‌ای که لینک ندارد یا فعال نیست، در سایت نشان داده نمی‌شود.</p>');
+  if(tab==='services')p.insertAdjacentHTML('beforeend','<p class="help">خدمت تازه با «افزودن مورد تازه». برای پنهان کردن، تیک «پنهان» را بزنید. ترتیب را با ▲ ▼ عوض کنید.</p>');
+  if(Array.isArray(v)){list(v,p,tab)}else form(v,p);
+}
+$('#go').onclick=async()=>{TOK=$('#tok').value.trim();$('#lerr').textContent='';try{await load();sessionStorage.setItem('hk_t',TOK);start()}catch(e){$('#lerr').textContent='ورود ناموفق: توکن یا دسترسی درست نیست.'}};
+function start(){$('#login').hidden=true;$('#app').hidden=false;$('#logout').hidden=false;render()}
+$('#logout').onclick=()=>{sessionStorage.removeItem('hk_t');location.reload()};
+$('#save').onclick=async()=>{const s=$('#save');s.disabled=true;s.textContent='در حال ذخیره...';try{const r=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'Update site content',content:b64e(JSON.stringify(D,null,2)+'\n'),sha:SHA,branch:'main'})});SHA=r.content.sha;dirty=false;toast('ذخیره شد! تا حدود ۱ دقیقه در سایت دیده می‌شود.')}catch(e){toast('ذخیره نشد: '+e.message);s.disabled=false}s.textContent='ذخیره و انتشار'};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+(async()=>{const t=sessionStorage.getItem('hk_t');if(t){TOK=t;try{await load();start()}catch(e){sessionStorage.removeItem('hk_t')}}})();
+</script>
+</body>
+</html>
