@@ -117,8 +117,8 @@
       "details": "ساخت اکانت حرفه‌ای تیک‌تاک، زمانتی (ریجن) امریکا، جرمنی، لندن و جاپان، باز بودن لایف (LIVE)، راهنمایی فعال‌سازی درآمدزایی (Monetization)، و تنظیمات کامل و رفع مشکلات اکانت.",
       "price": "۲۹۹ افغانی",
       "available": true,
-      "featured": false,
-      "image": ""
+      "featured": true,
+      "image": "img/tiktok-pro.avif"
     },
     {
       "id": "tiktok-live",
