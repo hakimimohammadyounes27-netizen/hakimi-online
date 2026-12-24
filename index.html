@@ -564,7 +564,7 @@ const all=(D.services||[]);
 const card=s=>{
   const on=s.available!==false;
   return `<article class="sv">
-  <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
+  <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
   <div class="bd"><h3>${esc(s.title)}</h3>${s.en?`<div class="enn">${esc(s.en)}</div>`:''}<p>${esc(s.short)}</p>
   ${s.details?`<details><summary>${t('more')}</summary><p>${esc(s.details)}</p></details>`:''}
   <div class="row">${s.hidePrice?'<span></span>':`<div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>`}
