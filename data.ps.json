@@ -119,7 +119,7 @@
       "price": "۲۹۹ افغانۍ",
       "available": true,
       "featured": true,
-      "image": "img/tiktok-pro.avif",
+      "image": "img/tiktok-pro.webp",
       "imageAlt": "پوستر: د ټیک‌ټاک مسلکي اکاونټ جوړول – حکیمي آنلاین"
     },
     {
@@ -235,14 +235,14 @@
       "icon": "vpn",
       "title": "د Surfshark VPN پریمیم اکاونټ له ثابت IP سره",
       "en": "Surfshark VPN Premium – Static IP",
-      "short": "د Surfshark VPN پریمیم اکاونټ له ثابت IP (Static IP) سره، ۱۲ میاشتې بشپړ اعتبار.",
+      "short": "د Surfshark VPN پریمیم اکاونټ له ثابت IP (Static IP) سره، درې میاشتنی ګډون، ۳ میاشتې اعتبار.",
       "details": "ثابت او ځانګړی IP، لوړ او ثابت سرعت، ټولو سایټونو او اپلیکیشنونو ته لاسرسی، د ټیک‌ټاک، فیسبوک او یوټیوب لپاره مناسب، امنیت او د محرمیت ساتنه.",
-      "price": "",
+      "price": "۲۵۰ افغانۍ",
       "available": true,
       "featured": true,
-      "image": "img/surfshark-12m.avif",
-      "hidePrice": true,
-      "imageAlt": "پوستر: د Surfshark VPN پریمیم اکاونټ له ثابت IP سره – حکیمي آنلاین"
+      "image": "img/surfshark-3m.webp",
+      "hidePrice": false,
+      "imageAlt": "پوستر: د Surfshark VPN پریمیم اکاونټ له ثابت IP سره، درې میاشتنی ۲۵۰ افغانۍ – حکیمي آنلاین"
     },
     {
       "id": "tg-pay",
