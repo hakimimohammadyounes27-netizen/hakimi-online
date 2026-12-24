@@ -257,13 +257,6 @@ h2 em{font-style:normal;color:var(--or2)}
 .rev-empty{text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:22px;padding:28px;color:var(--soft);max-width:680px;margin:0 auto}
 .rev-empty .btn{margin-top:14px}
 
-/* video (shown only when a real video link is set in the admin) */
-{const VD=D.video||{},vu=(VD.url||'').trim();const yt=vu.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
- if(!vu){$('#video').hidden=true}else{if(VD.title)$('#video h2').textContent=VD.title;$('#vidBox').innerHTML=(yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="'+esc(VD.title||t('hVid'))+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':/\.(mp4|webm)(\?|$)/i.test(vu)?'<video controls preload="none" src="'+esc(vu)+'"></video>':'<a class="btn or" href="'+esc(vu)+'" target="_blank" rel="noopener">'+esc(VD.title||t('hVid'))+'</a>')+(VD.text?'<p class="vid-t">'+esc(VD.text)+'</p>':'')}}
-/* footer service links in the page language */
-{const FL={ps:['وي پي ان په افغانستان کې','نټفلیکس په افغانستان کې','پبجي یوسي په افغانستان کې','ټیک‌ټاک اکاونټونه په افغانستان کې','فیسبوک پېجونه په افغانستان کې','مجازي شمېرې په افغانستان کې','د ټلګرام SMS Fee تادیه','یوټیوب خدمتونه په افغانستان کې','ویبسایټ جوړول او ډومین','د پې‌پال خدمتونه','د Muse AI اکاونټ','په ټولو ولایتونو کې خدمتونه'],en:['VPN in Afghanistan','Netflix in Afghanistan','PUBG UC in Afghanistan','TikTok accounts in Afghanistan','Facebook pages in Afghanistan','Virtual numbers in Afghanistan','Telegram SMS Fee payment','YouTube services in Afghanistan','Website design & domains','PayPal services','Muse AI accounts','Coverage in all provinces']}[LG];
- const nv=document.querySelector('.seo-links');if(nv){nv.setAttribute('aria-label',t('seoT'));if(FL)[...nv.querySelectorAll('a')].forEach((a,i)=>{if(FL[i]){a.textContent=FL[i];a.hreflang='fa'}})}}
-
 /* faq */
 .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
 .faq details{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -636,6 +629,13 @@ const revForm='<form class="rvf" id="rvForm" novalidate><h3>'+t('rvForm')+'</h3>
 $('#revWrap').innerHTML=revList+revForm;
 $('#rvForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#rvN').value.trim(),tx=$('#rvT').value.trim(),r=(document.querySelector('input[name=rvS]:checked')||{}).value;if(!n||!tx||!r){$('#rvE').hidden=false;return}$('#rvE').hidden=true;
  const m=t('revMsg')+'\n\n'+t('lName')+': '+n+'\n'+t('lRate')+': '+'★'.repeat(+r)+' ('+r+'/5)\n'+t('lRev')+': '+tx;open(wa(m),'_blank','noopener')});
+
+/* video (shown only when a real video link is set in the admin) */
+{const VD=D.video||{},vu=(VD.url||'').trim();const yt=vu.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
+ if(!vu){$('#video').hidden=true}else{if(VD.title)$('#video h2').textContent=VD.title;$('#vidBox').innerHTML=(yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="'+esc(VD.title||t('hVid'))+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':/\.(mp4|webm)(\?|$)/i.test(vu)?'<video controls preload="none" src="'+esc(vu)+'"></video>':'<a class="btn or" href="'+esc(vu)+'" target="_blank" rel="noopener">'+esc(VD.title||t('hVid'))+'</a>')+(VD.text?'<p class="vid-t">'+esc(VD.text)+'</p>':'')}}
+/* footer service links in the page language */
+{const FL={ps:['وي پي ان په افغانستان کې','نټفلیکس په افغانستان کې','پبجي یوسي په افغانستان کې','ټیک‌ټاک اکاونټونه په افغانستان کې','فیسبوک پېجونه په افغانستان کې','مجازي شمېرې په افغانستان کې','د ټلګرام SMS Fee تادیه','یوټیوب خدمتونه په افغانستان کې','ویبسایټ جوړول او ډومین','د پې‌پال خدمتونه','د Muse AI اکاونټ','په ټولو ولایتونو کې خدمتونه'],en:['VPN in Afghanistan','Netflix in Afghanistan','PUBG UC in Afghanistan','TikTok accounts in Afghanistan','Facebook pages in Afghanistan','Virtual numbers in Afghanistan','Telegram SMS Fee payment','YouTube services in Afghanistan','Website design & domains','PayPal services','Muse AI accounts','Coverage in all provinces']}[LG];
+ const nv=document.querySelector('.seo-links');if(nv){nv.setAttribute('aria-label',t('seoT'));if(FL)[...nv.querySelectorAll('a')].forEach((a,i)=>{if(FL[i]){a.textContent=FL[i];a.hreflang='fa'}})}}
 
 /* faq */
 const F=D.faq||{};txt('fTitle',F.title);
