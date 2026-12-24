@@ -561,7 +561,8 @@ $('#hChips').innerHTML=(H.chips||[]).map(c=>`<span>${I('check')}${esc(c)}</span>
 /* services */
 const svcs=(D.services||[]).filter(s=>s.available!==false||s.showWhenOff);
 const all=(D.services||[]);
-const card=s=>{
+const card=(s,np)=>{
+  if(np&&s.featured)s=Object.assign({},s,{image:''});
   const on=s.available!==false;
   return `<article class="sv">
   <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
@@ -570,13 +571,13 @@ const card=s=>{
   <div class="row">${s.hidePrice?'<span></span>':`<div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>`}
   <a class="btn or sm" href="${wa((C.orderMessage||'')+s.title)}" target="_blank" rel="noopener"${on?'':' aria-disabled="true" style="opacity:.55"'}>${S('whatsapp').replace('<svg','<svg style="width:18px;height:18px"')}${t('order')}</a></div></div></article>`};
 const visible=all.filter(s=>!s.hidden);
-$('#featGrid').innerHTML=visible.filter(s=>s.featured).map(card).join('');
+$('#featGrid').innerHTML=visible.filter(s=>s.featured).map(s=>card(s)).join('');
 if(!visible.some(s=>s.featured))$('#featured').hidden=true;
 const cats=(D.categories||[]).filter(c=>visible.some(s=>s.category===c.id));
 let cur='all';
 const tabs=[{id:'all',name:t('all'),icon:'star'},...cats];
 $('#tabs').innerHTML=tabs.map(c=>`<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id===cur}">${I(c.icon||'check')}${esc(c.name)}</button>`).join('');
-const drawGrid=()=>{const list=visible.filter(s=>cur==='all'||s.category===cur);$('#grid').innerHTML=list.map(card).join('');$('#gridEmpty').hidden=list.length>0};
+const drawGrid=()=>{const list=visible.filter(s=>cur==='all'||s.category===cur);$('#grid').innerHTML=list.map(s=>card(s,1)).join('');$('#gridEmpty').hidden=list.length>0};
 drawGrid();
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
 
