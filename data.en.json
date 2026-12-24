@@ -230,12 +230,12 @@
    "icon": "vpn",
    "title": "Surfshark VPN Premium with static IP",
    "en": "Surfshark VPN Premium – Static IP",
-   "short": "15 months full validity with a static IP. Special price: 300 AFN.",
+   "short": "3 months full validity with a static IP. Special price: 250 AFN.",
    "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
-   "price": "300 AFN",
+   "price": "250 AFN",
    "available": true,
    "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.52%20PM%20%281%29.jpeg"
+   "image": "img/surfshark-3m.avif"
   },
   {
    "id": "tg-pay",
