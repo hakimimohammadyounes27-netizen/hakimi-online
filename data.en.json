@@ -1,700 +1,711 @@
 {
- "brand": {
-  "name": "Hakimi Online",
-  "nameEn": "HAKIMI ONLINE",
-  "slogan": "Online services – fast, easy and reliable; everything in one place!",
-  "logoImage": "logo.webp"
- },
- "contact": {
-  "whatsapp": "93730662634",
-  "whatsappDisplay": "+93 730 662 634",
-  "phone": "",
-  "email": "",
-  "city": "Kabul, Afghanistan",
-  "hours": "24/7 support",
-  "orderMessage": "Hello Hakimi Online, I would like to order this service: "
- },
- "socials": [
-  {
-   "id": "whatsapp",
-   "name": "WhatsApp",
-   "username": "+93 730 662 634",
-   "url": "https://wa.me/93730662634",
-   "enabled": true
+  "brand": {
+    "name": "Hakimi Online",
+    "nameEn": "HAKIMI ONLINE",
+    "slogan": "Online services – fast, easy and reliable; everything in one place!",
+    "logoImage": "logo.webp"
   },
-  {
-   "id": "facebook",
-   "name": "Facebook",
-   "username": "",
-   "url": "https://www.facebook.com/share/18FWm1RxBs/",
-   "enabled": true
+  "contact": {
+    "whatsapp": "93730662634",
+    "whatsappDisplay": "+93 730 662 634",
+    "phone": "",
+    "email": "",
+    "city": "Kabul, Afghanistan",
+    "hours": "24/7 support",
+    "orderMessage": "Hello Hakimi Online, I would like to order this service: "
   },
-  {
-   "id": "tiktok",
-   "name": "TikTok",
-   "username": "",
-   "url": "",
-   "enabled": true
+  "socials": [
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "username": "+93 730 662 634",
+      "url": "https://wa.me/93730662634",
+      "enabled": true
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "username": "",
+      "url": "https://www.facebook.com/share/18FWm1RxBs/",
+      "enabled": true
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "username": "",
+      "url": "",
+      "enabled": true
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "username": "",
+      "url": "",
+      "enabled": true
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "username": "",
+      "url": "",
+      "enabled": true
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "username": "",
+      "url": "",
+      "enabled": true
+    }
+  ],
+  "hero": {
+    "badge": "Digital services in all provinces of Afghanistan",
+    "title": "Online services – fast, easy and reliable;",
+    "highlight": "everything in one place!",
+    "text": "Online services with excellent quality, high speed and reliable support. From TikTok and Facebook to VPN, PUBG UC, virtual numbers, domains and receiving YouTube earnings.",
+    "button": "Order on WhatsApp",
+    "button2": "View services",
+    "chips": [
+      "24/7 support",
+      "In all provinces",
+      "Easy ordering via WhatsApp"
+    ],
+    "image": ""
   },
-  {
-   "id": "instagram",
-   "name": "Instagram",
-   "username": "",
-   "url": "",
-   "enabled": true
+  "about": {
+    "eyebrow": "About Hakimi Online",
+    "title": "Your Trusted Partner for Digital Services",
+    "lead": "Welcome to Hakimi Online, your convenient destination for a wide range of digital services and online solutions.",
+    "paragraphs": [
+      "Our goal is to make digital services easier, faster, and more accessible. We bring different online solutions together in one place, helping individuals, content creators, and businesses find the services they need without unnecessary complications.",
+      "From social media account services and digital subscriptions to virtual numbers, payment assistance, website development, domain registration, hosting, and online business solutions, we aim to provide practical services that meet the needs of today's digital world.",
+      "What we offer: social media account setup and assistance; TikTok and Facebook-related services; YouTube monetization and earnings assistance; digital subscriptions and virtual numbers; Telegram-related services and payment assistance; PUBG Mobile UC packages; website design and development; domain registration and web hosting; and Google indexing and website visibility assistance.",
+      "At Hakimi Online, we believe that good service starts with understanding our customers. We focus on making the ordering process simple, providing clear communication, offering helpful support, and treating every customer with respect.",
+      "Whether you are an individual looking for digital assistance, a content creator, or a business owner building your online presence, we are here to help you find the right digital solutions. Thank you for choosing Hakimi Online."
+    ],
+    "quote": "Hakimi Online – Digital Services Made Simple, Fast and Convenient."
   },
-  {
-   "id": "telegram",
-   "name": "Telegram",
-   "username": "",
-   "url": "",
-   "enabled": true
+  "categories": [
+    {
+      "id": "social",
+      "name": "Social media services",
+      "icon": "users"
+    },
+    {
+      "id": "digital",
+      "name": "Digital products & services",
+      "icon": "chip"
+    },
+    {
+      "id": "extra",
+      "name": "Other services",
+      "icon": "plus"
+    },
+    {
+      "id": "courses",
+      "name": "Training courses",
+      "icon": "star"
+    }
+  ],
+  "services": [
+    {
+      "id": "tiktok-pro",
+      "category": "social",
+      "icon": "tiktok",
+      "title": "TikTok Professional Account",
+      "en": "TikTok Professional Account",
+      "short": "Professional TikTok account with US, Germany, UK (London) or Japan region – with LIVE enabled.",
+      "details": "Professional TikTok account setup, US, Germany, London or Japan region, LIVE enabled, guidance for activating monetization, plus full settings and account troubleshooting.",
+      "price": "299 AFN",
+      "available": true,
+      "featured": true,
+      "image": "img/tiktok-pro.avif",
+      "imageAlt": "TikTok Professional Account poster – Hakimi Online"
+    },
+    {
+      "id": "tiktok-live",
+      "category": "social",
+      "icon": "live",
+      "title": "TikTok LIVE activation",
+      "en": "TikTok LIVE Activation",
+      "short": "Help enabling the LIVE (live streaming) feature on your TikTok account.",
+      "details": "We review your account's eligibility and guide and help you to get TikTok LIVE enabled.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": "img/tiktok-live-hakimi.avif",
+      "imageAlt": "TikTok LIVE activation poster – Hakimi Online"
+    },
+    {
+      "id": "tiktok-ban",
+      "category": "social",
+      "icon": "unlock",
+      "title": "Help with TikTok ban removal",
+      "en": "TikTok Ban Removal Assistance",
+      "short": "Review and follow-up to restore restricted or banned TikTok accounts.",
+      "details": "We review and follow up on the possible ways to restore your account. The final result depends on TikTok's decision.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": "img/tiktok-ban.avif",
+      "imageAlt": "Help with TikTok ban removal poster – Hakimi Online"
+    },
+    {
+      "id": "tiktok-security",
+      "category": "social",
+      "icon": "shield",
+      "title": "TikTok account security",
+      "en": "TikTok Account Security",
+      "short": "Stronger account security, two-step login setup and protection against hacking.",
+      "details": "We review and strengthen your TikTok account's security settings so others cannot get in.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "fb-page",
+      "category": "social",
+      "icon": "facebook",
+      "title": "Professional Facebook page",
+      "en": "Professional Facebook Page",
+      "short": "Creating and setting up a professional Facebook page for your business or personal name.",
+      "details": "Your Facebook page is created with the right name, information and settings so it looks professional and trustworthy.",
+      "price": "299 AFN",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "fb-location",
+      "category": "social",
+      "icon": "globe",
+      "title": "Facebook location change",
+      "en": "Facebook Location Change",
+      "short": "Changing your Facebook page location to different countries.",
+      "details": "Your Facebook page location is changed to the country you need. Message us for conditions and price.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": "img/fb-location.avif",
+      "imageAlt": "Facebook location change poster – Hakimi Online"
+    },
+    {
+      "id": "youtube-channel",
+      "category": "social",
+      "icon": "youtube",
+      "title": "YouTube channel creation",
+      "en": "YouTube Channel Creation",
+      "short": "Creating and setting up a YouTube channel for you.",
+      "details": "YouTube channel creation with initial settings. Message us on WhatsApp for more information.",
+      "price": "599 AFN",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "fb-sponsor",
+      "category": "social",
+      "icon": "megaphone",
+      "title": "Facebook page sponsoring",
+      "en": "Facebook Page Sponsoring",
+      "short": "Paid promotion for your Facebook page and posts, so more people see them.",
+      "details": "Promotion for your page or posts on Facebook is set up and run to reach a bigger audience.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "surfshark",
+      "category": "digital",
+      "icon": "vpn",
+      "title": "Surfshark family VPN subscription",
+      "en": "Surfshark Family VPN",
+      "short": "Surfshark family subscription with fast and secure connection.",
+      "details": "Surfshark family VPN subscription for phone, computer and tablet. See VPN prices in the prices section or ask on WhatsApp.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "surfshark-static",
+      "category": "digital",
+      "icon": "vpn",
+      "title": "Surfshark VPN Premium – Static IP",
+      "en": "Surfshark VPN Premium – Static IP",
+      "short": "Surfshark VPN Premium account with a static IP, full 12-month validity.",
+      "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
+      "price": "",
+      "available": true,
+      "featured": true,
+      "image": "img/surfshark-12m.avif",
+      "hidePrice": true,
+      "imageAlt": "Surfshark VPN Premium – Static IP poster – Hakimi Online"
+    },
+    {
+      "id": "tg-pay",
+      "category": "digital",
+      "icon": "telegram",
+      "title": "Telegram SMS Fee payment",
+      "en": "Telegram SMS Fee Payment",
+      "short": "If your Telegram is locked and asks for a payment (SMS Fee) to unlock, we unlock it for you.",
+      "details": "Fast and reliable unlocking, a legal and secure method, and full support until your account is open.",
+      "price": "",
+      "available": true,
+      "featured": true,
+      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.52%20PM.jpeg",
+      "imageAlt": "Telegram SMS Fee payment poster – Hakimi Online"
+    },
+    {
+      "id": "tg-fix",
+      "category": "digital",
+      "icon": "tool",
+      "title": "Telegram SMS Fee troubleshooting",
+      "en": "Telegram SMS Fee Troubleshooting",
+      "short": "Checking and solving problems with SMS Fee and phone verification on Telegram.",
+      "details": "We check your Telegram SMS Fee or verification code problem and help solve it.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": "img/tg-fix.avif",
+      "imageAlt": "Telegram SMS Fee troubleshooting poster – Hakimi Online"
+    },
+    {
+      "id": "virtual-number",
+      "category": "digital",
+      "icon": "sim",
+      "title": "Virtual numbers",
+      "en": "Virtual Number",
+      "short": "Virtual numbers from London (UK), USA, Australia and Canada for receiving codes (OTP).",
+      "details": "Receive and send codes (OTP); suitable for TikTok, WhatsApp and Telegram; sign up on international apps and websites. Fast, secure and reliable, with quick delivery.",
+      "price": "",
+      "available": true,
+      "featured": true,
+      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.51%20PM.jpeg",
+      "imageAlt": "Virtual numbers poster – Hakimi Online"
+    },
+    {
+      "id": "muse-ai",
+      "category": "digital",
+      "icon": "spark",
+      "title": "Muse AI account & services",
+      "en": "Muse AI Account & Services",
+      "short": "All-in-one AI assistant: image creation, video creation, text to video and auto posting.",
+      "details": "With Muse AI, create ideas, produce videos and post automatically. Includes professional images, AI video creation, automatic content publishing (Auto Post) and Text to Video for TikTok, YouTube, Instagram and Facebook.",
+      "price": "",
+      "available": true,
+      "featured": true,
+      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.49%20PM.jpeg",
+      "imageAlt": "Muse AI account & services poster – Hakimi Online"
+    },
+    {
+      "id": "pubg-uc",
+      "category": "digital",
+      "icon": "game",
+      "title": "PUBG Mobile UC",
+      "en": "PUBG Mobile UC",
+      "short": "Fast, safe and reliable UC top-up; delivered directly to your account.",
+      "details": "Packages of 60, 300, 600 and 1500 UC. Instant delivery (a few minutes), good prices, direct to your account and full support. Message us on WhatsApp for each package price.",
+      "price": "",
+      "available": true,
+      "featured": true,
+      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.50%20PM.jpeg",
+      "imageAlt": "PUBG Mobile UC poster – Hakimi Online"
+    },
+    {
+      "id": "paypal",
+      "category": "digital",
+      "icon": "wallet",
+      "title": "PayPal services",
+      "en": "PayPal Services",
+      "short": "Help with PayPal-related tasks and online payments.",
+      "details": "We help with PayPal-related tasks and online payments. Message us for details.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "netflix",
+      "category": "digital",
+      "icon": "tv",
+      "title": "Netflix subscription",
+      "en": "Netflix Subscription",
+      "short": "Monthly and yearly Netflix subscription for films and series on phone and TV.",
+      "details": "A monthly or yearly Netflix subscription is activated for you.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "accounts",
+      "category": "digital",
+      "icon": "user",
+      "title": "Professional accounts with warranty",
+      "en": "Professional Accounts – Guaranteed",
+      "short": "Professional accounts, all guaranteed with warranty; fully remote, no need to visit in person.",
+      "details": "Professional social media accounts, created and set up carefully. All guaranteed with warranty and all done remotely. Message us on WhatsApp for details and price.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "online-pay",
+      "category": "extra",
+      "icon": "card",
+      "title": "Online payments & shopping",
+      "en": "Online Payments & Shopping",
+      "short": "Buying from foreign websites and paying fees and subscriptions on your behalf.",
+      "details": "We make your online purchases and payments on foreign websites.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "forms",
+      "category": "extra",
+      "icon": "form",
+      "title": "Online form filling",
+      "en": "Online Form Filling",
+      "short": "Passport, visa, university and scholarship forms – accurate and error-free.",
+      "details": "Your online forms are filled in carefully and submitted.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "domain",
+      "category": "extra",
+      "icon": "domain",
+      "title": "Domain registration",
+      "en": "Domain Registration",
+      "short": "Registering and buying a domain (website address) for your business.",
+      "details": "A suitable domain for your business is searched, registered and purchased.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "website",
+      "category": "extra",
+      "icon": "domain",
+      "title": "Professional Website Design",
+      "en": "Professional Website Design",
+      "short": "Professional website design and development for businesses, online shops, and personal brands.",
+      "details": "A beautiful, mobile-friendly website for your business, shop or personal brand, designed and launched for you, with domain registration.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "youtube-earnings",
+      "category": "extra",
+      "icon": "youtube",
+      "title": "YouTube Earnings Withdrawal Assistance",
+      "en": "YouTube Earnings Withdrawal Assistance",
+      "short": "Guidance and assistance for eligible YouTube creators who need help receiving their earnings.",
+      "details": "For YouTubers with monetized channels who have trouble receiving earnings, we review and guide you through suitable ways to get paid. Hakimi Online is not affiliated with YouTube or Google and withdrawals are not guaranteed.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "course-facebook",
+      "category": "courses",
+      "icon": "facebook",
+      "title": "Facebook Training Course",
+      "en": "Facebook Course",
+      "short": "Learn how to create a Facebook page, manage it professionally, and grow its audience.",
+      "details": "Step-by-step training on creating and managing a page, posting and growing your audience. Message us on WhatsApp for course time, format and price.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "course-tiktok",
+      "category": "courses",
+      "icon": "tiktok",
+      "title": "TikTok Training Course",
+      "en": "TikTok Course",
+      "short": "Learn TikTok account creation, professional video production, content creation, and LIVE streaming.",
+      "details": "Training on account setup, content creation, LIVE and follower growth. Message us on WhatsApp for course time, format and price.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "course-monetize",
+      "category": "courses",
+      "icon": "wallet",
+      "title": "Monetization Course",
+      "en": "Monetization Course",
+      "short": "Learn how to generate income through Facebook, TikTok, YouTube, and other digital platforms.",
+      "details": "Training on each platform's monetization requirements, enabling monetization and ways to receive earnings. Message us on WhatsApp for course time, format and price.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    }
+  ],
+  "vpn": {
+    "title": "VPN prices",
+    "lead": "Works on all internet connections. Each account is for one device only.",
+    "currency": "AFN",
+    "plans": [
+      {
+        "name": "1 month",
+        "price": "99",
+        "features": [
+          "1-month VPN package",
+          "One device",
+          "WhatsApp support"
+        ],
+        "best": false
+      },
+      {
+        "name": "3 months",
+        "price": "250",
+        "features": [
+          "3-month VPN package",
+          "One device",
+          "Save 47 AFN"
+        ],
+        "best": true
+      },
+      {
+        "name": "6 months",
+        "price": "499",
+        "features": [
+          "6-month VPN package",
+          "One device",
+          "Save 95 AFN"
+        ],
+        "best": false
+      },
+      {
+        "name": "1 year",
+        "price": "699",
+        "features": [
+          "1-year VPN package",
+          "One device",
+          "Save 489 AFN"
+        ],
+        "best": false
+      }
+    ]
   },
-  {
-   "id": "youtube",
-   "name": "YouTube",
-   "username": "",
-   "url": "",
-   "enabled": true
+  "youtube": {
+    "eyebrow": "For YouTubers",
+    "title": "Earning on YouTube but can't receive your money?",
+    "paragraphs": [
+      "Are you a YouTuber with a monetized channel but having trouble receiving your earnings?",
+      "Hakimi Online is here to help! We help and guide eligible YouTubers who have trouble receiving their YouTube earnings.",
+      "You worked hard for this money. Let us help you find the right way to receive it."
+    ],
+    "items": [
+      "Help with YouTube earnings withdrawal",
+      "AdSense payment guidance",
+      "Help with payment methods",
+      "Help with payment problems",
+      "Guidance for eligible YouTubers"
+    ],
+    "button": "I need help receiving my YouTube earnings",
+    "message": "Hello Hakimi Online, I need help withdrawing my YouTube earnings.",
+    "note": "Hakimi Online is not affiliated with YouTube or Google. Withdrawals are not guaranteed and payment terms, identity verification and platform rules must be followed.",
+    "bannerTitle": "Your YouTube earnings should reach you!",
+    "bannerText": "Having trouble receiving YouTube earnings? Contact Hakimi Online for professional payment help.",
+    "bannerButton": "Contact us now"
+  },
+  "why": {
+    "title": "Why Hakimi Online?",
+    "items": [
+      {
+        "icon": "bolt",
+        "title": "Fast delivery",
+        "text": "Most orders are ready in the shortest time."
+      },
+      {
+        "icon": "user",
+        "title": "Professional work",
+        "text": "We do every job with care and experience."
+      },
+      {
+        "icon": "star",
+        "title": "Excellent quality",
+        "text": "Service quality is our first priority."
+      },
+      {
+        "icon": "headset",
+        "title": "Reliable support",
+        "text": "24/7 support via WhatsApp."
+      },
+      {
+        "icon": "tag",
+        "title": "Transparent pricing",
+        "text": "You know the price clearly before you order."
+      },
+      {
+        "icon": "heart",
+        "title": "Customer satisfaction",
+        "text": "Your satisfaction is our main goal."
+      },
+      {
+        "icon": "lock",
+        "title": "Secure transactions",
+        "text": "Your information and payment stay protected."
+      },
+      {
+        "icon": "chat",
+        "title": "Easy ordering",
+        "text": "Just one WhatsApp message is enough."
+      }
+    ]
+  },
+  "refund": {
+    "eyebrow": "Your satisfaction matters to us",
+    "title": "Not happy with our service? Let's make it right!",
+    "text": "Your money and satisfaction matter to us. If you are not satisfied with an eligible service, contact us within 24 hours of delivery. We review your request fairly and, if it qualifies under our refund policy, we return your money.",
+    "badges": [
+      "24-hour refund request window",
+      "Transparent refund policy",
+      "Customer protection",
+      "Honest communication",
+      "Dedicated support"
+    ],
+    "conditionsTitle": "Refund conditions",
+    "conditions": [
+      "Refund requests must be made within 24 hours of delivery.",
+      "Refund eligibility depends on the type of service.",
+      "Activated subscriptions, delivered digital products and third-party fees may not be refundable, as far as the law allows.",
+      "If we cannot deliver an eligible service, you can request a refund.",
+      "All requests are reviewed fairly."
+    ]
+  },
+  "payments": {
+    "title": "Payment methods",
+    "lead": "Whichever method is easiest for you. You get full payment instructions on WhatsApp after ordering.",
+    "items": [
+      {
+        "name": "HesabPay",
+        "icon": "wallet",
+        "info": "Pay with HesabPay"
+      },
+      {
+        "name": "AutomaPay",
+        "icon": "card",
+        "info": "Pay with AutomaPay"
+      },
+      {
+        "icon": "bank",
+        "name": "Bank account",
+        "info": "Bank transfer"
+      },
+      {
+        "icon": "paypal",
+        "name": "PayPal",
+        "info": "Pay with PayPal"
+      },
+      {
+        "icon": "transfer",
+        "name": "Hawala",
+        "info": "Money transfer (hawala)"
+      },
+      {
+        "icon": "mobile",
+        "name": "M-Paisa",
+        "info": "Pay with M-Paisa"
+      },
+      {
+        "icon": "handshake",
+        "name": "In-person payment",
+        "info": "Pay face to face"
+      },
+      {
+        "icon": "cash",
+        "name": "Cash payment",
+        "info": "Cash"
+      }
+    ]
+  },
+  "steps": {
+    "title": "How to order",
+    "items": [
+      {
+        "title": "Message us on WhatsApp",
+        "text": "Tap the order button on any service and WhatsApp opens with a ready message."
+      },
+      {
+        "title": "Tell us the service you need",
+        "text": "Say which service you need."
+      },
+      {
+        "title": "Get the price and conditions",
+        "text": "The price, conditions and payment method are sent to you."
+      },
+      {
+        "title": "Place your order and receive it",
+        "text": "Your order is registered and you receive the service."
+      }
+    ]
+  },
+  "trust": {
+    "title": "Payment & trust",
+    "items": [
+      "Clear information about every service",
+      "Transparent pricing",
+      "Clear payment instructions",
+      "Honest refund conditions",
+      "Customer-focused support",
+      "Reliable communication"
+    ]
+  },
+  "reviews": {
+    "title": "Customer reviews",
+    "empty": "No reviews yet. If you have used our services, send us your review on WhatsApp.",
+    "items": []
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "How do I order?",
+        "a": "Tap the order button on any service. WhatsApp opens with a ready message; send it to get the price and payment instructions."
+      },
+      {
+        "q": "Which internet connections does the VPN work on?",
+        "a": "On all mobile networks and home Wi-Fi. If it ever doesn't connect, we change your server right away."
+      },
+      {
+        "q": "How many devices can I connect?",
+        "a": "Each VPN account is for one device only. For a second device, buy a separate account."
+      },
+      {
+        "q": "If the service doesn't work, do I get my money back?",
+        "a": "Request it within 24 hours of delivery. Your request is reviewed fairly and, if it qualifies under the refund conditions, your money is returned."
+      },
+      {
+        "q": "Which provinces do you serve?",
+        "a": "Our services are available in all provinces of Afghanistan. Everything is delivered online, so you can order from any province."
+      },
+      {
+        "q": "Are you an official representative of YouTube, TikTok or Facebook?",
+        "a": "No. Hakimi Online is an independent service provider and is not affiliated with these companies."
+      }
+    ]
+  },
+  "contactSection": {
+    "title": "Message us now",
+    "text": "Message us to order or for more information. We are at your service morning to night, weekends too."
   }
- ],
- "hero": {
-  "badge": "Digital services in all provinces of Afghanistan",
-  "title": "Online services – fast, easy and reliable;",
-  "highlight": "everything in one place!",
-  "text": "Online services with excellent quality, high speed and reliable support. From TikTok and Facebook to VPN, PUBG UC, virtual numbers, domains and receiving YouTube earnings.",
-  "button": "Order on WhatsApp",
-  "button2": "View services",
-  "chips": [
-   "24/7 support",
-   "In all provinces",
-   "Easy ordering via WhatsApp"
-  ],
-  "image": ""
- },
- "about": {
-  "eyebrow": "About us",
-  "title": "Welcome to Hakimi Online!",
-  "lead": "Your digital world deserves reliable solutions.",
-  "paragraphs": [
-   "At Hakimi Online, our goal is to make online services easier, faster and more accessible.",
-   "We bring social media services, digital subscriptions, online payments, virtual numbers, domain registration, help with receiving YouTube earnings and many other digital solutions together in one place.",
-   "We believe trust is earned through honest communication, professional service, transparent pricing and real care for every customer.",
-   "Our goal is not just to deliver a service; we want every customer to feel confident, valued and satisfied."
-  ],
-  "quote": "Your trust is our greatest achievement."
- },
- "categories": [
-  {
-   "id": "social",
-   "name": "Social media services",
-   "icon": "users"
-  },
-  {
-   "id": "digital",
-   "name": "Digital products & services",
-   "icon": "chip"
-  },
-  {
-   "id": "extra",
-   "name": "Other services",
-   "icon": "plus"
-  },
-  {
-   "id": "courses",
-   "name": "Training courses",
-   "icon": "star"
-  }
- ],
- "services": [
-  {
-   "id": "tiktok-pro",
-   "category": "social",
-   "icon": "tiktok",
-   "title": "TikTok Professional Account",
-   "en": "TikTok Professional Account",
-   "short": "Professional TikTok account with US, Germany, UK (London) or Japan region – with LIVE enabled.",
-   "details": "Professional TikTok account setup, US, Germany, London or Japan region, LIVE enabled, guidance for activating monetization, plus full settings and account troubleshooting.",
-   "price": "299 AFN",
-   "available": true,
-   "featured": true,
-   "image": "img/tiktok-pro.avif"
-  },
-  {
-   "id": "tiktok-live",
-   "category": "social",
-   "icon": "live",
-   "title": "TikTok LIVE activation",
-   "en": "TikTok LIVE Activation",
-   "short": "Help enabling the LIVE (live streaming) feature on your TikTok account.",
-   "details": "We review your account's eligibility and guide and help you to get TikTok LIVE enabled.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": "img/tiktok-live.avif"
-  },
-  {
-   "id": "tiktok-ban",
-   "category": "social",
-   "icon": "unlock",
-   "title": "Help with TikTok ban removal",
-   "en": "TikTok Ban Removal Assistance",
-   "short": "Review and follow-up to restore restricted or banned TikTok accounts.",
-   "details": "We review and follow up on the possible ways to restore your account. The final result depends on TikTok's decision.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": "img/tiktok-ban.avif"
-  },
-  {
-   "id": "tiktok-security",
-   "category": "social",
-   "icon": "shield",
-   "title": "TikTok account security",
-   "en": "TikTok Account Security",
-   "short": "Stronger account security, two-step login setup and protection against hacking.",
-   "details": "We review and strengthen your TikTok account's security settings so others cannot get in.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "fb-page",
-   "category": "social",
-   "icon": "facebook",
-   "title": "Professional Facebook page",
-   "en": "Professional Facebook Page",
-   "short": "Creating and setting up a professional Facebook page for your business or personal name.",
-   "details": "Your Facebook page is created with the right name, information and settings so it looks professional and trustworthy.",
-   "price": "299 AFN",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "fb-location",
-   "category": "social",
-   "icon": "globe",
-   "title": "Facebook location change",
-   "en": "Facebook Location Change",
-   "short": "Changing your Facebook page location to different countries.",
-   "details": "Your Facebook page location is changed to the country you need. Message us for conditions and price.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "youtube-channel",
-   "category": "social",
-   "icon": "youtube",
-   "title": "YouTube channel creation",
-   "en": "YouTube Channel Creation",
-   "short": "Creating and setting up a YouTube channel for you.",
-   "details": "YouTube channel creation with initial settings. Message us on WhatsApp for more information.",
-   "price": "599 AFN",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "fb-sponsor",
-   "category": "social",
-   "icon": "megaphone",
-   "title": "Facebook page sponsoring",
-   "en": "Facebook Page Sponsoring",
-   "short": "Paid promotion for your Facebook page and posts, so more people see them.",
-   "details": "Promotion for your page or posts on Facebook is set up and run to reach a bigger audience.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "surfshark",
-   "category": "digital",
-   "icon": "vpn",
-   "title": "Surfshark family VPN subscription",
-   "en": "Surfshark Family VPN",
-   "short": "Surfshark family subscription with fast and secure connection.",
-   "details": "Surfshark family VPN subscription for phone, computer and tablet. See VPN prices in the prices section or ask on WhatsApp.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "surfshark-static",
-   "category": "digital",
-   "icon": "vpn",
-   "title": "Surfshark VPN Premium – Static IP",
-   "en": "Surfshark VPN Premium – Static IP",
-   "short": "Surfshark VPN Premium account with a static IP, full 12-month validity.",
-   "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
-   "price": "",
-   "available": true,
-   "featured": true,
-   "image": "img/surfshark-12m.avif",
-   "hidePrice": true
-  },
-  {
-   "id": "tg-pay",
-   "category": "digital",
-   "icon": "telegram",
-   "title": "Telegram SMS Fee payment",
-   "en": "Telegram SMS Fee Payment",
-   "short": "If your Telegram is locked and asks for a payment (SMS Fee) to unlock, we unlock it for you.",
-   "details": "Fast and reliable unlocking, a legal and secure method, and full support until your account is open.",
-   "price": "",
-   "available": true,
-   "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.52%20PM.jpeg"
-  },
-  {
-   "id": "tg-fix",
-   "category": "digital",
-   "icon": "tool",
-   "title": "Telegram SMS Fee troubleshooting",
-   "en": "Telegram SMS Fee Troubleshooting",
-   "short": "Checking and solving problems with SMS Fee and phone verification on Telegram.",
-   "details": "We check your Telegram SMS Fee or verification code problem and help solve it.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "virtual-number",
-   "category": "digital",
-   "icon": "sim",
-   "title": "Virtual numbers",
-   "en": "Virtual Number",
-   "short": "Virtual numbers from London (UK), USA, Australia and Canada for receiving codes (OTP).",
-   "details": "Receive and send codes (OTP); suitable for TikTok, WhatsApp and Telegram; sign up on international apps and websites. Fast, secure and reliable, with quick delivery.",
-   "price": "",
-   "available": true,
-   "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.51%20PM.jpeg"
-  },
-  {
-   "id": "muse-ai",
-   "category": "digital",
-   "icon": "spark",
-   "title": "Muse AI account & services",
-   "en": "Muse AI Account & Services",
-   "short": "All-in-one AI assistant: image creation, video creation, text to video and auto posting.",
-   "details": "With Muse AI, create ideas, produce videos and post automatically. Includes professional images, AI video creation, automatic content publishing (Auto Post) and Text to Video for TikTok, YouTube, Instagram and Facebook.",
-   "price": "",
-   "available": true,
-   "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.49%20PM.jpeg"
-  },
-  {
-   "id": "pubg-uc",
-   "category": "digital",
-   "icon": "game",
-   "title": "PUBG Mobile UC",
-   "en": "PUBG Mobile UC",
-   "short": "Fast, safe and reliable UC top-up; delivered directly to your account.",
-   "details": "Packages of 60, 300, 600 and 1500 UC. Instant delivery (a few minutes), good prices, direct to your account and full support. Message us on WhatsApp for each package price.",
-   "price": "",
-   "available": true,
-   "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.50%20PM.jpeg"
-  },
-  {
-   "id": "paypal",
-   "category": "digital",
-   "icon": "wallet",
-   "title": "PayPal services",
-   "en": "PayPal Services",
-   "short": "Help with PayPal-related tasks and online payments.",
-   "details": "We help with PayPal-related tasks and online payments. Message us for details.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "netflix",
-   "category": "digital",
-   "icon": "tv",
-   "title": "Netflix subscription",
-   "en": "Netflix Subscription",
-   "short": "Monthly and yearly Netflix subscription for films and series on phone and TV.",
-   "details": "A monthly or yearly Netflix subscription is activated for you.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "accounts",
-   "category": "digital",
-   "icon": "user",
-   "title": "Professional accounts with warranty",
-   "en": "Professional Accounts – Guaranteed",
-   "short": "Professional accounts, all guaranteed with warranty; fully remote, no need to visit in person.",
-   "details": "Professional social media accounts, created and set up carefully. All guaranteed with warranty and all done remotely. Message us on WhatsApp for details and price.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "online-pay",
-   "category": "extra",
-   "icon": "card",
-   "title": "Online payments & shopping",
-   "en": "Online Payments & Shopping",
-   "short": "Buying from foreign websites and paying fees and subscriptions on your behalf.",
-   "details": "We make your online purchases and payments on foreign websites.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "forms",
-   "category": "extra",
-   "icon": "form",
-   "title": "Online form filling",
-   "en": "Online Form Filling",
-   "short": "Passport, visa, university and scholarship forms – accurate and error-free.",
-   "details": "Your online forms are filled in carefully and submitted.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "domain",
-   "category": "extra",
-   "icon": "domain",
-   "title": "Domain registration",
-   "en": "Domain Registration",
-   "short": "Registering and buying a domain (website address) for your business.",
-   "details": "A suitable domain for your business is searched, registered and purchased.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "website",
-   "category": "extra",
-   "icon": "domain",
-   "title": "Website design",
-   "en": "Website Design",
-   "short": "Professional website design and build for your business or shop.",
-   "details": "A beautiful, mobile-friendly website for your business, shop or personal brand, designed and launched for you, with domain registration.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "youtube-earnings",
-   "category": "extra",
-   "icon": "youtube",
-   "title": "Help with YouTube earnings withdrawal",
-   "en": "YouTube Earnings Withdrawal Assistance",
-   "short": "Guidance and help for eligible YouTubers to receive their earnings.",
-   "details": "For YouTubers with monetized channels who have trouble receiving earnings, we review and guide you through suitable ways to get paid. Hakimi Online is not affiliated with YouTube or Google and withdrawals are not guaranteed.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "course-facebook",
-   "category": "courses",
-   "icon": "facebook",
-   "title": "Facebook training course",
-   "en": "Facebook Course",
-   "short": "Learn to build, manage and grow a Facebook page the right way.",
-   "details": "Step-by-step training on creating and managing a page, posting and growing your audience. Message us on WhatsApp for course time, format and price.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "course-tiktok",
-   "category": "courses",
-   "icon": "tiktok",
-   "title": "TikTok training course",
-   "en": "TikTok Course",
-   "short": "From creating an account to making videos and going LIVE – learn TikTok professionally.",
-   "details": "Training on account setup, content creation, LIVE and follower growth. Message us on WhatsApp for course time, format and price.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  },
-  {
-   "id": "course-monetize",
-   "category": "courses",
-   "icon": "wallet",
-   "title": "Monetization & earning course",
-   "en": "Monetization Course",
-   "short": "Learn how to earn from Facebook, TikTok and YouTube.",
-   "details": "Training on each platform's monetization requirements, enabling monetization and ways to receive earnings. Message us on WhatsApp for course time, format and price.",
-   "price": "",
-   "available": true,
-   "featured": false,
-   "image": ""
-  }
- ],
- "vpn": {
-  "title": "VPN prices",
-  "lead": "Works on all internet connections. Each account is for one device only.",
-  "currency": "AFN",
-  "plans": [
-   {
-    "name": "1 month",
-    "price": "99",
-    "features": [
-     "1-month VPN package",
-     "One device",
-     "WhatsApp support"
-    ],
-    "best": false
-   },
-   {
-    "name": "3 months",
-    "price": "250",
-    "features": [
-     "3-month VPN package",
-     "One device",
-     "Save 47 AFN"
-    ],
-    "best": true
-   },
-   {
-    "name": "6 months",
-    "price": "499",
-    "features": [
-     "6-month VPN package",
-     "One device",
-     "Save 95 AFN"
-    ],
-    "best": false
-   },
-   {
-    "name": "1 year",
-    "price": "699",
-    "features": [
-     "1-year VPN package",
-     "One device",
-     "Save 489 AFN"
-    ],
-    "best": false
-   }
-  ]
- },
- "youtube": {
-  "eyebrow": "For YouTubers",
-  "title": "Earning on YouTube but can't receive your money?",
-  "paragraphs": [
-   "Are you a YouTuber with a monetized channel but having trouble receiving your earnings?",
-   "Hakimi Online is here to help! We help and guide eligible YouTubers who have trouble receiving their YouTube earnings.",
-   "You worked hard for this money. Let us help you find the right way to receive it."
-  ],
-  "items": [
-   "Help with YouTube earnings withdrawal",
-   "AdSense payment guidance",
-   "Help with payment methods",
-   "Help with payment problems",
-   "Guidance for eligible YouTubers"
-  ],
-  "button": "I need help receiving my YouTube earnings",
-  "message": "Hello Hakimi Online, I need help withdrawing my YouTube earnings.",
-  "note": "Hakimi Online is not affiliated with YouTube or Google. Withdrawals are not guaranteed and payment terms, identity verification and platform rules must be followed.",
-  "bannerTitle": "Your YouTube earnings should reach you!",
-  "bannerText": "Having trouble receiving YouTube earnings? Contact Hakimi Online for professional payment help.",
-  "bannerButton": "Contact us now"
- },
- "why": {
-  "title": "Why Hakimi Online?",
-  "items": [
-   {
-    "icon": "bolt",
-    "title": "Fast delivery",
-    "text": "Most orders are ready in the shortest time."
-   },
-   {
-    "icon": "user",
-    "title": "Professional work",
-    "text": "We do every job with care and experience."
-   },
-   {
-    "icon": "star",
-    "title": "Excellent quality",
-    "text": "Service quality is our first priority."
-   },
-   {
-    "icon": "headset",
-    "title": "Reliable support",
-    "text": "24/7 support via WhatsApp."
-   },
-   {
-    "icon": "tag",
-    "title": "Transparent pricing",
-    "text": "You know the price clearly before you order."
-   },
-   {
-    "icon": "heart",
-    "title": "Customer satisfaction",
-    "text": "Your satisfaction is our main goal."
-   },
-   {
-    "icon": "lock",
-    "title": "Secure transactions",
-    "text": "Your information and payment stay protected."
-   },
-   {
-    "icon": "chat",
-    "title": "Easy ordering",
-    "text": "Just one WhatsApp message is enough."
-   }
-  ]
- },
- "refund": {
-  "eyebrow": "Your satisfaction matters to us",
-  "title": "Not happy with our service? Let's make it right!",
-  "text": "Your money and satisfaction matter to us. If you are not satisfied with an eligible service, contact us within 24 hours of delivery. We review your request fairly and, if it qualifies under our refund policy, we return your money.",
-  "badges": [
-   "24-hour refund request window",
-   "Transparent refund policy",
-   "Customer protection",
-   "Honest communication",
-   "Dedicated support"
-  ],
-  "conditionsTitle": "Refund conditions",
-  "conditions": [
-   "Refund requests must be made within 24 hours of delivery.",
-   "Refund eligibility depends on the type of service.",
-   "Activated subscriptions, delivered digital products and third-party fees may not be refundable, as far as the law allows.",
-   "If we cannot deliver an eligible service, you can request a refund.",
-   "All requests are reviewed fairly."
-  ]
- },
- "payments": {
-  "title": "Payment methods",
-  "lead": "Whichever method is easiest for you. You get full payment instructions on WhatsApp after ordering.",
-  "items": [
-   {
-    "name": "HesabPay",
-    "icon": "wallet",
-    "info": "Pay with HesabPay"
-   },
-   {
-    "name": "AutomaPay",
-    "icon": "card",
-    "info": "Pay with AutomaPay"
-   },
-   {
-    "icon": "bank",
-    "name": "Bank account",
-    "info": "Bank transfer"
-   },
-   {
-    "icon": "paypal",
-    "name": "PayPal",
-    "info": "Pay with PayPal"
-   },
-   {
-    "icon": "transfer",
-    "name": "Hawala",
-    "info": "Money transfer (hawala)"
-   },
-   {
-    "icon": "mobile",
-    "name": "M-Paisa",
-    "info": "Pay with M-Paisa"
-   },
-   {
-    "icon": "handshake",
-    "name": "In-person payment",
-    "info": "Pay face to face"
-   },
-   {
-    "icon": "cash",
-    "name": "Cash payment",
-    "info": "Cash"
-   }
-  ]
- },
- "steps": {
-  "title": "How to order",
-  "items": [
-   {
-    "title": "Message us on WhatsApp",
-    "text": "Tap the order button on any service and WhatsApp opens with a ready message."
-   },
-   {
-    "title": "Tell us the service you need",
-    "text": "Say which service you need."
-   },
-   {
-    "title": "Get the price and conditions",
-    "text": "The price, conditions and payment method are sent to you."
-   },
-   {
-    "title": "Place your order and receive it",
-    "text": "Your order is registered and you receive the service."
-   }
-  ]
- },
- "trust": {
-  "title": "Payment & trust",
-  "items": [
-   "Clear information about every service",
-   "Transparent pricing",
-   "Clear payment instructions",
-   "Honest refund conditions",
-   "Customer-focused support",
-   "Reliable communication"
-  ]
- },
- "reviews": {
-  "title": "Customer reviews",
-  "empty": "No reviews yet. If you have used our services, send us your review on WhatsApp.",
-  "items": []
- },
- "faq": {
-  "title": "Frequently asked questions",
-  "items": [
-   {
-    "q": "How do I order?",
-    "a": "Tap the order button on any service. WhatsApp opens with a ready message; send it to get the price and payment instructions."
-   },
-   {
-    "q": "Which internet connections does the VPN work on?",
-    "a": "On all mobile networks and home Wi-Fi. If it ever doesn't connect, we change your server right away."
-   },
-   {
-    "q": "How many devices can I connect?",
-    "a": "Each VPN account is for one device only. For a second device, buy a separate account."
-   },
-   {
-    "q": "If the service doesn't work, do I get my money back?",
-    "a": "Request it within 24 hours of delivery. Your request is reviewed fairly and, if it qualifies under the refund conditions, your money is returned."
-   },
-   {
-    "q": "Which provinces do you serve?",
-    "a": "Our services are available in all provinces of Afghanistan. Everything is delivered online, so you can order from any province."
-   },
-   {
-    "q": "Are you an official representative of YouTube, TikTok or Facebook?",
-    "a": "No. Hakimi Online is an independent service provider and is not affiliated with these companies."
-   }
-  ]
- },
- "contactSection": {
-  "title": "Message us now",
-  "text": "Message us to order or for more information. We are at your service morning to night, weekends too."
- }
 }
