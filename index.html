@@ -136,7 +136,7 @@ h2 em{font-style:normal;color:var(--or2)}
 .sv .pic{position:relative;height:118px;background:var(--gg);display:grid;place-items:center;overflow:hidden}
 .sv .pic:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 120%,rgba(255,140,66,.55),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px)}
 .sv .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.sv .pic.ph{height:auto;aspect-ratio:1/1;background:#0c3b2e}.sv .pic.ph:before{display:none}.sv .pic.ph .ib{display:none}
+.sv .pic.ph{height:auto;aspect-ratio:auto;display:block;background:#0c3b2e}.sv .pic.ph img{position:relative;inset:auto;height:auto;display:block}.sv .pic.ph:before{display:none}.sv .pic.ph .ib{display:none}
 .sv .pic .ib{position:relative;width:66px;height:66px;border-radius:20px;background:#fff;color:var(--deep);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.18);transition:transform .3s}
 .sv:hover .pic .ib{transform:scale(1.08) rotate(-4deg)}
 .sv .pic .ib svg{width:34px;height:34px}
@@ -557,7 +557,7 @@ const card=s=>{
   <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
   <div class="bd"><h3>${esc(s.title)}</h3>${s.en?`<div class="enn">${esc(s.en)}</div>`:''}<p>${esc(s.short)}</p>
   ${s.details?`<details><summary>${t('more')}</summary><p>${esc(s.details)}</p></details>`:''}
-  <div class="row"><div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>
+  <div class="row">${s.hidePrice?'<span></span>':`<div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>`}
   <a class="btn or sm" href="${wa((C.orderMessage||'')+s.title)}" target="_blank" rel="noopener"${on?'':' aria-disabled="true" style="opacity:.55"'}>${S('whatsapp').replace('<svg','<svg style="width:18px;height:18px"')}${t('order')}</a></div></div></article>`};
 const visible=all.filter(s=>!s.hidden);
 $('#featGrid').innerHTML=visible.filter(s=>s.featured).map(card).join('');
