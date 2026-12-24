@@ -131,7 +131,7 @@
    "price": "",
    "available": true,
    "featured": false,
-   "image": ""
+   "image": "img/tiktok-live.avif"
   },
   {
    "id": "tiktok-ban",
@@ -144,7 +144,7 @@
    "price": "",
    "available": true,
    "featured": false,
-   "image": ""
+   "image": "img/tiktok-ban.avif"
   },
   {
    "id": "tiktok-security",
@@ -228,14 +228,15 @@
    "id": "surfshark-static",
    "category": "digital",
    "icon": "vpn",
-   "title": "Surfshark VPN Premium with static IP",
+   "title": "Surfshark VPN Premium – Static IP",
    "en": "Surfshark VPN Premium – Static IP",
-   "short": "3 months full validity with a static IP. Special price: 250 AFN.",
+   "short": "Surfshark VPN Premium account with a static IP, full 12-month validity.",
    "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
-   "price": "250 AFN",
+   "price": "",
    "available": true,
    "featured": true,
-   "image": "img/surfshark-3m.avif"
+   "image": "img/surfshark-12m.avif",
+   "hidePrice": true
   },
   {
    "id": "tg-pay",
