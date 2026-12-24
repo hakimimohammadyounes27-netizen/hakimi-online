@@ -131,7 +131,7 @@
    "price": "",
    "available": true,
    "featured": false,
-   "image": ""
+   "image": "img/tiktok-live.avif"
   },
   {
    "id": "tiktok-ban",
@@ -144,7 +144,7 @@
    "price": "",
    "available": true,
    "featured": false,
-   "image": ""
+   "image": "img/tiktok-ban.avif"
   },
   {
    "id": "tiktok-security",
@@ -230,12 +230,13 @@
    "icon": "vpn",
    "title": "د Surfshark VPN پریمیم اکاونټ له ثابت IP سره",
    "en": "Surfshark VPN Premium – Static IP",
-   "short": "۳ میاشتې بشپړ اعتبار له ثابت IP (Static IP) سره. ځانګړې بیه: ۲۵۰ افغانۍ.",
+   "short": "د Surfshark VPN پریمیم اکاونټ له ثابت IP (Static IP) سره، ۱۲ میاشتې بشپړ اعتبار.",
    "details": "ثابت او ځانګړی IP، لوړ او ثابت سرعت، ټولو سایټونو او اپلیکیشنونو ته لاسرسی، د ټیک‌ټاک، فیسبوک او یوټیوب لپاره مناسب، امنیت او د محرمیت ساتنه.",
-   "price": "۲۵۰ افغانۍ",
+   "price": "",
    "available": true,
    "featured": true,
-   "image": "img/surfshark-3m.avif"
+   "image": "img/surfshark-12m.avif",
+   "hidePrice": true
   },
   {
    "id": "tg-pay",
