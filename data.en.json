@@ -119,7 +119,7 @@
       "price": "299 AFN",
       "available": true,
       "featured": true,
-      "image": "img/tiktok-pro.avif",
+      "image": "img/tiktok-pro.webp",
       "imageAlt": "TikTok Professional Account poster – Hakimi Online"
     },
     {
@@ -235,14 +235,14 @@
       "icon": "vpn",
       "title": "Surfshark VPN Premium – Static IP",
       "en": "Surfshark VPN Premium – Static IP",
-      "short": "Surfshark VPN Premium account with a static IP, full 12-month validity.",
+      "short": "Surfshark VPN Premium account with a static IP, 3-month subscription (valid for 3 months).",
       "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
-      "price": "",
+      "price": "250 AFN",
       "available": true,
       "featured": true,
-      "image": "img/surfshark-12m.avif",
-      "hidePrice": true,
-      "imageAlt": "Surfshark VPN Premium – Static IP poster – Hakimi Online"
+      "image": "img/surfshark-3m.webp",
+      "hidePrice": false,
+      "imageAlt": "Surfshark VPN Premium with static IP poster – 3 months, 250 AFN – Hakimi Online"
     },
     {
       "id": "tg-pay",
