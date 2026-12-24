@@ -11,7 +11,7 @@
     "phone": "",
     "email": "",
     "city": "Kabul, Afghanistan",
-    "hours": "24/7 support",
+    "hours": "Support via WhatsApp",
     "orderMessage": "Hello Hakimi Online, I would like to order this service: "
   },
   "socials": [
@@ -66,7 +66,7 @@
     "button": "Order on WhatsApp",
     "button2": "View services",
     "chips": [
-      "24/7 support",
+      "Support via WhatsApp",
       "In all provinces",
       "Easy ordering via WhatsApp"
     ],
@@ -255,7 +255,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.52%20PM.jpeg",
+      "image": "img/tg-pay.webp",
       "imageAlt": "Telegram SMS Fee payment poster – Hakimi Online"
     },
     {
@@ -283,7 +283,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.51%20PM.jpeg",
+      "image": "img/virtual-number.webp",
       "imageAlt": "Virtual numbers poster – Hakimi Online"
     },
     {
@@ -297,7 +297,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.49%20PM.jpeg",
+      "image": "img/muse-ai.webp",
       "imageAlt": "Muse AI account & services poster – Hakimi Online"
     },
     {
@@ -311,7 +311,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.50%20PM.jpeg",
+      "image": "img/pubg-uc.webp",
       "imageAlt": "PUBG Mobile UC poster – Hakimi Online"
     },
     {
@@ -346,8 +346,8 @@
       "icon": "user",
       "title": "Professional accounts with warranty",
       "en": "Professional Accounts – Guaranteed",
-      "short": "Professional accounts, all guaranteed with warranty; fully remote, no need to visit in person.",
-      "details": "Professional social media accounts, created and set up carefully. All guaranteed with warranty and all done remotely. Message us on WhatsApp for details and price.",
+      "short": "Professional accounts with warranty; the warranty terms are explained on WhatsApp before you order. Fully remote, no need to visit in person.",
+      "details": "Professional social media accounts, created and set up carefully, all done remotely. The warranty terms for each account are explained clearly before you order. Message us on WhatsApp for details and price.",
       "price": "",
       "available": true,
       "featured": false,
@@ -459,8 +459,8 @@
     }
   ],
   "vpn": {
-    "title": "VPN prices",
-    "lead": "Works on all internet connections. Each account is for one device only.",
+    "title": "Surfshark VPN prices",
+    "lead": "Works on mobile networks and Wi-Fi. Each account is for one device only.",
     "currency": "AFN",
     "plans": [
       {
@@ -548,7 +548,7 @@
       {
         "icon": "headset",
         "title": "Reliable support",
-        "text": "24/7 support via WhatsApp."
+        "text": "Friendly support via WhatsApp."
       },
       {
         "icon": "tag",
@@ -672,7 +672,7 @@
   },
   "reviews": {
     "title": "Customer reviews",
-    "empty": "No reviews yet. If you have used our services, send us your review on WhatsApp.",
+    "empty": "No reviews yet. If you have used our services, send your review with the form below.",
     "items": []
   },
   "faq": {
@@ -707,5 +707,10 @@
   "contactSection": {
     "title": "Message us now",
     "text": "Message us to order or for more information. We are at your service morning to night, weekends too."
+  },
+  "video": {
+    "url": "",
+    "title": "",
+    "text": ""
   }
 }
