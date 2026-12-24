@@ -230,12 +230,12 @@
    "icon": "vpn",
    "title": "د Surfshark VPN پریمیم اکاونټ له ثابت IP سره",
    "en": "Surfshark VPN Premium – Static IP",
-   "short": "۱۵ میاشتې بشپړ اعتبار له ثابت IP (Static IP) سره. ځانګړې بیه: ۳۰۰ افغانۍ.",
+   "short": "۳ میاشتې بشپړ اعتبار له ثابت IP (Static IP) سره. ځانګړې بیه: ۲۵۰ افغانۍ.",
    "details": "ثابت او ځانګړی IP، لوړ او ثابت سرعت، ټولو سایټونو او اپلیکیشنونو ته لاسرسی، د ټیک‌ټاک، فیسبوک او یوټیوب لپاره مناسب، امنیت او د محرمیت ساتنه.",
-   "price": "۳۰۰ افغانۍ",
+   "price": "۲۵۰ افغانۍ",
    "available": true,
    "featured": true,
-   "image": "img/WhatsApp%20Image%202026-12-23%20at%205.27.52%20PM%20%281%29.jpeg"
+   "image": "img/surfshark-3m.avif"
   },
   {
    "id": "tg-pay",
