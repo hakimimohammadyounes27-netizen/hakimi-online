@@ -73,15 +73,16 @@ legend{font-weight:800;color:var(--deep);padding:0 6px}
 </main>
 <div class="msg" id="msg"></div>
 <script>
-const OWNER='hakimimohammadyounes27-netizen',REPO='hakimi-online',FILE='data.json',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const OWNER='hakimimohammadyounes27-netizen',REPO='hakimi-online',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const $=s=>document.querySelector(s);
 $('#mk').innerHTML=HK_LOGO;
 let TOK='',D=null,SHA='',tab='services',dirty=false;
-const L={brand:'برند و لوگو',contact:'معلومات تماس',socials:'شبکه‌های اجتماعی',hero:'بخش بالای صفحه',about:'درباره ما',categories:'دسته‌های خدمات',services:'خدمات',vpn:'قیمت VPN',youtube:'درآمد یوتیوب',why:'چرا ما',refund:'بازپرداخت',payments:'روش‌های پرداخت',steps:'نحوه سفارش',trust:'اعتماد',reviews:'نظر مشتریان',faq:'سؤال‌ها',contactSection:'بخش تماس',
+const L={brand:'برند و لوگو',contact:'معلومات تماس',socials:'شبکه‌های اجتماعی',hero:'بخش بالای صفحه',about:'درباره ما',categories:'دسته‌های خدمات',services:'خدمات',vpn:'قیمت VPN',youtube:'درآمد یوتیوب',why:'چرا ما',refund:'بازپرداخت',payments:'روش‌های پرداخت',steps:'نحوه سفارش',trust:'اعتماد',reviews:'نظر مشتریان',faq:'سؤال‌ها',contactSection:'بخش تماس',video:'ویدیوی آموزشی',rating:'امتیاز (۱ تا ۵)',approved:'تأیید شده (در سایت نشان داده شود)',
 name:'نام',nameEn:'نام انگلیسی',slogan:'شعار',logoImage:'عکس لوگو (اختیاری)',whatsapp:'شماره واتس‌اپ (فقط عدد با کد کشور)',whatsappDisplay:'شماره واتس‌اپ برای نمایش',phone:'تلفن',email:'ایمیل',city:'شهر',hours:'ساعت کاری',orderMessage:'پیام آماده سفارش',id:'شناسه (انگلیسی، بدون فاصله)',username:'نام کاربری',url:'لینک صفحه',enabled:'فعال',badge:'نشان بالا',title:'عنوان',highlight:'بخش رنگی عنوان',text:'متن',button:'متن دکمه',button2:'متن دکمه دوم',chips:'برچسب‌ها (هر خط یکی)',image:'عکس (اختیاری)',imageAlt:'متن توضیح عکس (برای گوگل و افراد نابینا)',eyebrow:'برچسب کوچک',lead:'متن کوتاه',paragraphs:'پاراگراف‌ها (هر خط یکی)',quote:'جمله ویژه',icon:'آیکن',category:'دسته',en:'نام انگلیسی',short:'توضیح کوتاه',details:'معلومات کامل',price:'قیمت (خالی = در واتس‌اپ بپرسید)',available:'موجود است',featured:'نمایش در خدمات ویژه',hidden:'پنهان',currency:'واحد پول',plans:'بسته‌ها',features:'ویژگی‌ها (هر خط یکی)',best:'پرفروش‌ترین',items:'موارد',message:'پیام آماده واتس‌اپ',note:'یادداشت',bannerTitle:'عنوان بنر',bannerText:'متن بنر',bannerButton:'دکمه بنر',badges:'نشان‌ها (هر خط یکی)',conditionsTitle:'عنوان شرایط',conditions:'شرایط (هر خط یکی)',info:'توضیح',empty:'متن وقتی نظری نیست',q:'سؤال',a:'جواب'};
-const TABS=['services','categories','vpn','hero','about','youtube','refund','payments','why','steps','trust','reviews','faq','socials','contact','contactSection','brand','json'];
+const TABS=['services','categories','vpn','hero','about','youtube','refund','payments','why','steps','trust','reviews','faq','video','socials','contact','contactSection','brand','json'];
 const lab=k=>L[k]||k;
 const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',3000)};
+let FILE=sessionStorage.getItem('hk_f')||'data.json';const LANGF={'data.json':'دری (اصلی)','data.ps.json':'پشتو','data.en.json':'انگلیسی'};
 const b64e=s=>btoa(unescape(encodeURIComponent(s)));
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return r.json()}
@@ -111,15 +112,17 @@ function list(arr,box,key){
     bt('▼','',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];mark();draw()}});
     bt('حذف','rd',()=>{if(confirm('این مورد حذف شود؟')){arr.splice(i,1);mark();draw()}});
     const b=document.createElement('div');b.className='ib';form(it,b);d.append(h,b);wrap.append(d)});
-    const add=document.createElement('button');add.type='button';add.className='gr';add.textContent='+ افزودن مورد تازه';add.onclick=()=>{const n=arr.length?blank(arr[0]):{title:''};if('id' in n)n.id=(key||'item')+'-'+Date.now().toString(36);if('available' in n)n.available=true;if('enabled' in n)n.enabled=true;if('featured' in n)n.featured=false;if('icon' in n)n.icon='check';if(key==='services'&&D.categories&&D.categories[0])n.category=D.categories[0].id;arr.push(n);mark();draw();wrap.lastElementChild.previousElementSibling.classList.remove('closed')};wrap.append(add)};
+    const add=document.createElement('button');add.type='button';add.className='gr';add.textContent='+ افزودن مورد تازه';add.onclick=()=>{const n=arr.length?blank(arr[0]):(tab==='reviews'?{name:'',rating:'5',text:'',approved:true}:{title:''});if('id' in n)n.id=(key||'item')+'-'+Date.now().toString(36);if('available' in n)n.available=true;if('enabled' in n)n.enabled=true;if('featured' in n)n.featured=false;if('icon' in n)n.icon='check';if(key==='services'&&D.categories&&D.categories[0])n.category=D.categories[0].id;arr.push(n);mark();draw();wrap.lastElementChild.previousElementSibling.classList.remove('closed')};wrap.append(add)};
   draw();
 }
 function render(){
   $('#tabs').innerHTML='';TABS.forEach(t=>{const b=document.createElement('button');b.textContent=t==='json'?'همه معلومات (پیشرفته)':lab(t);b.setAttribute('aria-pressed',t===tab);b.onclick=()=>{tab=t;render()};$('#tabs').append(b)});
-  const p=$('#panel');p.innerHTML='';
+  const p=$('#panel');p.innerHTML='';{const w=document.createElement('label');w.className='f';w.style.maxWidth='320px';w.innerHTML='<span>زبان محتوا که ویرایش می‌کنید</span>';const sl=document.createElement('select');Object.entries(LANGF).forEach(([f,n])=>sl.add(new Option(n,f,false,f===FILE)));sl.onchange=async()=>{if(dirty&&!confirm('تغییرات ذخیره‌نشده از بین می‌رود. ادامه می‌دهید؟')){sl.value=FILE;return}FILE=sl.value;sessionStorage.setItem('hk_f',FILE);dirty=false;$('#save').disabled=true;try{await load();render();toast('زبان عوض شد: '+LANGF[FILE])}catch(e){toast('بارگذاری نشد: '+e.message)}};w.append(sl);p.append(w)}
   if(tab==='json'){p.innerHTML='<p class="help">ویرایش مستقیم همه معلومات. فقط اگر مطمئن هستید.</p>';const t=document.createElement('textarea');t.dir='ltr';t.style.minHeight='60vh';t.style.fontFamily='monospace';t.value=JSON.stringify(D,null,2);t.oninput=()=>{try{D=JSON.parse(t.value);mark();t.style.outlineColor=''}catch(e){t.style.outlineColor='red'}};p.append(t);return}
   const v=D[tab];const h=document.createElement('h2');h.style.marginTop='0';h.textContent=lab(tab);p.append(h);
   if(tab==='socials')p.insertAdjacentHTML('beforeend','<p class="help">برای هر شبکه لینک صفحه را بگذارید. شبکه‌ای که لینک ندارد یا فعال نیست، در سایت نشان داده نمی‌شود.</p>');
+  if(tab==='reviews')p.insertAdjacentHTML('beforeend','<p class="help">نظرهایی که مشتریان از فورم سایت در واتس‌اپ می‌فرستند، بعد از بررسی اینجا اضافه کنید. فقط نظرهای «تأیید شده» در سایت دیده می‌شوند. نظرها در هر سه زبان از فایل <b>دری (اصلی)</b> نشان داده می‌شوند؛ پس آن‌ها را در دری اضافه کنید. هرگز نظر ساختگی نگذارید.</p>');
+  if(tab==='video')p.insertAdjacentHTML('beforeend','<p class="help">لینک یوتیوب (یا فایل mp4) ویدیوی آموزش استفاده از سایت را بگذارید. تا وقتی لینک خالی است، این بخش در سایت دیده نمی‌شود.</p>');
   if(tab==='services')p.insertAdjacentHTML('beforeend','<p class="help">خدمت تازه با «افزودن مورد تازه». برای پنهان کردن، تیک «پنهان» را بزنید. ترتیب را با ▲ ▼ عوض کنید.</p>');
   if(Array.isArray(v)){list(v,p,tab)}else form(v,p);
 }
