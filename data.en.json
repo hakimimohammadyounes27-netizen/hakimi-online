@@ -320,8 +320,8 @@
       "icon": "wallet",
       "title": "PayPal services",
       "en": "PayPal Services",
-      "short": "Help with PayPal-related tasks and online payments.",
-      "details": "We help with PayPal-related tasks and online payments. Message us for details.",
+      "short": "PayPal payment assistance: if you need to pay for something with PayPal, we may be able to make the payment for you.",
+      "details": "If you need to pay for something with PayPal, we may be able to make the payment on your behalf. Availability, fees and payment details are confirmed with you before we start. Not every transaction or merchant is supported.",
       "price": "",
       "available": true,
       "featured": false,
@@ -610,11 +610,6 @@
         "icon": "bank",
         "name": "Bank account",
         "info": "Bank transfer"
-      },
-      {
-        "icon": "paypal",
-        "name": "PayPal",
-        "info": "Pay with PayPal"
       },
       {
         "icon": "transfer",
