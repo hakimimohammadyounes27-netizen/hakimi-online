@@ -255,7 +255,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/tg-pay.webp",
+      "image": "",
       "imageAlt": "پوستر پرداخت SMS Fee تلگرام – حکیمی آنلاین"
     },
     {
@@ -344,10 +344,10 @@
       "id": "accounts",
       "category": "digital",
       "icon": "user",
-      "title": "ساخت اکانت‌های حرفه‌ای با گارانتی",
-      "en": "Professional Accounts – Guaranteed",
-      "short": "اکانت‌های حرفه‌ای با گارانتی؛ شرایط گارانتی قبل از سفارش در واتس‌اپ گفته می‌شود. کاملاً از راه دور و بدون نیاز به مراجعه حضوری.",
-      "details": "اکانت‌های حرفه‌ای شبکه‌های اجتماعی، ساخته و تنظیم‌شده با دقت، همه از راه دور. شرایط گارانتی هر اکانت پیش از سفارش به‌طور واضح گفته می‌شود. برای جزئیات و قیمت در واتس‌اپ پیام بدهید.",
+      "title": "ساخت اکانت‌های حرفه‌ای با گارانتی ۳۰ روزه",
+      "en": "Professional Accounts – 30-Day Warranty",
+      "short": "اکانت‌های حرفه‌ای با گارانتی ۳۰ روزه؛ شرایط گارانتی قبل از سفارش در واتس‌اپ گفته می‌شود. کاملاً از راه دور و بدون نیاز به مراجعه حضوری.",
+      "details": "اکانت‌های حرفه‌ای شبکه‌های اجتماعی، ساخته و تنظیم‌شده با دقت، همه از راه دور. هر اکانت گارانتی ۳۰ روزه دارد و شرایط گارانتی پیش از سفارش به‌طور واضح گفته می‌شود. برای جزئیات و قیمت در واتس‌اپ پیام بدهید.",
       "price": "",
       "available": true,
       "featured": false,
@@ -599,30 +599,36 @@
       {
         "name": "حساب پی",
         "icon": "wallet",
+        "image": "img/payments/hesabpay.png",
         "info": "پرداخت با HesabPay"
       },
       {
         "name": "اتوما پی",
         "icon": "card",
+        "image": "img/payments/automapay.svg",
         "info": "پرداخت با AutomaPay"
       },
       {
         "icon": "transfer",
+        "image": "img/payments/hawala.svg",
         "name": "حواله",
         "info": "حواله پولی"
       },
       {
         "icon": "mobile",
+        "image": "img/payments/m-paisa.svg",
         "name": "ام‌پیسا",
         "info": "پرداخت با M-Paisa"
       },
       {
         "icon": "handshake",
+        "image": "img/payments/in-person.svg",
         "name": "پرداخت حضوری",
         "info": "پرداخت رو در رو"
       },
       {
         "icon": "cash",
+        "image": "img/payments/cash.svg",
         "name": "پرداخت نقدی",
         "info": "پول نقد"
       }

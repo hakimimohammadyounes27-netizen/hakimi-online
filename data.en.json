@@ -255,7 +255,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/tg-pay.webp",
+      "image": "",
       "imageAlt": "Telegram SMS Fee payment poster – Hakimi Online"
     },
     {
@@ -344,10 +344,10 @@
       "id": "accounts",
       "category": "digital",
       "icon": "user",
-      "title": "Professional accounts with warranty",
-      "en": "Professional Accounts – Guaranteed",
-      "short": "Professional accounts with warranty; the warranty terms are explained on WhatsApp before you order. Fully remote, no need to visit in person.",
-      "details": "Professional social media accounts, created and set up carefully, all done remotely. The warranty terms for each account are explained clearly before you order. Message us on WhatsApp for details and price.",
+      "title": "Professional accounts with 30-day warranty",
+      "en": "Professional Accounts – 30-Day Warranty",
+      "short": "Professional accounts with a 30-day warranty; the warranty terms are explained on WhatsApp before you order. Fully remote, no need to visit in person.",
+      "details": "Professional social media accounts, created and set up carefully, all done remotely. Each account has a 30-day warranty, and the warranty terms are explained clearly before you order. Message us on WhatsApp for details and price.",
       "price": "",
       "available": true,
       "featured": false,
@@ -599,30 +599,36 @@
       {
         "name": "HesabPay",
         "icon": "wallet",
+        "image": "img/payments/hesabpay.png",
         "info": "Pay with HesabPay"
       },
       {
         "name": "AutomaPay",
         "icon": "card",
+        "image": "img/payments/automapay.svg",
         "info": "Pay with AutomaPay"
       },
       {
         "icon": "transfer",
+        "image": "img/payments/hawala.svg",
         "name": "Hawala",
         "info": "Money transfer (hawala)"
       },
       {
         "icon": "mobile",
+        "image": "img/payments/m-paisa.svg",
         "name": "M-Paisa",
         "info": "Pay with M-Paisa"
       },
       {
         "icon": "handshake",
+        "image": "img/payments/in-person.svg",
         "name": "In-person payment",
         "info": "Pay face to face"
       },
       {
         "icon": "cash",
+        "image": "img/payments/cash.svg",
         "name": "Cash payment",
         "info": "Cash"
       }

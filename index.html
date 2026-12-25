@@ -234,8 +234,8 @@ h2 em{font-style:normal;color:var(--or2)}
 /* payments */
 .pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .pc{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;border:1px solid var(--line);box-shadow:var(--sh)}
-.pc i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gg);color:#fff;flex:none}
-.pc:nth-child(even) i{background:var(--og)}
+.pc i{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:#087F5B;flex:none}
+.pc i img{width:44px;height:44px;object-fit:contain;display:block}
 .pc i svg{width:24px;height:24px}
 .pc b{display:block;font-size:16px}
 .pc small{color:var(--mute);font-size:13px}
@@ -618,7 +618,7 @@ $('#rConds').innerHTML=(R.conditions||[]).map(c=>`<li>${esc(c)}</li>`).join('');
 
 /* payments */
 const P=D.payments||{};txt('pTitle',P.title);txt('pLead',P.lead);
-$('#payGrid').innerHTML=(P.items||[]).filter(p=>!p.hidden).map(p=>`<div class="pc"><i>${I(p.icon)}</i><div><b>${esc(p.name)}</b><small>${esc(p.info)}</small></div></div>`).join('');
+$('#payGrid').innerHTML=(P.items||[]).filter(p=>!p.hidden).map(p=>`<div class="pc"><i>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" width="44" height="44">`:I(p.icon)}</i><div><b>${esc(p.name)}</b><small>${esc(p.info)}</small></div></div>`).join('');
 
 /* steps */
 const ST=D.steps||{};txt('sTitle',ST.title);

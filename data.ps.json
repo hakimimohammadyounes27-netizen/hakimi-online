@@ -255,7 +255,7 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/tg-pay.webp",
+      "image": "",
       "imageAlt": "پوستر: د ټلګرام SMS Fee تادیه – حکیمي آنلاین"
     },
     {
@@ -344,10 +344,10 @@
       "id": "accounts",
       "category": "digital",
       "icon": "user",
-      "title": "له ګرنټي سره مسلکي اکاونټونه",
-      "en": "Professional Accounts – Guaranteed",
-      "short": "له ګرنټي سره مسلکي اکاونټونه؛ د ګرنټي شرایط له فرمایش مخکې په واټساپ کې ویل کېږي. بشپړ له لرې، حضوري راتګ ته اړتیا نشته.",
-      "details": "د ټولنیزو رسنیو مسلکي اکاونټونه، په دقت جوړ او تنظیم شوي، ټول له لرې. د هر اکاونټ د ګرنټي شرایط له فرمایش مخکې په روښانه ډول ویل کېږي. د جزییاتو او بیې لپاره په واټساپ کې پیغام راکړئ.",
+      "title": "له ۳۰ ورځنۍ ګرنټي سره مسلکي اکاونټونه",
+      "en": "Professional Accounts – 30-Day Warranty",
+      "short": "له ۳۰ ورځنۍ ګرنټي سره مسلکي اکاونټونه؛ د ګرنټي شرایط له فرمایش مخکې په واټساپ کې ویل کېږي. بشپړ له لرې، حضوري راتګ ته اړتیا نشته.",
+      "details": "د ټولنیزو رسنیو مسلکي اکاونټونه، په دقت جوړ او تنظیم شوي، ټول له لرې. هر اکاونټ ۳۰ ورځنۍ ګرنټي لري او د ګرنټي شرایط له فرمایش مخکې په روښانه ډول ویل کېږي. د جزییاتو او بیې لپاره په واټساپ کې پیغام راکړئ.",
       "price": "",
       "available": true,
       "featured": false,
@@ -599,30 +599,36 @@
       {
         "name": "حساب پې",
         "icon": "wallet",
+        "image": "img/payments/hesabpay.png",
         "info": "د HesabPay له لارې تادیه"
       },
       {
         "name": "اتوما پې",
         "icon": "card",
+        "image": "img/payments/automapay.svg",
         "info": "د AutomaPay له لارې تادیه"
       },
       {
         "icon": "transfer",
+        "image": "img/payments/hawala.svg",
         "name": "حواله",
         "info": "د پیسو حواله"
       },
       {
         "icon": "mobile",
+        "image": "img/payments/m-paisa.svg",
         "name": "ام‌پیسه",
         "info": "د M-Paisa له لارې تادیه"
       },
       {
         "icon": "handshake",
+        "image": "img/payments/in-person.svg",
         "name": "حضوري تادیه",
         "info": "مخامخ تادیه"
       },
       {
         "icon": "cash",
+        "image": "img/payments/cash.svg",
         "name": "نغدي تادیه",
         "info": "نغدې پیسې"
       }
