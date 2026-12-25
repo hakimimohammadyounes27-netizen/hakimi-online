@@ -386,4 +386,8 @@ footer a:hover{color:var(--gold)}
   .art-c{gap:12px}.art-c img{width:72px;height:72px}
   .tbl td,.tbl th{padding:9px 11px}
 }
+@media (max-width:374px){
+  .top .wrap{gap:6px}.brand{gap:6px}.brand img{width:32px;height:32px}.brand b{font-size:14px}
+  .lang summary svg{display:none}
+}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
