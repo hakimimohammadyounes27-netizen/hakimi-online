@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="تیک‌تاک، فیسبوک، VPN سرف‌شارک، تلگرام، شماره مجازی، یوسی پابجی، پی‌پال، ساخت وبسایت و دامنه. سفارش از واتس‌اپ.">
 <meta name="twitter:image" content="https://hakimionline.online/logo.webp">
 <meta property="og:locale:alternate" content="ps_AF"><meta property="og:locale:alternate" content="en_AF">
-<script>(function(){var l=new URLSearchParams(location.search).get('lang');var T={ps:['حکیمي آنلاین | په ټول افغانستان کې آنلاین خدمتونه: ټیک‌ټاک، فیسبوک، VPN، یوسي پبجي','د ټیک‌ټاک او فیسبوک خدمتونه، Surfshark VPN، د تلګرام SMS Fee، مجازي شمېره، یوسي پبجي، پې‌پال، ویبسایټ او ډومین. په واټساپ کې فرمایش ورکړئ.'],en:['Hakimi Online | Online digital services across Afghanistan: TikTok, Facebook, VPN, PUBG UC','TikTok and Facebook services, Surfshark VPN, Telegram SMS Fee, virtual numbers, PUBG UC, PayPal help, website design and domains for customers across Afghanistan. Order on WhatsApp.']};if(T[l]){var c=document.querySelector('link[rel=canonical]');c.href='https://hakimionline.online/?lang='+l;document.title=T[l][0];document.querySelector('meta[name=description]').content=T[l][1];var o=document.querySelector('meta[property="og:url"]');if(o)o.content=c.href;}})();</script>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');var T={ps:['حکیمي آنلاین | په ټول افغانستان کې آنلاین خدمتونه: ټیک‌ټاک، فیسبوک، VPN، یوسي پبجي','د ټیک‌ټاک او فیسبوک خدمتونه، Surfshark VPN، د ټلګرام SMS Fee، مجازي شمېره، یوسي پبجي، پې‌پال، ویبسایټ او ډومین. په واټساپ کې فرمایش ورکړئ.'],en:['Hakimi Online | Online digital services across Afghanistan: TikTok, Facebook, VPN, PUBG UC','TikTok and Facebook services, Surfshark VPN, Telegram SMS Fee, virtual numbers, PUBG UC, PayPal payment assistance, website design and domains for customers across Afghanistan. Order on WhatsApp.']};if(T[l]){var c=document.querySelector('link[rel=canonical]');c.href='https://hakimionline.online/?lang='+l;document.title=T[l][0];document.querySelector('meta[name=description]').content=T[l][1];var o=document.querySelector('meta[property="og:url"]');if(o)o.content=c.href;}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_AF">
 <meta property="og:site_name" content="حکیمی آنلاین">
@@ -168,6 +168,7 @@ h2 em{font-style:normal;color:var(--or2)}
 .sv .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed var(--line)}
 .sv .pr{font-size:13px;color:var(--mute);line-height:1.4}
 .sv .pr b{display:block;font-size:16px;color:var(--or2);font-weight:900}
+.sv .vpl{list-style:none;margin:0 0 14px;padding:0;font-size:14.5px}.sv .vpl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--soft)}.sv .vpl li+li{border-top:1px solid var(--line)}.sv .vpl b{color:var(--or2)}
 .empty{text-align:center;color:var(--mute)}
 
 /* yt banner */
@@ -312,13 +313,16 @@ html[lang=en] .nav a{padding:8px 9px;font-size:14.5px}
 .lang button:focus-visible{outline:2px solid var(--or)}
 html[lang=en] body{font-family:Vazirmatn,system-ui,sans-serif}
 html[lang=en] .sv .enn{display:none}
-@media (max-width:920px){.lang{margin-inline-start:auto}.burger{margin-inline-start:6px}}
-@media (max-width:600px){.top .wrap{gap:8px}.brand small{display:none}.brand b{font-size:15px!important}.brand .mk{width:36px!important;height:36px!important}.lang button{padding:5px 7px;font-size:12.5px}.burger{width:38px;height:38px}}
-@media (max-width:1100px){.top .soc{display:none}.why,.pays{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:920px){
-  .nav{display:none}.top .cta{display:none}.burger{display:grid}
+.top .wrap{max-width:1400px}.nav li{flex:none}
+@media (max-width:1400px){.top .soc{display:none}.nav a,html[lang=en] .nav a{padding:8px 7px;font-size:14px}}
+@media (max-width:1240px){.nav{display:none}.burger{display:grid;margin-inline-start:6px}.top .cta{margin-inline-start:auto}
   .open .nav{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:#087F5B;padding:10px 16px 16px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
-  .open .nav a{padding:13px 14px;font-size:16px}
+  .open .nav a,html[lang=en] .open .nav a{padding:13px 14px;font-size:16px}}
+@media (max-width:920px){.lang{margin-inline-start:auto}}
+@media (max-width:600px){.top .wrap{gap:8px}.brand small{display:none}.brand b{font-size:15px!important}.brand .mk{width:36px!important;height:36px!important}.lang button{padding:5px 7px;font-size:12.5px}.burger{width:38px;height:38px}}
+@media (max-width:1100px){.why,.pays{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:920px){
+  .top .cta{display:none}
   .hero .wrap,.about,.yt,.ref,.ct{grid-template-columns:minmax(0,1fr)}
   .art{max-width:380px}
   .plans,.steps,.revs{grid-template-columns:minmax(0,1fr)}
@@ -515,7 +519,7 @@ html[lang=en] .sv .enn{display:none}
   <div class="wrap">
     <div><a class="brand" href="#home"><span class="mk" id="logoFoot"></span><span><b>Hakimi <span>Online</span></b><small data-t="brandFa">حکیمی آنلاین</small></span></a><p id="fSlogan"></p></div>
     <div class="soc" data-soc></div>
-    <nav class="seo-links" aria-label="خدمات در افغانستان"><a href="vpn-afghanistan.html">وی پی ان افغانستان</a><a href="netflix-afghanistan.html">نتفلیکس افغانستان</a><a href="pubg-uc-afghanistan.html">یوسی پابجی افغانستان</a><a href="tiktok-afghanistan.html">اکانت تیک‌تاک افغانستان</a><a href="facebook-afghanistan.html">پیج فیسبوک افغانستان</a><a href="virtual-number-afghanistan.html">شماره مجازی افغانستان</a><a href="telegram-sms-fee-afghanistan.html">پرداخت SMS Fee تلگرام</a><a href="youtube-afghanistan.html">یوتیوب افغانستان</a><a href="website-domain-afghanistan.html">ساخت وبسایت و خرید دامنه در افغانستان</a><a href="paypal-afghanistan.html">خدمات پی‌پال افغانستان</a><a href="muse-ai-afghanistan.html">اکانت Muse AI افغانستان</a><a href="afghanistan-coverage.html">خدمات در همه ولایت‌های افغانستان</a><a href="blog/" data-t="fBlog" hreflang="fa-AF">مقاله‌ها و راهنماها</a></nav>
+    <nav class="seo-links" aria-label="خدمات در افغانستان"><a href="vpn-afghanistan.html">وی پی ان افغانستان</a><a href="netflix-afghanistan.html">نتفلیکس افغانستان</a><a href="pubg-uc-afghanistan.html">یوسی پابجی افغانستان</a><a href="tiktok-afghanistan.html">اکانت تیک‌تاک افغانستان</a><a href="facebook-afghanistan.html">پیج فیسبوک افغانستان</a><a href="virtual-number-afghanistan.html">شماره مجازی افغانستان</a><a href="telegram-sms-fee-afghanistan.html">پرداخت SMS Fee تلگرام</a><a href="youtube-afghanistan.html">یوتیوب افغانستان</a><a href="website-domain-afghanistan.html">ساخت وبسایت و خرید دامنه در افغانستان</a><a href="paypal-afghanistan.html">کمک در پرداخت با پی‌پال در افغانستان</a><a href="muse-ai-afghanistan.html">اکانت Muse AI افغانستان</a><a href="afghanistan-coverage.html">خدمات در همه ولایت‌های افغانستان</a><a href="blog/" data-t="fBlog" hreflang="fa-AF">مقاله‌ها و راهنماها</a></nav>
     <nav class="seo-links info-links" aria-label="معلومات و پشتیبانی" data-ta="iNav"><a href="prices.html" data-lh="prices.html" data-t="iL0">قیمت‌ها</a><a href="order.html" data-lh="order.html" data-t="iL1">فورم سفارش</a><a href="support.html" data-lh="support.html" data-t="iL2">پشتیبانی و پیگیری سفارش</a><a href="faq.html" data-lh="faq.html" data-t="iL3">سؤال‌های معمول</a><a href="refund.html" data-lh="refund.html" data-t="iL4">پالیسی بازپرداخت</a><a href="delivery.html" data-lh="delivery.html" data-t="iL5">تحویل خدمات</a><a href="terms.html" data-lh="terms.html" data-t="iL6">شرایط استفاده</a><a href="privacy.html" data-lh="privacy.html" data-t="iL7">حریم خصوصی</a><a href="social-media-services.html" data-lh="social-media-services.html" data-t="iL8">خدمات شبکه‌های اجتماعی</a><a href="digital-services.html" data-lh="digital-services.html" data-t="iL9">اشتراک‌ها و خدمات دیجیتال</a><a href="business-services.html" data-lh="business-services.html" data-t="iL10">خدمات کسب‌وکار</a></nav>
     <div class="copy"><span>© <span id="yr"></span> Hakimi Online</span><span id="fCity"></span></div>
   </div>
@@ -567,11 +571,14 @@ const all=(D.services||[]);
 const card=(s,np)=>{
   if(np&&s.featured)s=Object.assign({},s,{image:''});
   const on=s.available!==false;
+  /* the VPN card shows the same plans as the price table */
+  const vp=s.id==='surfshark'&&!s.price&&((D.vpn||{}).plans||[]).length?D.vpn.plans:null;
   return `<article class="sv">
   <div class="pic${s.image?' ph':''}">${s.image?`<img src="${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('ph');this.remove()">`:''}<div class="ib">${I(s.icon)}</div>${s.featured?'<span class="ft">'+t('special')+'</span>':''}<span class="st${on?'':' off'}">${on?t('avail'):t('unavail')}</span></div>
   <div class="bd"><h3>${esc(s.title)}</h3>${s.en?`<div class="enn">${esc(s.en)}</div>`:''}<p>${esc(s.short)}</p>
   ${s.details?`<details><summary>${t('more')}</summary><p>${esc(s.details)}</p></details>`:''}
-  <div class="row">${s.hidePrice?'<span></span>':`<div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>`}
+  ${vp?`<ul class="vpl" aria-label="${t('price')}">${vp.map(p=>`<li><span>${esc(p.name)}</span><b>${esc(p.price)} ${esc(D.vpn.currency)}</b></li>`).join('')}</ul>`:''}
+  <div class="row">${s.hidePrice||vp?'<span></span>':`<div class="pr">${t('price')}<b>${s.price?esc(s.price):t('ask')}</b></div>`}
   <a class="btn or sm" href="${wa((C.orderMessage||'')+s.title)}" target="_blank" rel="noopener"${on?'':' aria-disabled="true" style="opacity:.55"'}>${S('whatsapp').replace('<svg','<svg style="width:18px;height:18px"')}${t('order')}</a></div></div></article>`};
 const visible=all.filter(s=>!s.hidden);
 $('#featGrid').innerHTML=visible.filter(s=>s.featured).map(s=>card(s)).join('');
@@ -638,7 +645,7 @@ $('#rvForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#rvN').
 {const VD=D.video||{},vu=(VD.url||'').trim();const yt=vu.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
  if(!vu){$('#video').hidden=true}else{if(VD.title)$('#video h2').textContent=VD.title;$('#vidBox').innerHTML=(yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+yt[1]+'" title="'+esc(VD.title||t('hVid'))+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>':/\.(mp4|webm)(\?|$)/i.test(vu)?'<video controls preload="none" src="'+esc(vu)+'"></video>':'<a class="btn or" href="'+esc(vu)+'" target="_blank" rel="noopener">'+esc(VD.title||t('hVid'))+'</a>')+(VD.text?'<p class="vid-t">'+esc(VD.text)+'</p>':'')}}
 /* footer service links in the page language */
-{const FL={ps:['وي پي ان په افغانستان کې','نټفلیکس په افغانستان کې','پبجي یوسي په افغانستان کې','ټیک‌ټاک اکاونټونه په افغانستان کې','فیسبوک پېجونه په افغانستان کې','مجازي شمېرې په افغانستان کې','د ټلګرام SMS Fee تادیه','یوټیوب خدمتونه په افغانستان کې','ویبسایټ جوړول او ډومین','د پې‌پال خدمتونه','د Muse AI اکاونټ','په ټولو ولایتونو کې خدمتونه'],en:['VPN in Afghanistan','Netflix in Afghanistan','PUBG UC in Afghanistan','TikTok accounts in Afghanistan','Facebook pages in Afghanistan','Virtual numbers in Afghanistan','Telegram SMS Fee payment','YouTube services in Afghanistan','Website design & domains','PayPal services','Muse AI accounts','Coverage in all provinces']}[LG];
+{const FL={ps:['وي پي ان په افغانستان کې','نټفلیکس په افغانستان کې','پبجي یوسي په افغانستان کې','ټیک‌ټاک اکاونټونه په افغانستان کې','فیسبوک پېجونه په افغانستان کې','مجازي شمېرې په افغانستان کې','د ټلګرام SMS Fee تادیه','یوټیوب خدمتونه په افغانستان کې','ویبسایټ جوړول او ډومین','د پې‌پال له لارې د تادیې مرسته','د Muse AI اکاونټ','په ټولو ولایتونو کې خدمتونه'],en:['VPN in Afghanistan','Netflix in Afghanistan','PUBG UC in Afghanistan','TikTok accounts in Afghanistan','Facebook pages in Afghanistan','Virtual numbers in Afghanistan','Telegram SMS Fee payment','YouTube services in Afghanistan','Website design & domains','PayPal payment assistance','Muse AI accounts','Coverage in all provinces']}[LG];
  const nv=document.querySelector('.seo-links');if(nv){nv.setAttribute('aria-label',t('seoT'));if(FL)[...nv.querySelectorAll('a')].forEach((a,i)=>{if(FL[i]){a.textContent=FL[i];a.href=LG+'/'+a.getAttribute('href');a.hreflang=LG}})}}
  document.querySelectorAll('[data-lh]').forEach(a=>{if(LG!=='fa'){a.href=LG+'/'+a.dataset.lh;a.hreflang=LG}});document.querySelectorAll('[data-ta]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.ta)));
 
