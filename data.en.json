@@ -639,12 +639,12 @@
     "title": "How to order",
     "items": [
       {
-        "title": "Message us on WhatsApp",
-        "text": "Tap the order button on any service and WhatsApp opens with a ready message."
+        "title": "Choose a service",
+        "text": "Tap Order Now on any service, or add several services to the cart."
       },
       {
-        "title": "Tell us the service you need",
-        "text": "Say which service you need."
+        "title": "Send your order on WhatsApp",
+        "text": "Fill in the order form and press Send in WhatsApp."
       },
       {
         "title": "Get the price and conditions",
@@ -677,7 +677,7 @@
     "items": [
       {
         "q": "How do I order?",
-        "a": "Tap the order button on any service. WhatsApp opens with a ready message; send it to get the price and payment instructions."
+        "a": "Choose a service and tap Order Now, or add it to the cart. Fill in the order form and press Send in WhatsApp; you get the price and payment instructions there."
       },
       {
         "q": "Which internet connections does the VPN work on?",

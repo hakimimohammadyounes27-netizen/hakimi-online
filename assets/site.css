@@ -298,11 +298,11 @@ nav.bc a{color:#4fdcd2}
 .qty span{min-width:24px;text-align:center;font-weight:700}
 .rm svg{width:21px;height:21px}.rm{color:var(--err);margin-inline-start:auto}
 .sum{padding:22px}
-.sum .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0}
-.sum .row.t{border-top:1px solid var(--line);font-size:20px;font-weight:800;margin-top:6px;padding-top:14px}
-.sum .row span:last-child{text-align:end}
+.sum .row,.stp .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0}
+.sum .row.t,.stp .row.t{border-top:1px solid var(--line);font-size:20px;font-weight:800;margin-top:6px;padding-top:14px}
+.sum .row span:last-child,.stp .row span:last-child{text-align:end}
 .stp{padding:22px 24px;margin-bottom:18px}
-.stp h2{font-size:21px;display:flex;align-items:center;gap:12px}
+.stp h2{margin-bottom:8px;font-size:21px;display:flex;align-items:center;gap:12px}
 .stp h2 i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--og);display:grid;place-items:center;font-size:18px;flex:none}
 .pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;padding:0;margin:14px 0 0}
 .pm label{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--pay-bg);color:var(--pay-text);border:3px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;font-size:15px;line-height:1.4}

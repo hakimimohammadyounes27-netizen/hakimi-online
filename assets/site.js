@@ -133,7 +133,7 @@ HK.toast=()=>{let e=document.getElementById('toast');if(!e){e=document.createEle
 HK.pick=el=>{if(el.dataset.p)return el.dataset.p;const b=el.closest('[data-item]'),s=b&&b.querySelector('[data-plan]');if(!s)return'';const er=s.parentNode.querySelector('.err');
  if(!s.value){er.textContent=t(b.dataset.item==='pubg-uc'?'kerr':'perr');s.setAttribute('aria-invalid','true');s.focus();return null}er.textContent='';s.removeAttribute('aria-invalid');return s.value};
 document.addEventListener('click',e=>{const c=e.target.closest;if(!c)return;
- const a=e.target.closest('[data-add]');if(a){const p=HK.pick(a);if(p!==null){HK.cart.add(a.dataset.add,p);HK.toast();try{window.gtag&&gtag('event','add_to_cart',{service_id:a.dataset.add})}catch(x){}}return}
+ const a=e.target.closest('[data-add]');if(a){const p=HK.pick(a);if(p!==null){HK.cart.add(a.dataset.add,p);HK.toast()}return}
  const o=e.target.closest('[data-order]');if(o){const p=HK.pick(o);if(p===null){e.preventDefault();return}o.href=url('order.html?s='+o.dataset.order+(p?'&p='+p:''))}
  const l=e.target.closest('[data-lang]');if(l)try{localStorage.setItem('hk_lang',l.dataset.lang)}catch(x){}
  const top=document.getElementById('top'),bu=e.target.closest('#burger');

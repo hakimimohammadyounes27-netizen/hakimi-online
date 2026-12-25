@@ -66,7 +66,7 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
  const pay=()=>{const r=F.querySelector('input[name=pay]:checked');return r?pays[+r.value]:null};
  const check=()=>{const l=list(),bad=l.find(x=>HK.opts(x.x.id).length&&!x.o);return{one:!l.length?t('err'):bad?t(bad.x.id==='pubg-uc'?'kerr':'perr'):'',pay:pay()?'':t('payE')}};
  const text=()=>{const l=list(),T=totals(l),L=[t('hd'),t('ref')+': '+ref],k=t('pack');
-  l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));L.push(t('price')+': '+linePrice(x))});
+  l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));L.push(x.p?t('price')+': '+linePrice(x):t('later'))});
   if(l.length>1&&T.sum)L.push(t(T.ask?'totalP':'total')+': '+HK.money(T.sum));
   L.push(t('payT')+': '+pay().name);const d=$('d').value.trim(),n=$('n').value.trim();if(d)L.push(t('note')+': '+d);if(n)L.push(t('nm')+': '+n);return L.join('\n')};
  const upd=()=>{const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check();
