@@ -60,15 +60,15 @@
   ],
   "hero": {
     "badge": "Digital services in all provinces of Afghanistan",
-    "title": "Online services – fast, easy and reliable;",
-    "highlight": "everything in one place!",
-    "text": "Online services with excellent quality, high speed and reliable support. From TikTok and Facebook to VPN, PUBG UC, virtual numbers, domains and receiving YouTube earnings.",
-    "button": "Order on WhatsApp",
-    "button2": "View services",
+    "title": "Your Trusted Partner for",
+    "highlight": "Digital Services",
+    "text": "Get premium subscriptions and digital services quickly, safely and at clear prices.",
+    "button": "Contact on WhatsApp",
+    "button2": "Browse Services",
     "chips": [
-      "Support via WhatsApp",
-      "In all provinces",
-      "Easy ordering via WhatsApp"
+      "Secure & Reliable",
+      "Fast Delivery",
+      "WhatsApp Support"
     ],
     "image": ""
   },
@@ -532,7 +532,7 @@
     "items": [
       {
         "icon": "bolt",
-        "title": "Fast delivery",
+        "title": "Fast Delivery",
         "text": "Most orders are ready in the shortest time."
       },
       {
@@ -542,12 +542,12 @@
       },
       {
         "icon": "star",
-        "title": "Excellent quality",
+        "title": "Quality Services",
         "text": "Service quality is our first priority."
       },
       {
         "icon": "headset",
-        "title": "Reliable support",
+        "title": "Professional Support",
         "text": "Friendly support via WhatsApp."
       },
       {
@@ -562,7 +562,7 @@
       },
       {
         "icon": "lock",
-        "title": "Secure transactions",
+        "title": "Secure Payments",
         "text": "Your information and payment stay protected."
       },
       {
