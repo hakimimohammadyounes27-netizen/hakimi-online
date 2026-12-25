@@ -346,8 +346,8 @@
       "icon": "user",
       "title": "Professional accounts with 30-day warranty",
       "en": "Professional Accounts – 30-Day Warranty",
-      "short": "Professional accounts with a 30-day warranty; the warranty terms are explained on WhatsApp before you order. Fully remote, no need to visit in person.",
-      "details": "Professional social media accounts, created and set up carefully, all done remotely. Each account has a 30-day warranty, and the warranty terms are explained clearly before you order. Message us on WhatsApp for details and price.",
+      "short": "Professional accounts with a 30-day warranty. Fully remote, no need to visit in person.",
+      "details": "Professional social media accounts, created and set up carefully, all done remotely. Each account has a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available. Message us on WhatsApp for details and price.",
       "price": "",
       "available": true,
       "featured": false,
@@ -585,9 +585,10 @@
     ],
     "conditionsTitle": "Refund conditions",
     "conditions": [
-      "Refund requests must be made within 24 hours of delivery.",
+      "Professional accounts have a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available.",
+      "For all other services, refund requests must be made within 24 hours of delivery.",
       "Refund eligibility depends on the type of service.",
-      "Activated subscriptions, delivered digital products and third-party fees may not be refundable, as far as the law allows.",
+      "Activated subscriptions, delivered digital products and third-party fees may not be refundable, as far as the law allows. This does not change the 30-day warranty for professional accounts.",
       "If we cannot deliver an eligible service, you can request a refund.",
       "All requests are reviewed fairly."
     ]
@@ -688,7 +689,7 @@
       },
       {
         "q": "If the service doesn't work, do I get my money back?",
-        "a": "Request it within 24 hours of delivery. Your request is reviewed fairly and, if it qualifies under the refund conditions, your money is returned."
+        "a": "Request it within 24 hours of delivery. Your request is reviewed fairly and, if it qualifies under the refund conditions, your money is returned. Professional accounts are different: they have a 30-day warranty. If there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available."
       },
       {
         "q": "Which provinces do you serve?",
