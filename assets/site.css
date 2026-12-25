@@ -309,7 +309,7 @@ nav.bc a{color:#4fdcd2}
 .pm input{position:absolute;opacity:0;width:1px;height:1px}
 .pm label:has(:checked){border-color:var(--orange)}
 .pm label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
-.toast{position:fixed;z-index:80;bottom:24px;left:50%;transform:translate(-50%,160%);background:#fff;color:#00151C;border-radius:14px;padding:12px 20px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;gap:16px;align-items:center;font-weight:700;transition:transform .25s,visibility .25s;max-width:calc(100vw - 32px);visibility:hidden}
+.toast{position:fixed;z-index:80;bottom:24px;left:50%;transform:translate(-50%,160%);background:#fff;color:#00151C;border-radius:14px;padding:12px 20px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;gap:16px;align-items:center;font-weight:700;transition:transform .25s,visibility .25s;width:max-content;max-width:calc(100vw - 32px);visibility:hidden}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .toast a{color:#a63c00;text-decoration:underline;white-space:nowrap}
 
