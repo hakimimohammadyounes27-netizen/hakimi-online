@@ -169,7 +169,7 @@ a.card:hover,.sv:hover{border-color:#23b5bb;transform:translateY(-3px)}
 .small,.yt p.small{font-size:15px;color:var(--text-soft);margin:16px 0 0}
 .refl{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;color:var(--text-soft);margin-top:20px}
 .refl svg{width:22px;height:22px;color:var(--gold)}
-.lk,.refl a,.prose a:not(.btn),.note a,.box a:not(.btn){color:#4fdcd2;text-decoration:underline;text-underline-offset:4px}
+.lk,.refl a,.prose a:not(.btn,.card,.bc a),.note a,.box a:not(.btn){color:#4fdcd2;text-decoration:underline;text-underline-offset:4px}
 
 /* reviews */
 .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
