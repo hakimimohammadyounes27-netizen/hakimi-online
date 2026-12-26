@@ -15,6 +15,7 @@ Object.assign(T,{
  pidN:["آیدی را قبل از فرستادن بررسی کنید. ما هیچ‌وقت به رمز عبور شما نیاز نداریم.","له لېږلو مخکې آیډي وګورئ. موږ هېڅکله ستاسو پټنوم ته اړتیا نه لرو.","Check the ID before sending. We never need your password."],
  pnm:["نام بازیکن","د لوبغاړي نوم","Player name"],opt:["اختیاری","اختیاري","optional"],
  ctry:["کشور شماره","د شمېرې هېواد","Number country"],ctryE:["لطفاً کشور شماره را انتخاب کنید.","مهرباني وکړئ د شمېرې هېواد وټاکئ.","Please choose the number country."],
+ dur:["مدت شماره","د شمېرې موده","Number duration"],durE:["لطفاً مدت شماره را انتخاب کنید.","مهرباني وکړئ د شمېرې موده وټاکئ.","Please choose how long you want the number."],m6:["شش‌ماهه","شپږ میاشتې","6 months"],
  app:["برای کدام اپ یا سایت","د کوم اپ یا سایټ لپاره","For which app or website"],
  reg:["ریجن اکانت","د اکاونټ ریجن","Account region"],regE:["لطفاً ریجن اکانت را انتخاب کنید.","مهرباني وکړئ د اکاونټ ریجن وټاکئ.","Please choose the account region."],
  per:["مدت اشتراک","د ګډون موده","Subscription length"],perE:["لطفاً مدت اشتراک را انتخاب کنید.","مهرباني وکړئ د ګډون موده وټاکئ.","Please choose the subscription length."],
@@ -61,7 +62,7 @@ HK.apps.push(()=>{const A=document.querySelector('[data-app=cart]');if(!A)return
 
 /* ---------- order page ---------- */
 /* extra questions for some services. k: label, e: error (the field is required), o: choices, dig: digits only, n: note */
-const FX={'pubg-uc':[{k:'pid',e:'pidE',dig:1,n:'pidN'},{k:'pnm'}],'virtual-number':[{k:'ctry',e:'ctryE',o:['us','uk','au','ca']},{k:'app'}],'tiktok-pro':[{k:'reg',e:'regE',o:['us','de','uk','jp']}],netflix:[{k:'per',e:'perE',o:['m1','y1']}]};
+const FX={'pubg-uc':[{k:'pid',e:'pidE',dig:1,n:'pidN'},{k:'pnm'}],'virtual-number':[{k:'ctry',e:'ctryE',o:['us','uk','au','ca']},{k:'dur',e:'durE',o:['m1','m6','y1']},{k:'app'}],'tiktok-pro':[{k:'reg',e:'regE',o:['us','de','uk','jp']}],netflix:[{k:'per',e:'perE',o:['m1','y1']}]};
 const latin=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return;
  const Q=new URLSearchParams(location.search),q=HK.svc(Q.get('s')||'');
