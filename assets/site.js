@@ -150,5 +150,6 @@ HK.start=()=>{HK.count();
  return HK.ready=HK.load().then(D=>{HK.render(D);(HK.apps||[]).forEach(f=>f(D));HK.count();document.documentElement.classList.remove('wait');
   const h=decodeURIComponent(location.hash.slice(1)),x=h&&document.getElementById(h);if(x){const d=x.matches('.sv')&&x.querySelector('details');if(d)d.open=true;x.scrollIntoView()}
   document.documentElement.dataset.ready='1'},()=>{document.documentElement.classList.remove('wait');const m=document.querySelector('main');if(m){const p=document.createElement('p');p.className='note wrap';p.setAttribute('role','alert');p.textContent=t('loadErr');m.prepend(p)}})};
-if(!window.HK_GEN){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',HK.start);else HK.start()}
+/* wait for DOMContentLoaded: shop.js and home.js are deferred and must register their code first */
+if(!window.HK_GEN){if(document.readyState==='complete')HK.start();else document.addEventListener('DOMContentLoaded',HK.start)}
 })();
