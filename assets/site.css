@@ -206,6 +206,10 @@ select option{background:#04141c;color:#fff}
 textarea{min-height:120px;resize:vertical}
 .err{color:var(--err);font-weight:700;margin:6px 0 0}
 .err:empty{display:none}
+.xf{border:1px solid var(--line);border-radius:14px;padding:2px 16px 16px;margin:12px 0 18px}
+.xf legend{font-weight:800;color:var(--gold);padding:0 8px}
+.xf label{margin-top:12px}.xf .note{margin:10px 0 0}
+[dir=rtl] input[dir=ltr]{text-align:right}
 [aria-invalid=true]{border-color:var(--err)!important}
 
 /* service cards */

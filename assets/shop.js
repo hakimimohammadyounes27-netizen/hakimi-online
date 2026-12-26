@@ -10,6 +10,16 @@ Object.assign(T,{
  toOrder:["ادامهٔ سفارش","فرمایش ته دوام ورکړئ","Continue to order"],sumT:["خلاصهٔ سفارش","د فرمایش لنډیز","Order summary"],
  svc:["خدمت","خدمت","Service"],yourOrder:["سفارش شما","ستاسو فرمایش","Your order"],editCart:["تغییر سبد","ټوکرۍ بدله کړئ","Edit cart"],cartInstead:["سفارش همه موارد سبد","د ټوکرۍ د ټولو توکو فرمایش","Order everything in the cart"],
  det:["معلومات سفارش","د فرمایش معلومات","Order details"],need:["نیاز شما (مثلاً آیدی بازی، کشور شماره، یا توضیح کار)","ستاسو اړتیا (لکه د لوبې آیډي، د شمېرې هېواد، یا د کار تشریح)","What you need (e.g. player ID, number country, or a description of the work)"],
+ moreD:["توضیحات بیشتر (اختیاری)","نور تشریح (اختیاري)","More details (optional)"],
+ pid:["آیدی بازیکن (Player ID)","د لوبغاړي آیډي (Player ID)","Player ID"],pidE:["آیدی بازیکن را فقط با عدد بنویسید.","د لوبغاړي آیډي یوازې په شمېرو ولیکئ.","Enter the Player ID, digits only."],
+ pidN:["آیدی را قبل از فرستادن بررسی کنید. ما هیچ‌وقت به رمز عبور شما نیاز نداریم.","له لېږلو مخکې آیډي وګورئ. موږ هېڅکله ستاسو پټنوم ته اړتیا نه لرو.","Check the ID before sending. We never need your password."],
+ pnm:["نام بازیکن","د لوبغاړي نوم","Player name"],opt:["اختیاری","اختیاري","optional"],
+ ctry:["کشور شماره","د شمېرې هېواد","Number country"],ctryE:["لطفاً کشور شماره را انتخاب کنید.","مهرباني وکړئ د شمېرې هېواد وټاکئ.","Please choose the number country."],
+ app:["برای کدام اپ یا سایت","د کوم اپ یا سایټ لپاره","For which app or website"],
+ reg:["ریجن اکانت","د اکاونټ ریجن","Account region"],regE:["لطفاً ریجن اکانت را انتخاب کنید.","مهرباني وکړئ د اکاونټ ریجن وټاکئ.","Please choose the account region."],
+ per:["مدت اشتراک","د ګډون موده","Subscription length"],perE:["لطفاً مدت اشتراک را انتخاب کنید.","مهرباني وکړئ د ګډون موده وټاکئ.","Please choose the subscription length."],
+ us:["آمریکا","امریکا","USA"],uk:["بریتانیا","بریتانیا","UK"],au:["استرالیا","استرالیا","Australia"],ca:["کانادا","کاناډا","Canada"],de:["جرمنی","جرمني","Germany"],jp:["جاپان","جاپان","Japan"],
+ m1:["یک‌ماهه","یوه میاشت","1 month"],y1:["یک‌ساله","یو کال","1 year"],
  name:["نام شما (اختیاری)","ستاسو نوم (اختیاري)","Your name (optional)"],warn:["رمز عبور یا کد تأیید خود را در این فورم ننویسید.","په دې فورمه کې خپل پټنوم یا د تایید کوډ مه لیکئ.","Do not write any password or verification code in this form."],
  payT:["روش پرداخت","د تادیې لاره","Payment method"],payN:["این فقط انتخاب شما را به ما نشان می‌دهد. در این صفحه هیچ پولی پرداخت نمی‌شود.","دا یوازې موږ ته ستاسو انتخاب ښيي. په دې پاڼه کې هېڅ پیسې نه تادیه کېږي.","This only tells us your choice. No money is paid on this page."],
  make:["ساختن سفارش","فرمایش جوړ کړئ","Create order"],send:["فرستادن سفارش در واتس‌اپ","فرمایش په واټساپ کې ولېږئ","Send order on WhatsApp"],
@@ -50,14 +60,27 @@ HK.apps.push(()=>{const A=document.querySelector('[data-app=cart]');if(!A)return
  A.addEventListener('change',e=>{const s=e.target.closest('[data-cp]');if(s){const a=HK.cart.read(),x=a[+s.dataset.cp];x.plan=s.value;const same=a.find(y=>y!==x&&y.id===x.id&&y.plan===x.plan);if(same){same.qty=Math.min(20,same.qty+x.qty);a.splice(a.indexOf(x),1)}HK.cart.save(a);const n=$(s.id);if(n)n.focus()}})});
 
 /* ---------- order page ---------- */
+/* extra questions for some services. k: label, e: error (the field is required), o: choices, dig: digits only, n: note */
+const FX={'pubg-uc':[{k:'pid',e:'pidE',dig:1,n:'pidN'},{k:'pnm'}],'virtual-number':[{k:'ctry',e:'ctryE',o:['us','uk','au','ca']},{k:'app'}],'tiktok-pro':[{k:'reg',e:'regE',o:['us','de','uk','jp']}],netflix:[{k:'per',e:'perE',o:['m1','y1']}]};
+const latin=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return;
  const Q=new URLSearchParams(location.search),q=HK.svc(Q.get('s')||'');
- let single=!!q||!rows(HK.cart.read()).length,one={id:q?q.id:'',plan:'',qty:1},ref='',made=false,sent=false;
+ let single=!!q||!rows(HK.cart.read()).length,one={id:q?q.id:'',plan:'',qty:1},ref='',msg='',made=false,sent=false;
  if(q&&HK.opts(q.id).some(o=>o.v===Q.get('p')))one.plan=Q.get('p');
  const list=()=>rows(single?(one.id?[one]:[]):HK.cart.read());
  const pays=((D.payments||{}).items||[]).filter(p=>!p.hidden);
- A.innerHTML=`<form class="two" id="of" novalidate><div><section class="card stp"><h2><i>${HK.dig(1)}</i>${t('yourOrder')}</h2><div id="o1"></div><p class="err" id="e1" role="alert"></p></section><section class="card stp"><h2><i>${HK.dig(2)}</i>${t('det')}</h2><label for="d">${t('need')}</label><textarea id="d" maxlength="600"></textarea><label for="n">${t('name')}</label><input id="n" maxlength="60" autocomplete="name"><p class="note">${t('warn')}</p></section><section class="card stp"><h2 id="ph"><i>${HK.dig(3)}</i>${t('payT')}</h2><p class="small">${t('payN')}</p><div class="pm" role="radiogroup" aria-labelledby="ph">${pays.map((p,i)=>`<label><input type="radio" name="pay" value="${i}"><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="" width="44" height="44">`:I(p.icon)}</span>${esc(p.name)}</label>`).join('')}</div><p class="err" id="e3" role="alert"></p></section></div><aside class="card sum" id="os"><h2 style="font-size:21px">${t('sumT')}</h2><div id="sr"></div><div id="mk"><button class="btn or full" type="submit" style="margin-top:16px">${t('make')}</button></div><div id="res" hidden aria-live="polite"><p>${t('refN')}: <span class="ref" id="rf"></span></p><a class="btn or full" id="go" target="_blank" rel="noopener" href="#">${S('whatsapp')}${t('send')}</a></div><p class="small">${t('sentN')}</p><button class="btn out sm full" type="button" id="clr" style="margin-top:12px" hidden>${t('clear')}</button></aside></form>`;
+ A.innerHTML=`<form class="two" id="of" novalidate><div><section class="card stp"><h2><i>${HK.dig(1)}</i>${t('yourOrder')}</h2><div id="o1"></div><p class="err" id="e1" role="alert"></p></section><section class="card stp"><h2><i>${HK.dig(2)}</i>${t('det')}</h2><div id="xf"></div><label for="d" id="dl"></label><textarea id="d" maxlength="600"></textarea><label for="n">${t('name')}</label><input id="n" maxlength="60" autocomplete="name"><p class="note">${t('warn')}</p></section><section class="card stp"><h2 id="ph"><i>${HK.dig(3)}</i>${t('payT')}</h2><p class="small">${t('payN')}</p><div class="pm" role="radiogroup" aria-labelledby="ph">${pays.map((p,i)=>`<label><input type="radio" name="pay" value="${i}"><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="" width="44" height="44">`:I(p.icon)}</span>${esc(p.name)}</label>`).join('')}</div><p class="err" id="e3" role="alert"></p></section></div><aside class="card sum" id="os"><h2 style="font-size:21px">${t('sumT')}</h2><div id="sr"></div><div id="mk"><button class="btn or full" type="submit" style="margin-top:16px">${t('make')}</button></div><div id="res" hidden aria-live="polite"><p>${t('refN')}: <span class="ref" id="rf"></span></p><a class="btn or full" id="go" target="_blank" rel="noopener" href="https://wa.me/${HK.WA}">${S('whatsapp')}${t('send')}</a></div><p class="small">${t('sentN')}</p><button class="btn out sm full" type="button" id="clr" style="margin-top:12px" hidden>${t('clear')}</button></aside></form>`;
  const F=$('of');
+ /* answers to the extra questions: only in this variable, never in storage, the page address or Analytics */
+ const ans={};let xk=null;
+ const lk=l=>l.x.id+(single?'':'|'+l.x.plan),fields=()=>list().flatMap((l,i)=>(FX[l.x.id]||[]).map(f=>({i,f,id:'x'+i+f.k,key:lk(l)+'|'+f.k})));
+ const val=x=>String(ans[x.key]||'').trim(),shown=x=>x.f.o&&val(x)?t(val(x)):val(x);
+ const bad=x=>!!x.f.e&&(x.f.dig?!/^\d+$/.test(val(x)):!val(x));
+ const drawX=()=>{const l=list(),k=l.map(lk).join();$('dl').textContent=t(l.length&&l.every(x=>FX[x.x.id])?'moreD':'need');if(k===xk)return;xk=k;const a=fields();
+  $('xf').innerHTML=l.map((r,i)=>{const g=a.filter(x=>x.i===i);if(!g.length)return'';
+   return `<fieldset class="xf"><legend>${esc(r.s.title)}${!single&&r.o?' · '+esc(r.o.label):''}</legend>${g.map(x=>`<label for="${x.id}">${t(x.f.k)}${x.f.e?'':' ('+t('opt')+')'}</label>`+(x.f.o?`<select id="${x.id}" data-x="${esc(x.key)}" autocomplete="off" required aria-describedby="${x.id}e"><option value="">${t('choose')}</option>${x.f.o.map(o=>`<option value="${o}"${val(x)===o?' selected':''}>${t(o)}</option>`).join('')}</select>`:`<input id="${x.id}" data-x="${esc(x.key)}" value="${esc(val(x))}" maxlength="${x.f.dig?20:60}" autocomplete="off"${x.f.dig?' inputmode="numeric" dir="ltr" data-dig required':''} aria-describedby="${x.id}e${x.f.n?' '+x.id+'n':''}">`)+`<p class="err" id="${x.id}e" role="alert"></p>`+(x.f.n?`<p class="note" id="${x.id}n">${t(x.f.n)}</p>`:'')).join('')}</fieldset>`}).join('')};
+ /* show=true: write the errors; false: only remove the ones that are solved */
+ const checkX=show=>{const a=fields(),b=a.filter(bad);a.forEach(x=>{const el=$(x.id);if(!el)return;const no=b.includes(x);if(no&&!show)return;$(x.id+'e').textContent=no?t(x.f.e):'';if(no)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')});return b};
  const draw1=()=>{const c=rows(HK.cart.read());
   if(!single){if(!c.length){single=true;return draw1()}$('o1').innerHTML=sumRows(c)+`<p style="margin:14px 0 0"><a class="lk" href="${HK.url('cart.html')}">${t('editCart')}</a></p>`;return}
   const s=HK.svc(one.id),os=one.id?HK.opts(one.id):[];
@@ -65,23 +88,24 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
  const newRef=()=>{const d=new Date(),p=n=>('0'+n).slice(-2);sent=false;return 'HK-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+(1000+Math.floor(Math.random()*9000))};
  const pay=()=>{const r=F.querySelector('input[name=pay]:checked');return r?pays[+r.value]:null};
  const check=()=>{const l=list(),bad=l.find(x=>HK.opts(x.x.id).length&&!x.o);return{one:!l.length?t('err'):bad?t(bad.x.id==='pubg-uc'?'kerr':'perr'):'',pay:pay()?'':t('payE')}};
- const text=()=>{const l=list(),T=totals(l),L=[t('hd'),t('ref')+': '+ref],k=t('pack');
-  l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));L.push(x.p?t('price')+': '+linePrice(x):t('later'))});
+ const text=()=>{const l=list(),T=totals(l),L=[t('hd'),t('ref')+': '+ref],k=t('pack'),X=fields().filter(val);
+  l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));X.filter(y=>y.i===i).forEach(y=>L.push(t(y.f.k)+': '+shown(y)));L.push(x.p?t('price')+': '+linePrice(x):t('later'))});
   if(l.length>1&&T.sum)L.push(t(T.ask?'totalP':'total')+': '+HK.money(T.sum));
   L.push(t('payT')+': '+pay().name);const d=$('d').value.trim(),n=$('n').value.trim();if(d)L.push(t('note')+': '+d);if(n)L.push(t('nm')+': '+n);return L.join('\n')};
- const upd=()=>{const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check();
+ const upd=()=>{drawX();const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check(),xb=checkX(made);
   if(!made){if(!e.one)$('e1').textContent='';if(!e.pay)$('e3').textContent='';return}
-  $('e1').textContent=e.one;$('e3').textContent=e.pay;const ok=!e.one&&!e.pay;$('res').hidden=!ok;$('mk').hidden=ok;if(!ok)return;
-  if(sent)ref=newRef();$('rf').textContent=ref;$('go').href=HK.wa(text())};
+  $('e1').textContent=e.one;$('e3').textContent=e.pay;const ok=!e.one&&!e.pay&&!xb.length;$('res').hidden=!ok;$('mk').hidden=ok;if(!ok)return;
+  if(sent)ref=newRef();$('rf').textContent=ref;msg=HK.wa(text())};
  draw1();upd();
- F.addEventListener('input',e=>{if(e.target.id!=='s'&&e.target.id!=='p')upd()});
+ F.addEventListener('input',e=>{const x=e.target;if(x.dataset.x){if('dig'in x.dataset){const v=latin(x.value).replace(/\s/g,'');if(v!==x.value){const c=x.selectionStart-(x.value.length-v.length);x.value=v;x.setSelectionRange(c,c)}}ans[x.dataset.x]=x.value}if(e.target.id!=='s'&&e.target.id!=='p')upd()});
  F.addEventListener('change',e=>{const i=e.target.id;if(i==='s'){one={id:e.target.value,plan:'',qty:1};draw1();$('s').focus()}else if(i==='p')one.plan=e.target.value;upd()});
  F.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){one.qty=Math.max(1,Math.min(20,one.qty+ +b.dataset.d));draw1();upd();const n=F.querySelector(`[data-d="${b.dataset.d}"]`);if(n)(n.disabled?n.parentNode.lastElementChild:n).focus()}});
- F.addEventListener('submit',e=>{e.preventDefault();const c=check();$('e1').textContent=c.one;$('e3').textContent=c.pay;
-  if(c.one||c.pay){const x=c.one?($('p')&&one.id?$('p'):$('s')):F.querySelector('input[name=pay]');if(x)x.focus();else $('e1').scrollIntoView({block:'center'});return}
+ F.addEventListener('submit',e=>{e.preventDefault();const c=check(),xb=checkX(true);$('e1').textContent=c.one;$('e3').textContent=c.pay;
+  if(c.one||c.pay||xb.length){const x=c.one?($('p')&&one.id?$('p'):$('s')):xb.length?$(xb[0].id):F.querySelector('input[name=pay]');if(x)x.focus();else $('e1').scrollIntoView({block:'center'});return}
   ref=newRef();made=true;upd();$('go').focus();$('os').scrollIntoView({behavior:'smooth',block:'center'});
   try{window.gtag&&gtag('event','order_form_submit',{service_id:list().map(x=>x.x.id).join(',').slice(0,100)})}catch(x){}});
- $('go').addEventListener('click',()=>{sent=true;if(!single)$('clr').hidden=false});
+ /* the link itself holds only the number, so Analytics link tracking never sees the order text */
+ $('go').addEventListener('click',e=>{e.preventDefault();const w=open(msg,'_blank');if(w)try{w.opener=null}catch(x){}else location.href=msg;sent=true;if(!single)$('clr').hidden=false});
  $('clr').addEventListener('click',()=>{HK.cart.clear();location.href=HK.url('services.html')});
  document.addEventListener('hk:cart',()=>{draw1();upd()});
  addEventListener('pageshow',()=>{const s=$('s'),p=$('p');if(s&&s.value!==one.id){one={id:s.value,plan:'',qty:1};draw1()}else if(p)one.plan=p.value;upd()});
