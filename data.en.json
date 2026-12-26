@@ -116,7 +116,7 @@
       "en": "TikTok Professional Account",
       "short": "Professional TikTok account with a US, Germany, UK or Japan region – with guidance for activating LIVE. 30-day warranty.",
       "details": "Professional TikTok account setup, US, Germany, UK or Japan region, guidance for activating LIVE, guidance for activating monetization, plus full settings and account troubleshooting. LIVE access depends on TikTok's eligibility requirements. The account has a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available.",
-      "price": "299 AFN",
+      "price": "300 AFN",
       "available": true,
       "featured": true,
       "image": "img/tiktok-pro.webp",
@@ -171,7 +171,7 @@
       "en": "Professional Facebook Page",
       "short": "Creating and setting up a professional Facebook page for your business or personal name.",
       "details": "Your Facebook page is created with the right name, information and settings so it looks professional and trustworthy.",
-      "price": "299 AFN",
+      "price": "300 AFN",
       "available": true,
       "featured": false,
       "image": ""
@@ -286,73 +286,85 @@
           "name": "USA – 1 month",
           "country": "us",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "USA – 6 months",
           "country": "us",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "USA – 1 year",
           "country": "us",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "UK – 1 month",
           "country": "uk",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "UK – 6 months",
           "country": "uk",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "UK – 1 year",
           "country": "uk",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "Australia – 1 month",
           "country": "au",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "Australia – 6 months",
           "country": "au",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "Australia – 1 year",
           "country": "au",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "Canada – 1 month",
           "country": "ca",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "Canada – 6 months",
           "country": "ca",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "Canada – 1 year",
           "country": "ca",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         }
       ],
       "available": true,

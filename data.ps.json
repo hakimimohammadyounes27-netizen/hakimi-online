@@ -116,7 +116,7 @@
       "en": "TikTok Professional Account",
       "short": "د امریکا، جرمني، بریتانیا یا جاپان ریجن سره د ټیک‌ټاک مسلکي اکاونټ؛ د لایف (LIVE) د فعالولو لارښوونه. ۳۰ ورځنۍ ګرنټي.",
       "details": "د ټیک‌ټاک مسلکي اکاونټ جوړول، د امریکا، جرمني، بریتانیا یا جاپان ریجن، د لایف (LIVE) د فعالولو لارښوونه، د عاید (Monetization) فعالولو لارښوونه، او د اکاونټ بشپړ تنظیمات او ستونزو حل. لایف ته لاسرسی د ټیک‌ټاک په شرایطو او معیارونو پورې اړه لري. دا اکاونټ ۳۰ ورځنۍ ګرنټي لري: که د سپارلو تر ۳۰ ورځو پورې ستونزه پیدا شي، انتخاب ستاسو دی: خپلې پیسې بیرته واخلئ، یا که موجود وي، بدیل اکاونټ واخلئ.",
-      "price": "۲۹۹ افغانۍ",
+      "price": "۳۰۰ افغانۍ",
       "available": true,
       "featured": true,
       "image": "img/tiktok-pro.webp",
@@ -171,7 +171,7 @@
       "en": "Professional Facebook Page",
       "short": "ستاسو د سوداګرۍ یا شخصي نوم لپاره د فیسبوک مسلکي پېج جوړول او تنظیمول.",
       "details": "ستاسو د فیسبوک پېج له سم نوم، معلوماتو او تنظیماتو سره جوړېږي چې مسلکي او باوري ښکاره شي.",
-      "price": "۲۹۹ افغانۍ",
+      "price": "۳۰۰ افغانۍ",
       "available": true,
       "featured": false,
       "image": ""
@@ -286,73 +286,85 @@
           "name": "امریکا – یوه میاشت",
           "country": "us",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "امریکا – شپږ میاشتې",
           "country": "us",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "امریکا – یو کال",
           "country": "us",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "بریتانیا – یوه میاشت",
           "country": "uk",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "بریتانیا – شپږ میاشتې",
           "country": "uk",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "بریتانیا – یو کال",
           "country": "uk",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "استرالیا – یوه میاشت",
           "country": "au",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "استرالیا – شپږ میاشتې",
           "country": "au",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "استرالیا – یو کال",
           "country": "au",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "کاناډا – یوه میاشت",
           "country": "ca",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "کاناډا – شپږ میاشتې",
           "country": "ca",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "کاناډا – یو کال",
           "country": "ca",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         }
       ],
       "available": true,

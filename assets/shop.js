@@ -5,7 +5,7 @@ const {t,esc,I,S,T,ARR}=HK;
 Object.assign(T,{
  all:["همه","ټول","All"],search:["جستجوی خدمات","د خدمتونو لټون","Search services"],none:["خدمتی با این نام پیدا نشد. کلمهٔ دیگری بنویسید یا در واتس‌اپ بپرسید.","په دې نوم خدمت ونه موندل شو. بله کلمه ولیکئ یا په واټساپ کې وپوښتئ.","No service found. Try another word or ask us on WhatsApp."],
  empty:["سبد شما خالی است.","ستاسو ټوکرۍ تشه ده.","Your cart is empty."],browse:["دیدن خدمات","خدمتونه وګورئ","Browse Services"],goon:["ادامهٔ خرید","نور خدمتونه غوره کړئ","Continue shopping"],
- later:["قیمت در واتس‌اپ تأیید می‌شود","بیه په واټساپ کې تاییدېږي","Price confirmed on WhatsApp"],total:["مجموع","ټولټال","Total"],totalP:["مجموع خدمات با قیمت مشخص","د ټاکلې بیې لرونکو خدمتونو ټولټال","Total of services with a price"],
+ later:["قیمت در واتس‌اپ تأیید می‌شود","بیه په واټساپ کې تاییدېږي","Price confirmed on WhatsApp"],byOpt:["قیمت بعد از انتخاب کشور و مدت در فورم سفارش","بیه د فرمایش په فورمه کې د هېواد او مودې له ټاکلو وروسته","Price after you choose the country and duration in the order form"],total:["مجموع","ټولټال","Total"],totalP:["مجموع خدمات با قیمت مشخص","د ټاکلې بیې لرونکو خدمتونو ټولټال","Total of services with a price"],
  more:["کم کردن یا زیاد کردن","کمول یا زیاتول","Change quantity"],less:["کم کردن","کمول","Less"],plus:["زیاد کردن","زیاتول","More"],qty:["تعداد","شمېر","Quantity"],rm:["حذف","لرې کول","Remove"],
  toOrder:["ادامهٔ سفارش","فرمایش ته دوام ورکړئ","Continue to order"],sumT:["خلاصهٔ سفارش","د فرمایش لنډیز","Order summary"],
  svc:["خدمت","خدمت","Service"],yourOrder:["سفارش شما","ستاسو فرمایش","Your order"],editCart:["تغییر سبد","ټوکرۍ بدله کړئ","Edit cart"],cartInstead:["سفارش همه موارد سبد","د ټوکرۍ د ټولو توکو فرمایش","Order everything in the cart"],
@@ -43,10 +43,10 @@ HK.apps.push(D=>{const g=$('svGrid');if(!g)return;let cat='all';const q=$('q');
  const c=new URLSearchParams(location.search).get('c');if((D.categories||[]).some(x=>x.id===c))set(c);else go()});
 
 /* ---------- shared: lines, totals ---------- */
-const rows=a=>a.map((x,i)=>{const s=HK.svc(x.id);if(!s)return null;const o=HK.opts(x.id).find(o=>o.v===x.plan);return{i,x,s,o,p:HK.priceOf(x.id,x.plan)}}).filter(Boolean);
-const totals=r=>{const sum=r.reduce((n,l)=>n+l.p*l.x.qty,0),ask=r.some(l=>!l.p);return{sum,ask}};
-const linePrice=l=>l.p?HK.money(l.p*l.x.qty):t('later');
-const sumRows=r=>{const T=totals(r);return r.map(l=>`<div class="row"><span>${esc(l.s.title)}${l.o?' · '+esc(l.o.label):''}${l.x.qty>1?' × '+HK.dig(l.x.qty):''}</span><span>${esc(linePrice(l))}</span></div>`).join('')+(T.sum?`<div class="row t"><span>${t(T.ask?'totalP':'total')}</span><span>${HK.money(T.sum)}</span></div>`:'')};
+const rows=a=>a.map((x,i)=>{const s=HK.svc(x.id);if(!s)return null;const o=HK.opts(x.id).find(o=>o.v===x.plan);return{i,x,s,o,p:HK.priceOf(x.id,x.plan),usd:false,byOpt:!!HK.rateText(s)}}).filter(Boolean);
+const totals=r=>{const add=u=>r.reduce((n,l)=>n+(l.usd===u?l.p*l.x.qty:0),0),a=add(false),d=add(true);return{sum:[a&&HK.cash(a),d&&HK.cash(d,true)].filter(Boolean).join(' + '),ask:r.some(l=>!l.p)}};
+const linePrice=l=>l.p?HK.cash(l.p*l.x.qty,l.usd):t(l.byOpt?'byOpt':'later');
+const sumRows=r=>{const T=totals(r);return r.map(l=>`<div class="row"><span>${esc(l.s.title)}${l.o?' · '+esc(l.o.label):''}${l.x.qty>1?' × '+HK.dig(l.x.qty):''}</span><span>${esc(linePrice(l))}</span></div>`).join('')+(T.sum?`<div class="row t"><span>${t(T.ask?'totalP':'total')}</span><span>${T.sum}</span></div>`:'')};
 const qtyBox=(q,i)=>`<div class="qty" role="group" aria-label="${t('qty')}"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('less')}"${q<2?' disabled':''}>−</button><span aria-live="polite">${HK.dig(q)}</span><button type="button" data-q="${i}" data-d="1" aria-label="${t('plus')}">+</button></div>`;
 
 /* ---------- cart page ---------- */
@@ -69,8 +69,8 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
  let single=!!q||!rows(HK.cart.read()).length,one={id:q?q.id:'',plan:'',qty:1},ref='',msg='',made=false,sent=false;
  if(q&&HK.opts(q.id).some(o=>o.v===Q.get('p')))one.plan=Q.get('p');
  /* virtual number: the price for the chosen country and duration ("rates" in the data files). Empty: the customer asks on WhatsApp */
- const rate=l=>{const r=(l.s.rates||[]).find(r=>r.country===ans[lk(l)+'|ctry']&&r.duration===ans[lk(l)+'|dur']);return r?HK.num(r.price):0};
- const list=()=>rows(single?(one.id?[one]:[]):HK.cart.read()).map(l=>({...l,p:rate(l)||l.p}));
+ const rate=l=>{const r=(l.s.rates||[]).find(r=>r.country===ans[lk(l)+'|ctry']&&r.duration===ans[lk(l)+'|dur']);return r?{...l,p:HK.num(r.price),usd:r.currency==='USD',byOpt:false}:l};
+ const list=()=>rows(single?(one.id?[one]:[]):HK.cart.read()).map(rate);
  const pays=((D.payments||{}).items||[]).filter(p=>!p.hidden);
  A.innerHTML=`<form class="two" id="of" novalidate><div><section class="card stp"><h2><i>${HK.dig(1)}</i>${t('yourOrder')}</h2><div id="o1"></div><p class="err" id="e1" role="alert"></p></section><section class="card stp"><h2><i>${HK.dig(2)}</i>${t('det')}</h2><div id="xf"></div><label for="d" id="dl"></label><textarea id="d" maxlength="600"></textarea><label for="n">${t('name')}</label><input id="n" maxlength="60" autocomplete="name"><p class="note">${t('warn')}</p></section><section class="card stp"><h2 id="ph"><i>${HK.dig(3)}</i>${t('payT')}</h2><p class="small">${t('payN')}</p><div class="pm" role="radiogroup" aria-labelledby="ph">${pays.map((p,i)=>`<label><input type="radio" name="pay" value="${i}"><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="" width="44" height="44">`:I(p.icon)}</span>${esc(p.name)}</label>`).join('')}</div><p class="err" id="e3" role="alert"></p></section></div><aside class="card sum" id="os"><h2 style="font-size:21px">${t('sumT')}</h2><div id="sr"></div><div id="mk"><button class="btn or full" type="submit" style="margin-top:16px">${t('make')}</button></div><div id="res" hidden aria-live="polite"><p>${t('refN')}: <span class="ref" id="rf"></span></p><a class="btn or full" id="go" target="_blank" rel="noopener" href="https://wa.me/${HK.WA}">${S('whatsapp')}${t('send')}</a></div><p class="small">${t('sentN')}</p><button class="btn out sm full" type="button" id="clr" style="margin-top:12px" hidden>${t('clear')}</button></aside></form>`;
  const F=$('of');
@@ -93,7 +93,7 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
  const check=()=>{const l=list(),bad=l.find(x=>HK.opts(x.x.id).length&&!x.o);return{one:!l.length?t('err'):bad?t(bad.x.id==='pubg-uc'?'kerr':'perr'):'',pay:pay()?'':t('payE')}};
  const text=()=>{const l=list(),T=totals(l),L=[t('hd'),t('ref')+': '+ref],k=t('pack'),X=fields().filter(val);
   l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));X.filter(y=>y.i===i).forEach(y=>L.push(t(y.f.k)+': '+shown(y)));L.push(x.p?t('price')+': '+linePrice(x):t('later'))});
-  if(l.length>1&&T.sum)L.push(t(T.ask?'totalP':'total')+': '+HK.money(T.sum));
+  if(l.length>1&&T.sum)L.push(t(T.ask?'totalP':'total')+': '+T.sum);
   L.push(t('payT')+': '+pay().name);const d=$('d').value.trim(),n=$('n').value.trim();if(d)L.push(t('note')+': '+d);if(n)L.push(t('nm')+': '+n);return L.join('\n')};
  const upd=()=>{drawX();const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check(),xb=checkX(made);
   if(!made){if(!e.one)$('e1').textContent='';if(!e.pay)$('e3').textContent='';return}

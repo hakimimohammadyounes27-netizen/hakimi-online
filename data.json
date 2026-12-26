@@ -116,7 +116,7 @@
       "en": "TikTok Professional Account",
       "short": "ساخت اکانت حرفه‌ای تیک‌تاک با ریجن آمریکا، جرمنی، بریتانیا یا جاپان؛ با راهنمایی برای فعال‌سازی لایف (LIVE). گارانتی ۳۰ روزه.",
       "details": "ساخت اکانت حرفه‌ای تیک‌تاک، ریجن آمریکا، جرمنی، بریتانیا یا جاپان، راهنمایی برای فعال‌سازی لایف (LIVE)، راهنمایی فعال‌سازی درآمدزایی (Monetization)، و تنظیمات کامل و رفع مشکلات اکانت. دسترسی به لایف به شرایط و معیارهای تیک‌تاک بستگی دارد. این اکانت گارانتی ۳۰ روزه دارد: اگر تا ۳۰ روز بعد از تحویل مشکلی پیدا شود، انتخاب با شماست: پول تان را پس بگیرید، یا اگر موجود باشد، یک اکانت جایگزین بگیرید.",
-      "price": "۲۹۹ افغانی",
+      "price": "۳۰۰ افغانی",
       "available": true,
       "featured": true,
       "image": "img/tiktok-pro.webp",
@@ -171,7 +171,7 @@
       "en": "Professional Facebook Page",
       "short": "ساخت و تنظیم پیج حرفه‌ای فیسبوک برای کسب‌وکار یا نام شخصی شما.",
       "details": "پیج فیسبوک شما با نام، معلومات و تنظیمات درست ساخته می‌شود تا حرفه‌ای و قابل اعتماد دیده شود.",
-      "price": "۲۹۹ افغانی",
+      "price": "۳۰۰ افغانی",
       "available": true,
       "featured": false,
       "image": ""
@@ -286,73 +286,85 @@
           "name": "آمریکا – یک‌ماهه",
           "country": "us",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "آمریکا – شش‌ماهه",
           "country": "us",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "آمریکا – یک‌ساله",
           "country": "us",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "بریتانیا – یک‌ماهه",
           "country": "uk",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "بریتانیا – شش‌ماهه",
           "country": "uk",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "بریتانیا – یک‌ساله",
           "country": "uk",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "استرالیا – یک‌ماهه",
           "country": "au",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "استرالیا – شش‌ماهه",
           "country": "au",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "استرالیا – یک‌ساله",
           "country": "au",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         },
         {
           "name": "کانادا – یک‌ماهه",
           "country": "ca",
           "duration": "m1",
-          "price": ""
+          "price": "250",
+          "currency": "AFN"
         },
         {
           "name": "کانادا – شش‌ماهه",
           "country": "ca",
           "duration": "m6",
-          "price": ""
+          "price": "",
+          "currency": "AFN"
         },
         {
           "name": "کانادا – یک‌ساله",
           "country": "ca",
           "duration": "y1",
-          "price": ""
+          "price": "22",
+          "currency": "USD"
         }
       ],
       "available": true,

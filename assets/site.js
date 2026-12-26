@@ -37,6 +37,7 @@ const T=HK.T={
  off:["فعلاً موجود نیست","اوس مهال نشته","Not available now"],best:["پرفروش‌ترین","تر ټولو پلورل شوی","Best seller"],
  info:["سلام حکیمی آنلاین، درباره «%» معلومات می‌خواهم.","سلام حکیمي آنلاین، د «%» په اړه معلومات غواړم.","Hello Hakimi Online, I would like information about “%”."],
  barnav:["دسترسی سریع","چټک لاسرسی","Quick access"],find:["جستجو","لټون","Search"],cartS:["سبد","ټوکرۍ","Cart"],waS:["واتس‌اپ","واټساپ","WhatsApp"],
+ usd:["دالر","ډالر","USD"],r_m1:["ماهانه %","میاشتنۍ %","% / month"],r_m6:["شش‌ماهه %","شپږ میاشتې %","% / 6 months"],r_y1:["سالانه %","کلنۍ %","% / year"],
  loadErr:["در بارگذاری معلومات مشکلی پیش آمد. لطفاً صفحه را دوباره باز کنید.","د معلوماتو په بارولو کې ستونزه راغله. مهرباني وکړئ پاڼه بیا پرانیزئ.","Could not load the content. Please reload the page."]
 };
 const LI=()=>({fa:0,ps:1,en:2})[HK.L];
@@ -107,6 +108,7 @@ HK.load=()=>dp||(dp=fetch(HK.base+({fa:'data.json',ps:'data.ps.json',en:'data.en
 const num=HK.num=s=>{const m=String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬]/g,'').match(/\d+/);return m?+m[0]:0};
 const dig=HK.dig=n=>HK.L==='en'?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 HK.money=n=>dig(n)+' '+((HK.D.vpn||{}).currency||'AFN');
+HK.cash=(n,usd)=>usd?dig(n)+' '+t('usd'):HK.money(n);
 HK.list=()=>(HK.D.services||[]).filter(s=>!s.hidden);
 HK.svc=id=>HK.list().find(s=>s.id===id);
 /* choices a service needs before it can be ordered: [{v,label,price}] */
@@ -131,7 +133,9 @@ HK.count=()=>{const n=read().reduce((s,x)=>s+x.qty,0);document.querySelectorAll(
 const R=HK.R={};
 HK.select=(id,uid)=>{const o=HK.opts(id);if(!o.length)return'';const k=id==='pubg-uc'?'pack':'plan';
  return `<div><label class="vh" for="${uid}">${t(k)}</label><select id="${uid}" data-plan><option value="">${t(k)}: ${t('choose')}</option>${o.map(x=>`<option value="${x.v}">${esc(HK.optLabel(x,o))}</option>`).join('')}</select><p class="err" role="alert"></p></div>`};
-HK.priceText=s=>{const p=HK.opts(s.id).map(o=>o.price).filter(Boolean);if(p.length){const a=Math.min(...p),b=Math.max(...p);return(a<b?dig(a)+' – ':'')+HK.money(b)}return s.price&&!s.hidePrice?s.price:''};
+/* virtual number: one text for each duration that has a price in "rates" */
+HK.rateText=s=>['m1','m6','y1'].map(d=>{const a=[...new Set((s.rates||[]).filter(r=>r.duration===d&&num(r.price)).map(r=>HK.cash(num(r.price),r.currency==='USD')))];return a.length?t('r_'+d).replace('%',()=>a.join(' – ')):''}).filter(Boolean).join(' · ');
+HK.priceText=s=>{if(s.rates){const r=HK.rateText(s);if(r)return r}const p=HK.opts(s.id).map(o=>o.price).filter(Boolean);if(p.length){const a=Math.min(...p),b=Math.max(...p);return(a<b?dig(a)+' – ':'')+HK.money(b)}return s.price&&!s.hidePrice?s.price:''};
 HK.priceHtml=s=>{const p=HK.priceText(s);return p?`<span class="prc">${esc(p)}</span>`:`<a class="prc ask lk" href="${wa(t('info').replace('%',()=>s.title))}" target="_blank" rel="noopener">${t('ask')}</a>`};
 HK.card=s=>{const on=s.available!==false,pg=HK.page(s.id),pic=HK.L==='fa'&&s.image;
  return `<article class="card sv" id="${esc(s.id)}" data-item="${esc(s.id)}"><div class="pic">${pic?`<img class="ps" src="${HK.base}${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" width="380" height="190" loading="lazy" decoding="async">`:HK.brand(s.id,s.icon)}${on?'':`<span class="off">${t('off')}</span>`}</div><div class="bd"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p>${pg?`<a class="vd" href="${url(pg)}">${t('details')}<span class="vh">: ${esc(s.title)}</span></a>`:s.details?`<details><summary>${t('details')}<span class="vh">: ${esc(s.title)}</span></summary><p>${esc(s.details)}</p></details>`:''}<div class="ft">${HK.priceHtml(s)}${on?HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button></div>`:''}</div></div></article>`};
