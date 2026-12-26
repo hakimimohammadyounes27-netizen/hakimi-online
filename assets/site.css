@@ -337,12 +337,17 @@ footer a:hover{color:var(--gold)}
 
 .vid iframe,.vid video{display:block;width:100%;max-width:860px;margin:0 auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r)}
 
-/* phone bottom bar */
+/* phone bottom bar and floating WhatsApp button */
 .bbar{display:none}
+.wafl{position:fixed;z-index:45;bottom:24px;inset-inline-end:24px;width:60px;height:60px;border-radius:50%;background:#0E7A43;color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .15s,filter .15s}
+.wafl:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.wafl svg{width:33px;height:33px}
+@media (min-width:768px){.copy{padding-inline-end:104px}}
 @media (max-width:767.98px){
   :root{--bar:calc(64px + env(safe-area-inset-bottom,0px))}
   html{scroll-padding-bottom:calc(var(--bar) + 12px)}
   body{padding-bottom:var(--bar)}
+  .wafl{display:none}
   .bbar{position:fixed;z-index:45;bottom:0;left:0;right:0;height:var(--bar);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#021a22;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.4);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
   .bbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;line-height:1.3;color:#dbe6e9}
   .bbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
