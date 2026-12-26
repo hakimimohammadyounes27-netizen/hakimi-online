@@ -141,6 +141,9 @@ R.pays=()=>((HK.D.payments||{}).items||[]).filter(p=>!p.hidden).map(p=>`<li><spa
 /* order box on a service page: every service that belongs to this page */
 R.opts=(e,D,a)=>HK.list().filter(s=>HK.page(s.id)===a+'-afghanistan.html').map(s=>`<div class="opt" data-item="${esc(s.id)}"><h3>${esc(s.title)}</h3><p style="margin:4px 0 10px">${HK.priceHtml(s)}</p>${s.available===false?`<p class="small">${t('off')}</p>`:HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button><a class="btn out sm" data-order="${esc(s.id)}" href="${url('order.html?s='+s.id)}">${t('now')}</a></div>`}</div>`).join('');
 R.faqs=(e,D,a)=>a.split(',').map(i=>((D.faq||{}).items||[])[i]).filter(Boolean).map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+/* the 4 order steps on the home page and service pages */
+R.stepsT=(e,D)=>esc((D.steps||{}).title);
+R.steps=(e,D)=>((D.steps||{}).items||[]).map((x,i)=>`<li class="card"><i>${dig(i+1)}</i><b>${esc(x.title)}</b><p>${esc(x.text)}</p></li>`).join('');
 /* prices page */
 R.fixed=()=>HK.list().filter(s=>num(HK.priceText(s))&&s.id!=='surfshark').map(HK.card).join('');
 R.asks=()=>HK.list().filter(s=>!num(HK.priceText(s))&&s.id!=='surfshark').map(s=>`<a href="${url('order.html?s='+s.id)}">${esc(s.title)}</a>`).join('');
