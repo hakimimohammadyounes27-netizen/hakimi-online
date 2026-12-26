@@ -281,6 +281,80 @@
       "short": "د امریکا، بریتانیا، استرالیا او کاناډا مجازي شمېرې د تایید کوډ (OTP) ترلاسه کولو لپاره.",
       "details": "په ملاتړ شویو خدماتو کې د تایید کوډ ترلاسه کولو لپاره مناسب. د ډاډ لپاره، له اخیستو مخکې د خپل خدمت نوم په واټساپ کې وپوښتئ. چټک سپارل.",
       "price": "",
+      "rates": [
+        {
+          "name": "امریکا – یوه میاشت",
+          "country": "us",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "امریکا – شپږ میاشتې",
+          "country": "us",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "امریکا – یو کال",
+          "country": "us",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – یوه میاشت",
+          "country": "uk",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – شپږ میاشتې",
+          "country": "uk",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – یو کال",
+          "country": "uk",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – یوه میاشت",
+          "country": "au",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – شپږ میاشتې",
+          "country": "au",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – یو کال",
+          "country": "au",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "کاناډا – یوه میاشت",
+          "country": "ca",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "کاناډا – شپږ میاشتې",
+          "country": "ca",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "کاناډا – یو کال",
+          "country": "ca",
+          "duration": "y1",
+          "price": ""
+        }
+      ],
       "available": true,
       "featured": true,
       "image": "img/virtual-number.webp",

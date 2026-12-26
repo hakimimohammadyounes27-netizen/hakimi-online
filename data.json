@@ -281,6 +281,80 @@
       "short": "شماره مجازی آمریکا، بریتانیا، استرالیا و کانادا برای دریافت کد تأیید (OTP).",
       "details": "مناسب برای دریافت کد تأیید در سرویس‌های پشتیبانی‌شده. برای اطمینان، پیش از خرید نام سرویس موردنظرتان را در واتس‌اپ بپرسید. تحویل سریع.",
       "price": "",
+      "rates": [
+        {
+          "name": "آمریکا – یک‌ماهه",
+          "country": "us",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "آمریکا – شش‌ماهه",
+          "country": "us",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "آمریکا – یک‌ساله",
+          "country": "us",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – یک‌ماهه",
+          "country": "uk",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – شش‌ماهه",
+          "country": "uk",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "بریتانیا – یک‌ساله",
+          "country": "uk",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – یک‌ماهه",
+          "country": "au",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – شش‌ماهه",
+          "country": "au",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "استرالیا – یک‌ساله",
+          "country": "au",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "کانادا – یک‌ماهه",
+          "country": "ca",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "کانادا – شش‌ماهه",
+          "country": "ca",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "کانادا – یک‌ساله",
+          "country": "ca",
+          "duration": "y1",
+          "price": ""
+        }
+      ],
       "available": true,
       "featured": true,
       "image": "img/virtual-number.webp",

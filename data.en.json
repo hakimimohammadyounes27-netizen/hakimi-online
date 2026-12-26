@@ -281,6 +281,80 @@
       "short": "Virtual numbers from the USA, UK, Australia and Canada for receiving verification codes (OTP).",
       "details": "Suitable for receiving verification codes on supported services. To be sure, ask us on WhatsApp about the service you need before buying. Quick delivery.",
       "price": "",
+      "rates": [
+        {
+          "name": "USA – 1 month",
+          "country": "us",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "USA – 6 months",
+          "country": "us",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "USA – 1 year",
+          "country": "us",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "UK – 1 month",
+          "country": "uk",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "UK – 6 months",
+          "country": "uk",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "UK – 1 year",
+          "country": "uk",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "Australia – 1 month",
+          "country": "au",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "Australia – 6 months",
+          "country": "au",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "Australia – 1 year",
+          "country": "au",
+          "duration": "y1",
+          "price": ""
+        },
+        {
+          "name": "Canada – 1 month",
+          "country": "ca",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "Canada – 6 months",
+          "country": "ca",
+          "duration": "m6",
+          "price": ""
+        },
+        {
+          "name": "Canada – 1 year",
+          "country": "ca",
+          "duration": "y1",
+          "price": ""
+        }
+      ],
       "available": true,
       "featured": true,
       "image": "img/virtual-number.webp",
