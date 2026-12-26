@@ -309,6 +309,28 @@
       "short": "Fast, safe and reliable UC top-up; delivered directly to your account.",
       "details": "Packages of 60, 300, 600 and 1800 UC. Fast, reliable top-up, direct to your account. Message us on WhatsApp for each package price.",
       "price": "",
+      "packages": [
+        {
+          "name": "60 UC",
+          "uc": "60",
+          "price": ""
+        },
+        {
+          "name": "300 UC",
+          "uc": "300",
+          "price": ""
+        },
+        {
+          "name": "600 UC",
+          "uc": "600",
+          "price": ""
+        },
+        {
+          "name": "1800 UC",
+          "uc": "1800",
+          "price": ""
+        }
+      ],
       "available": true,
       "featured": true,
       "image": "img/pubg-uc.webp",

@@ -109,10 +109,10 @@ const dig=HK.dig=n=>HK.L==='en'?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴
 HK.money=n=>dig(n)+' '+((HK.D.vpn||{}).currency||'AFN');
 HK.list=()=>(HK.D.services||[]).filter(s=>!s.hidden);
 HK.svc=id=>HK.list().find(s=>s.id===id);
-HK.UC=[60,300,600,1800];
 /* choices a service needs before it can be ordered: [{v,label,price}] */
-HK.opts=id=>id==='surfshark'?((HK.D.vpn||{}).plans||[]).map((p,i)=>({v:String(i+1),label:p.name,price:num(p.price)})):id==='pubg-uc'?HK.UC.map(n=>({v:String(n),label:dig(n)+' UC',price:0})):[];
-HK.optLabel=o=>o.label+(o.price?' — '+HK.money(o.price):'');
+HK.opts=id=>id==='surfshark'?((HK.D.vpn||{}).plans||[]).map((p,i)=>({v:String(i+1),label:p.name,price:num(p.price)})):((HK.svc(id)||{}).packages||[]).filter(p=>num(p.uc)).map(p=>({v:String(num(p.uc)),label:p.name||dig(num(p.uc))+' UC',price:num(p.price)}));
+/* UC packages: name, uc and price are in the data files. With an empty price the customer asks on WhatsApp */
+HK.optLabel=(o,all)=>o.label+(o.price?' — '+HK.money(o.price):(all||[]).some(x=>x.price)?' — '+t('ask'):'');
 HK.priceOf=(id,p)=>{const o=HK.opts(id).find(x=>x.v===String(p||''));if(o)return o.price;const s=HK.svc(id);return s&&!s.hidePrice?num(s.price):0};
 HK.cats={social:['social','courses'],digital:['digital'],extra:['extra']};
 
@@ -130,8 +130,8 @@ HK.count=()=>{const n=read().reduce((s,x)=>s+x.qty,0);document.querySelectorAll(
 /* ---------- blocks used on several pages ---------- */
 const R=HK.R={};
 HK.select=(id,uid)=>{const o=HK.opts(id);if(!o.length)return'';const k=id==='pubg-uc'?'pack':'plan';
- return `<div><label class="vh" for="${uid}">${t(k)}</label><select id="${uid}" data-plan><option value="">${t(k)}: ${t('choose')}</option>${o.map(x=>`<option value="${x.v}">${esc(HK.optLabel(x))}</option>`).join('')}</select><p class="err" role="alert"></p></div>`};
-HK.priceText=s=>{if(s.id==='surfshark'){const p=HK.opts(s.id).map(o=>o.price).filter(Boolean);if(p.length)return dig(Math.min(...p))+' – '+HK.money(Math.max(...p))}return s.price&&!s.hidePrice?s.price:''};
+ return `<div><label class="vh" for="${uid}">${t(k)}</label><select id="${uid}" data-plan><option value="">${t(k)}: ${t('choose')}</option>${o.map(x=>`<option value="${x.v}">${esc(HK.optLabel(x,o))}</option>`).join('')}</select><p class="err" role="alert"></p></div>`};
+HK.priceText=s=>{const p=HK.opts(s.id).map(o=>o.price).filter(Boolean);if(p.length){const a=Math.min(...p),b=Math.max(...p);return(a<b?dig(a)+' – ':'')+HK.money(b)}return s.price&&!s.hidePrice?s.price:''};
 HK.priceHtml=s=>{const p=HK.priceText(s);return p?`<span class="prc">${esc(p)}</span>`:`<a class="prc ask lk" href="${wa(t('info').replace('%',()=>s.title))}" target="_blank" rel="noopener">${t('ask')}</a>`};
 HK.card=s=>{const on=s.available!==false,pg=HK.page(s.id),pic=HK.L==='fa'&&s.image;
  return `<article class="card sv" id="${esc(s.id)}" data-item="${esc(s.id)}"><div class="pic">${pic?`<img class="ps" src="${HK.base}${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" width="380" height="190" loading="lazy" decoding="async">`:HK.brand(s.id,s.icon)}${on?'':`<span class="off">${t('off')}</span>`}</div><div class="bd"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p>${pg?`<a class="vd" href="${url(pg)}">${t('details')}<span class="vh">: ${esc(s.title)}</span></a>`:s.details?`<details><summary>${t('details')}<span class="vh">: ${esc(s.title)}</span></summary><p>${esc(s.details)}</p></details>`:''}<div class="ft">${HK.priceHtml(s)}${on?HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button></div>`:''}</div></div></article>`};
@@ -142,8 +142,8 @@ R.pays=()=>((HK.D.payments||{}).items||[]).filter(p=>!p.hidden).map(p=>`<li><spa
 R.opts=(e,D,a)=>HK.list().filter(s=>HK.page(s.id)===a+'-afghanistan.html').map(s=>`<div class="opt" data-item="${esc(s.id)}"><h3>${esc(s.title)}</h3><p style="margin:4px 0 10px">${HK.priceHtml(s)}</p>${s.available===false?`<p class="small">${t('off')}</p>`:HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button><a class="btn out sm" data-order="${esc(s.id)}" href="${url('order.html?s='+s.id)}">${t('now')}</a></div>`}</div>`).join('');
 R.faqs=(e,D,a)=>a.split(',').map(i=>((D.faq||{}).items||[])[i]).filter(Boolean).map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
 /* prices page */
-R.fixed=()=>HK.list().filter(s=>HK.priceOf(s.id)&&s.id!=='surfshark').map(HK.card).join('');
-R.asks=()=>HK.list().filter(s=>!HK.priceOf(s.id)&&s.id!=='surfshark').map(s=>`<a href="${url('order.html?s='+s.id)}">${esc(s.title)}</a>`).join('');
+R.fixed=()=>HK.list().filter(s=>num(HK.priceText(s))&&s.id!=='surfshark').map(HK.card).join('');
+R.asks=()=>HK.list().filter(s=>!num(HK.priceText(s))&&s.id!=='surfshark').map(s=>`<a href="${url('order.html?s='+s.id)}">${esc(s.title)}</a>`).join('');
 HK.render=D=>document.querySelectorAll('[data-r]').forEach(e=>{const[n,a]=e.dataset.r.split(':');if(R[n]){const h=R[n](e,D,a);if(typeof h==='string'){const x=document.createElement('template');x.innerHTML=h;if(x.innerHTML!==e.innerHTML)e.innerHTML=h}}});
 
 /* ---------- interactions ---------- */
