@@ -36,6 +36,7 @@ const T=HK.T={
  added:["به سبد اضافه شد","ټوکرۍ ته واچول شو","Added to cart"],view:["دیدن سبد","ټوکرۍ وګورئ","View cart"],
  off:["فعلاً موجود نیست","اوس مهال نشته","Not available now"],best:["پرفروش‌ترین","تر ټولو پلورل شوی","Best seller"],
  info:["سلام حکیمی آنلاین، درباره «%» معلومات می‌خواهم.","سلام حکیمي آنلاین، د «%» په اړه معلومات غواړم.","Hello Hakimi Online, I would like information about “%”."],
+ barnav:["دسترسی سریع","چټک لاسرسی","Quick access"],find:["جستجو","لټون","Search"],cartS:["سبد","ټوکرۍ","Cart"],waS:["واتس‌اپ","واټساپ","WhatsApp"],
  loadErr:["در بارگذاری معلومات مشکلی پیش آمد. لطفاً صفحه را دوباره باز کنید.","د معلوماتو په بارولو کې ستونزه راغله. مهرباني وکړئ پاڼه بیا پرانیزئ.","Could not load the content. Please reload the page."]
 };
 const LI=()=>({fa:0,ps:1,en:2})[HK.L];
@@ -48,6 +49,7 @@ const X={
  cart:'<path d="M2.500 3.500H5l2.300 11.500h10.900l2.300-8.500H5.800"/><circle cx="9" cy="19.500" r="1.400"/><circle cx="17" cy="19.500" r="1.400"/>',
  arrow:'<path d="M4.500 12h15M13 5.500l6.500 6.500-6.500 6.500"/>',
  menu:'<path d="M4 6.500h16M4 12h16M4 17.500h16"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ find:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',
  down:'<path d="m6 9 6 6 6-6"/>',
  gem:'<path d="M6.500 4h11L22 9.500 12 21 2 9.500z"/><path d="M2 9.500h20M8.500 9.500 12 21l3.500-11.500M6.500 4l2 5.500L12 4l3.500 5.500 2-5.500"/>',
  trash:'<path d="M4 6.500h16M9 6.500V4h6v2.500M6.500 6.500 7.500 20h9l1-13.500M10 10.500v6M14 10.500v6"/>',
@@ -79,6 +81,24 @@ HK.header=(page,active)=>`<a class="skip" href="#main">${t('skip')}</a><header c
 const SL=[['vpn','وی پی ان افغانستان','وي پي ان په افغانستان کې','VPN in Afghanistan'],['netflix','نتفلیکس افغانستان','نټفلیکس په افغانستان کې','Netflix in Afghanistan'],['pubg-uc','یوسی پابجی افغانستان','پبجي یوسي په افغانستان کې','PUBG UC in Afghanistan'],['tiktok','اکانت تیک‌تاک افغانستان','ټیک‌ټاک اکاونټونه په افغانستان کې','TikTok accounts in Afghanistan'],['facebook','پیج فیسبوک افغانستان','فیسبوک پېجونه په افغانستان کې','Facebook pages in Afghanistan'],['virtual-number','شماره مجازی افغانستان','مجازي شمېرې په افغانستان کې','Virtual numbers in Afghanistan'],['telegram-sms-fee','پرداخت SMS Fee تلگرام','د ټلګرام SMS Fee تادیه','Telegram SMS Fee payment'],['youtube','یوتیوب افغانستان','یوټیوب خدمتونه په افغانستان کې','YouTube services in Afghanistan'],['website-domain','ساخت وبسایت و خرید دامنه در افغانستان','ویبسایټ جوړول او ډومین','Website design & domains'],['paypal','کمک در پرداخت با پی‌پال در افغانستان','د پې‌پال له لارې د تادیې مرسته','PayPal payment assistance'],['muse-ai','اکانت Muse AI افغانستان','د Muse AI اکاونټ','Muse AI accounts']];
 const SC=[['afghanistan-coverage','خدمات در همه ولایت‌های افغانستان','په ټولو ولایتونو کې خدمتونه','Coverage in all provinces'],['social-media-services','خدمات شبکه‌های اجتماعی','د ټولنیزو شبکو خدمات','Social media services'],['digital-services','اشتراک‌ها و خدمات دیجیتال','ګډونونه او ډیجیټل خدمات','Subscriptions & digital services'],['business-services','خدمات کسب‌وکار','د سوداګرۍ خدمات','Business services']];
 HK.footer=page=>`<footer id="contact"><div class="wrap"><div class="fg"><div><a class="brand" href="${home()}"><img src="${HK.base}logo.webp" alt="" width="50" height="50" loading="lazy"><span><b>Hakimi <span>Online</span></b><small>${t('tag')}</small></span></a><p>${t('trust')}</p><div class="soc" data-soc><a href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${S('whatsapp')}</a><a href="https://www.facebook.com/share/18FWm1RxBs/" target="_blank" rel="noopener" aria-label="Facebook">${S('facebook')}</a></div></div><nav aria-label="${t('quick')}"><h2>${t('quick')}</h2><ul>${[['home',home()],['services',url('services.html')],['pricing',url('prices.html')],['orderpay',url('order.html')],['aboutsup',url('about.html')],['blog',HK.base+'blog/']].map(([k,h])=>`<li><a href="${h}"${k==='blog'?' hreflang="fa-AF"':''}>${esc(t(k))}</a></li>`).join('')}</ul></nav><nav aria-label="${t('support')}"><h2>${t('support')}</h2><ul>${[['faq','faq'],['terms','terms'],['refund','refund'],['delivery','delivery'],['privacy','privacy'],['contact','support']].map(([k,p])=>`<li><a href="${url(p+'.html')}">${esc(t(k))}</a></li>`).join('')}</ul></nav><div><h2>${t('waT')}</h2><p>${t('waP')}</p><a class="btn or" href="${wa()}" target="_blank" rel="noopener">${S('whatsapp')}${t('waB')}</a><p><span class="ltr">+93 730 662 634</span></p></div></div><nav class="svl" aria-label="${t('services')}">${SL.map(x=>`<a href="${url(x[0]+'-afghanistan.html')}">${esc(x[LI()+1])}</a>`).join('')}${SC.map(x=>`<a href="${url(x[0]+'.html')}">${esc(x[LI()+1])}</a>`).join('')}</nav><p class="dis">${t('dis')}</p></div><svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C210 42 420 44 640 30S1010-4 1200 14V20C1010 6 860 28 640 38S210 48 0 12z" fill="#019F97"/></svg><div class="wrap copy"><span>© 2026 Hakimi Online. ${t('rights')} ${t('city')}</span><nav aria-label="${t('language')}">${LN.map(([l,n])=>`<a href="${langLink(l,page)}" data-lang="${l}" hreflang="${l}" lang="${l}"${l===HK.L?' aria-current="true"':''}>${n}</a>`).join('')}</nav></div></footer>`;
+
+/* ---------- phone bottom bar (below 768px). Added by script to every public page ---------- */
+HK.bar=()=>{const seg=location.pathname.split('/').pop().replace(/\.html$/,''),isHome=/^(index)?$/.test(seg)&&!location.pathname.includes('/blog/');
+ const sv=SL.find(x=>x[0]+'-afghanistan'===seg),w=wa(sv?t('info').replace('%',()=>sv[LI()+1]):''),q=document.getElementById('q');
+ const it=(k,h,ic,tx,on,x)=>`<a href="${h}" data-b="${k}"${on?' class="on"'+(on>1?' aria-current="page"':''):''}${x||''}>${ic}<span>${esc(t(tx))}</span></a>`;
+ const e=document.createElement('nav');e.className='bbar';e.setAttribute('aria-label',t('barnav'));
+ e.innerHTML=it('home',home(),I('home'),'home',isHome?2:0)+it('services',url('services.html'),I('grid'),'services',seg==='services'?2:sv||SC.some(x=>x[0]===seg)?1:0)+it('find',url('services.html#q'),I('find'),'find',0)
+  +it('cart',url('cart.html'),I('cart')+'<b class="cnt" data-count hidden>0</b>','cartS',seg==='cart'?2:0)+it('wa',w,S('whatsapp'),'waS',0,' target="_blank" rel="noopener"');
+ document.body.append(e);
+ /* the bar and the safe area of phones with a round screen edge */
+ const m=document.querySelector('meta[name=viewport]');if(m&&!/viewport-fit/.test(m.content))m.content+=',viewport-fit=cover';
+ /* search: put the cursor in the search box */
+ const go=()=>{q.scrollIntoView({block:'center'});q.focus({preventScroll:true})};
+ if(q){e.querySelector('[data-b=find]').addEventListener('click',x=>{x.preventDefault();go()});if(location.hash==='#q')go()}
+ /* hide the bar while the keyboard is open */
+ const v=window.visualViewport,typing=()=>{const a=document.activeElement;return!!a&&a.matches('textarea,input:not([type=radio]):not([type=checkbox])')};
+ let W=0,H=0;const kb=()=>{const h=v?v.height*v.scale:innerHeight;if(innerWidth!==W){W=innerWidth;H=0}if(!typing()||h>H)H=Math.max(H,h);document.documentElement.classList.toggle('kb',typing()&&h<H-120)};
+ kb();(v||window).addEventListener('resize',kb);document.addEventListener('focusin',kb);document.addEventListener('focusout',()=>setTimeout(kb,60))};
 
 /* ---------- data ---------- */
 let dp;
@@ -150,6 +170,7 @@ HK.start=()=>{HK.count();
  return HK.ready=HK.load().then(D=>{HK.render(D);(HK.apps||[]).forEach(f=>f(D));HK.count();document.documentElement.classList.remove('wait');
   const h=decodeURIComponent(location.hash.slice(1)),x=h&&document.getElementById(h);if(x){const d=x.matches('.sv')&&x.querySelector('details');if(d)d.open=true;x.scrollIntoView()}
   document.documentElement.dataset.ready='1'},()=>{document.documentElement.classList.remove('wait');const m=document.querySelector('main');if(m){const p=document.createElement('p');p.className='note wrap';p.setAttribute('role','alert');p.textContent=t('loadErr');m.prepend(p)}})};
+if(!window.HK_GEN)HK.bar();
 /* wait for DOMContentLoaded: shop.js and home.js are deferred and must register their code first */
 if(!window.HK_GEN){if(document.readyState==='complete')HK.start();else document.addEventListener('DOMContentLoaded',HK.start)}
 })();

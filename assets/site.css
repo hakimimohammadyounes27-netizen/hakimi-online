@@ -337,6 +337,26 @@ footer a:hover{color:var(--gold)}
 
 .vid iframe,.vid video{display:block;width:100%;max-width:860px;margin:0 auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r)}
 
+/* phone bottom bar */
+.bbar{display:none}
+@media (max-width:767.98px){
+  :root{--bar:calc(64px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(var(--bar) + 12px)}
+  body{padding-bottom:var(--bar)}
+  .bbar{position:fixed;z-index:45;bottom:0;left:0;right:0;height:var(--bar);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#021a22;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.4);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
+  .bbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;line-height:1.3;color:#dbe6e9}
+  .bbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bbar svg{width:24px;height:24px}
+  .bbar a.on{color:var(--orange)}
+  .bbar a.on:before{content:"";position:absolute;top:-1px;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--orange)}
+  .bbar [data-b=wa] svg{color:#2BD46C}
+  .bbar a:focus-visible{outline-offset:-4px}
+  .bbar .cnt{position:absolute;top:5px;left:calc(50% + 5px);min-width:19px;height:19px;padding:0 5px;font-size:12px}
+  .kb .bbar{display:none}
+  .toast{bottom:calc(var(--bar) + 12px)}.kb .toast{bottom:16px}
+  .copy{padding-bottom:18px}
+  .wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+}
 @media (max-width:1200px){.nav a{padding:0 9px;font-size:15px}.brand small{display:none}}
 @media (max-width:1100px){
   .burger{display:grid}
@@ -364,7 +384,7 @@ footer a:hover{color:var(--gold)}
 }
 @media (max-width:600px){
   body{font-size:16.5px}
-  .wrap{padding-inline:16px}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .top .wrap{gap:8px;min-height:66px}
   .brand{gap:8px}.brand img{width:40px;height:40px}.brand b{font-size:16px}.brand small{display:none}
   .lang summary{padding:0 9px;gap:5px;font-size:14px}.lang summary .gl{display:none}
