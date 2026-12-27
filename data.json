@@ -116,11 +116,11 @@
       "en": "TikTok Professional Account",
       "short": "ساخت اکانت حرفه‌ای تیک‌تاک با ریجن آمریکا، جرمنی، بریتانیا یا جاپان؛ با راهنمایی برای فعال‌سازی لایف (LIVE). گارانتی ۳۰ روزه.",
       "details": "ساخت اکانت حرفه‌ای تیک‌تاک، ریجن آمریکا، جرمنی، بریتانیا یا جاپان، راهنمایی برای فعال‌سازی لایف (LIVE)، راهنمایی فعال‌سازی درآمدزایی (Monetization)، و تنظیمات کامل و رفع مشکلات اکانت. دسترسی به لایف به شرایط و معیارهای تیک‌تاک بستگی دارد. این اکانت گارانتی ۳۰ روزه دارد: اگر تا ۳۰ روز بعد از تحویل مشکلی پیدا شود، انتخاب با شماست: پول تان را پس بگیرید، یا اگر موجود باشد، یک اکانت جایگزین بگیرید.",
-      "price": "۳۰۰ افغانی",
+      "price": "",
       "available": true,
       "featured": true,
-      "image": "img/tiktok-pro.webp",
-      "imageAlt": "پوستر ساخت اکانت پروفشنال تیک‌تاک – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-live",
@@ -133,8 +133,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tiktok-live-hakimi.avif",
-      "imageAlt": "پوستر فعال‌سازی لایف تیک‌تاک – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-ban",
@@ -147,8 +147,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tiktok-ban.avif",
-      "imageAlt": "پوستر کمک برای رفع بن تیک‌تاک – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-security",
@@ -171,7 +171,7 @@
       "en": "Professional Facebook Page",
       "short": "ساخت و تنظیم پیج حرفه‌ای فیسبوک برای کسب‌وکار یا نام شخصی شما.",
       "details": "پیج فیسبوک شما با نام، معلومات و تنظیمات درست ساخته می‌شود تا حرفه‌ای و قابل اعتماد دیده شود.",
-      "price": "۳۰۰ افغانی",
+      "price": "",
       "available": true,
       "featured": false,
       "image": ""
@@ -187,8 +187,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/fb-location.avif",
-      "imageAlt": "پوستر تغییر موقعیت فیسبوک – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "youtube-channel",
@@ -198,7 +198,7 @@
       "en": "YouTube Channel Creation",
       "short": "ساخت و تنظیم کانال یوتیوب برای شما.",
       "details": "ساخت کانال یوتیوب با تنظیمات اولیه. برای معلومات بیشتر در واتس‌اپ پیام بدهید.",
-      "price": "۵۹۹ افغانی",
+      "price": "",
       "available": true,
       "featured": false,
       "image": ""
@@ -237,12 +237,12 @@
       "en": "Surfshark VPN Premium – Static IP",
       "short": "اکانت پریمیوم Surfshark VPN با IP ثابت (Static IP)، اشتراک سه‌ماهه با مدت اعتبار ۳ ماه. یک حساب، یک دستگاه.",
       "details": "IP ثابت و اختصاصی، سرعت بالا و پایدار، دسترسی به همه سایت‌ها و اپلیکیشن‌ها، مناسب تیک‌تاک، فیسبوک و یوتیوب، امنیت و حفظ حریم خصوصی.",
-      "price": "۲۵۰ افغانی",
+      "price": "",
       "available": true,
       "featured": true,
-      "image": "img/surfshark-3m.webp",
+      "image": "",
       "hidePrice": false,
-      "imageAlt": "پوستر اشتراک پریمیوم Surfshark VPN با IP ثابت، سه‌ماهه ۲۵۰ افغانی – حکیمی آنلاین"
+      "imageAlt": ""
     },
     {
       "id": "tg-pay",
@@ -256,7 +256,7 @@
       "available": true,
       "featured": true,
       "image": "",
-      "imageAlt": "پوستر پرداخت SMS Fee تلگرام – حکیمی آنلاین"
+      "imageAlt": ""
     },
     {
       "id": "tg-fix",
@@ -269,8 +269,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tg-fix.avif",
-      "imageAlt": "پوستر رفع مشکلات SMS Fee تلگرام – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "virtual-number",
@@ -286,7 +286,7 @@
           "name": "آمریکا – یک‌ماهه",
           "country": "us",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -300,14 +300,14 @@
           "name": "آمریکا – یک‌ساله",
           "country": "us",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "بریتانیا – یک‌ماهه",
           "country": "uk",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -321,14 +321,14 @@
           "name": "بریتانیا – یک‌ساله",
           "country": "uk",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "استرالیا – یک‌ماهه",
           "country": "au",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -342,14 +342,14 @@
           "name": "استرالیا – یک‌ساله",
           "country": "au",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "کانادا – یک‌ماهه",
           "country": "ca",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -363,14 +363,14 @@
           "name": "کانادا – یک‌ساله",
           "country": "ca",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         }
       ],
       "available": true,
       "featured": true,
-      "image": "img/virtual-number.webp",
-      "imageAlt": "پوستر فروش شماره مجازی – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "muse-ai",
@@ -383,8 +383,8 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/muse-ai.webp",
-      "imageAlt": "پوستر اکانت و خدمات Muse AI – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "pubg-uc",
@@ -419,8 +419,8 @@
       ],
       "available": true,
       "featured": true,
-      "image": "img/pubg-uc.webp",
-      "imageAlt": "پوستر خرید یوسی پابجی موبایل – حکیمی آنلاین"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "paypal",
@@ -443,6 +443,19 @@
       "en": "Netflix Subscription",
       "short": "اشتراک نتفلیکس یک ماهه و یک ساله، برای فلم و سریال در گوشی و تلویزیون.",
       "details": "اشتراک نتفلیکس یک ماهه یا یک ساله برای شما فعال می‌شود.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "capcut",
+      "category": "digital",
+      "icon": "star",
+      "title": "اشتراک CapCut Pro",
+      "en": "CapCut Pro Subscription",
+      "short": "اشتراک CapCut Pro برای ویرایش ویدیو. مدت و قیمت را در واتس‌اپ بپرسید.",
+      "details": "اشتراک CapCut Pro برای ویرایش ویدیو. مدت و قیمت را در واتس‌اپ بپرسید.",
       "price": "",
       "available": true,
       "featured": false,
@@ -573,7 +586,7 @@
     "plans": [
       {
         "name": "یک ماهه",
-        "price": "۹۹",
+        "price": "",
         "features": [
           "بستهٔ VPN یک‌ماهه",
           "یک دستگاه",
@@ -583,31 +596,31 @@
       },
       {
         "name": "سه ماهه",
-        "price": "۲۵۰",
+        "price": "",
         "features": [
           "بستهٔ VPN سه‌ماهه",
           "یک دستگاه",
-          "۴۷ افغانی صرفه‌جویی"
+          "پشتیبانی واتس‌اپ"
         ],
         "best": true
       },
       {
         "name": "شش ماهه",
-        "price": "۴۹۹",
+        "price": "",
         "features": [
           "بستهٔ VPN شش‌ماهه",
           "یک دستگاه",
-          "۹۵ افغانی صرفه‌جویی"
+          "پشتیبانی واتس‌اپ"
         ],
         "best": false
       },
       {
         "name": "یک ساله",
-        "price": "۶۹۹",
+        "price": "",
         "features": [
           "بستهٔ VPN یک‌ساله",
           "یک دستگاه",
-          "۴۸۹ افغانی صرفه‌جویی"
+          "پشتیبانی واتس‌اپ"
         ],
         "best": false
       }

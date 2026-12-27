@@ -109,7 +109,7 @@ a.card:hover,.sv:hover{border-color:#23b5bb;transform:translateY(-3px)}
 .bi.youtube svg{color:#F00;width:58px;height:58px;background:linear-gradient(#fff,#fff) center/40% 34% no-repeat}
 .bi.telegram svg{color:#26A5E4;background:radial-gradient(circle,#fff 56%,transparent 58%)}
 .bi.tiktok svg{color:#fff}
-.bi.pubg img{border-radius:13px}
+.bi.pubg img,.bi.capcut img{border-radius:13px}.bi.capcut img{background:#fff}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px 20px;min-height:150px}
 .tile b{font-size:18px;font-weight:700;margin-top:8px;line-height:1.4}
@@ -273,7 +273,8 @@ nav.bc a{color:#4fdcd2}
 .meta,.lng-n{color:var(--text-soft);font-size:15px}
 .arts{display:grid;gap:14px}
 .art-c{display:flex;gap:18px;padding:16px;align-items:flex-start}
-.art-c img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none}
+.art-c>img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none}
+.art-c .bi{flex:none}.art-c .bi img{width:40px;height:40px;object-fit:contain}
 .art-c b{font-size:18px}
 .art-c span span{color:var(--text-soft)}
 
@@ -419,7 +420,7 @@ footer a:hover{color:var(--gold)}
   .line{grid-template-columns:minmax(0,1fr) auto;gap:10px}.line .bi{display:none}
   .pm{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stp,.box,.rvf{padding:18px 16px}
-  .art-c{gap:12px}.art-c img{width:72px;height:72px}
+  .art-c{gap:12px}.art-c>img{width:72px;height:72px}
   .tbl td,.tbl th{padding:9px 11px}
 }
 @media (max-width:600px){.steps{gap:10px}.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px;padding:14px 16px}.steps i{grid-row:1/3;margin:0}}
@@ -435,9 +436,9 @@ footer a:hover{color:var(--gold)}
 .pgh .shield{max-width:230px}
 .art-s{max-width:440px;aspect-ratio:440/300}
 
-/* cards with an icon only (Pashto and English) are smaller, 4 in a row */
-html:not([lang|=fa]) .sv .pic{height:132px}
-@media (min-width:1101px){html:not([lang|=fa]) .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* service cards: 4 in a row on computers */
+.sv .pic{height:132px}.sv .pic img.ps{height:131px}
+@media (min-width:1101px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* help box */
 .help{display:flex;align-items:center;gap:22px;padding:22px 28px;margin-top:34px;background:linear-gradient(100deg,#07525a,#03323b)}
@@ -488,3 +489,6 @@ html:not([lang|=fa]) .sv .pic{height:132px}
 :is([data-app=cart],[data-app=order]) .card select{background-image:linear-gradient(45deg,transparent 50%,#00706A 50%),linear-gradient(135deg,#00706A 50%,transparent 50%)}
 [data-app=order] .stp h2 i{color:#fff}
 @media (min-width:1101px){#svTabs{gap:8px}#svTabs button{padding-inline:14px;font-size:16px}}
+/* while prices are asked on WhatsApp: plan cards without a number, and no heading over an empty list */
+.plan .pa{margin:10px 0 14px;font-weight:700}
+.hd:has(+ .grid:empty){display:none}

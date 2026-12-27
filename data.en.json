@@ -116,11 +116,11 @@
       "en": "TikTok Professional Account",
       "short": "Professional TikTok account with a US, Germany, UK or Japan region – with guidance for activating LIVE. 30-day warranty.",
       "details": "Professional TikTok account setup, US, Germany, UK or Japan region, guidance for activating LIVE, guidance for activating monetization, plus full settings and account troubleshooting. LIVE access depends on TikTok's eligibility requirements. The account has a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available.",
-      "price": "300 AFN",
+      "price": "",
       "available": true,
       "featured": true,
-      "image": "img/tiktok-pro.webp",
-      "imageAlt": "TikTok Professional Account poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-live",
@@ -133,8 +133,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tiktok-live-hakimi.avif",
-      "imageAlt": "TikTok LIVE activation poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-ban",
@@ -147,8 +147,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tiktok-ban.avif",
-      "imageAlt": "Help with TikTok ban removal poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "tiktok-security",
@@ -171,7 +171,7 @@
       "en": "Professional Facebook Page",
       "short": "Creating and setting up a professional Facebook page for your business or personal name.",
       "details": "Your Facebook page is created with the right name, information and settings so it looks professional and trustworthy.",
-      "price": "300 AFN",
+      "price": "",
       "available": true,
       "featured": false,
       "image": ""
@@ -187,8 +187,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/fb-location.avif",
-      "imageAlt": "Facebook location change poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "youtube-channel",
@@ -198,7 +198,7 @@
       "en": "YouTube Channel Creation",
       "short": "Creating and setting up a YouTube channel for you.",
       "details": "YouTube channel creation with initial settings. Message us on WhatsApp for more information.",
-      "price": "599 AFN",
+      "price": "",
       "available": true,
       "featured": false,
       "image": ""
@@ -237,12 +237,12 @@
       "en": "Surfshark VPN Premium – Static IP",
       "short": "Surfshark VPN Premium account with a static IP, 3-month subscription (valid for 3 months). One account, one device.",
       "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
-      "price": "250 AFN",
+      "price": "",
       "available": true,
       "featured": true,
-      "image": "img/surfshark-3m.webp",
+      "image": "",
       "hidePrice": false,
-      "imageAlt": "Surfshark VPN Premium with static IP poster – 3 months, 250 AFN – Hakimi Online"
+      "imageAlt": ""
     },
     {
       "id": "tg-pay",
@@ -256,7 +256,7 @@
       "available": true,
       "featured": true,
       "image": "",
-      "imageAlt": "Telegram SMS Fee payment poster – Hakimi Online"
+      "imageAlt": ""
     },
     {
       "id": "tg-fix",
@@ -269,8 +269,8 @@
       "price": "",
       "available": true,
       "featured": false,
-      "image": "img/tg-fix.avif",
-      "imageAlt": "Telegram SMS Fee troubleshooting poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "virtual-number",
@@ -286,7 +286,7 @@
           "name": "USA – 1 month",
           "country": "us",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -300,14 +300,14 @@
           "name": "USA – 1 year",
           "country": "us",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "UK – 1 month",
           "country": "uk",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -321,14 +321,14 @@
           "name": "UK – 1 year",
           "country": "uk",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "Australia – 1 month",
           "country": "au",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -342,14 +342,14 @@
           "name": "Australia – 1 year",
           "country": "au",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         },
         {
           "name": "Canada – 1 month",
           "country": "ca",
           "duration": "m1",
-          "price": "250",
+          "price": "",
           "currency": "AFN"
         },
         {
@@ -363,14 +363,14 @@
           "name": "Canada – 1 year",
           "country": "ca",
           "duration": "y1",
-          "price": "22",
+          "price": "",
           "currency": "USD"
         }
       ],
       "available": true,
       "featured": true,
-      "image": "img/virtual-number.webp",
-      "imageAlt": "Virtual numbers poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "muse-ai",
@@ -383,8 +383,8 @@
       "price": "",
       "available": true,
       "featured": true,
-      "image": "img/muse-ai.webp",
-      "imageAlt": "Muse AI account & services poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "pubg-uc",
@@ -419,8 +419,8 @@
       ],
       "available": true,
       "featured": true,
-      "image": "img/pubg-uc.webp",
-      "imageAlt": "PUBG Mobile UC poster – Hakimi Online"
+      "image": "",
+      "imageAlt": ""
     },
     {
       "id": "paypal",
@@ -443,6 +443,19 @@
       "en": "Netflix Subscription",
       "short": "Monthly and yearly Netflix subscription for films and series on phone and TV.",
       "details": "A monthly or yearly Netflix subscription is activated for you.",
+      "price": "",
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "capcut",
+      "category": "digital",
+      "icon": "star",
+      "title": "CapCut Pro subscription",
+      "en": "CapCut Pro Subscription",
+      "short": "CapCut Pro subscription for video editing. Ask on WhatsApp for the length and price.",
+      "details": "CapCut Pro subscription for video editing. Ask on WhatsApp for the length and price.",
       "price": "",
       "available": true,
       "featured": false,
@@ -573,7 +586,7 @@
     "plans": [
       {
         "name": "1 month",
-        "price": "99",
+        "price": "",
         "features": [
           "1-month VPN package",
           "One device",
@@ -583,31 +596,31 @@
       },
       {
         "name": "3 months",
-        "price": "250",
+        "price": "",
         "features": [
           "3-month VPN package",
           "One device",
-          "Save 47 AFN"
+          "WhatsApp support"
         ],
         "best": true
       },
       {
         "name": "6 months",
-        "price": "499",
+        "price": "",
         "features": [
           "6-month VPN package",
           "One device",
-          "Save 95 AFN"
+          "WhatsApp support"
         ],
         "best": false
       },
       {
         "name": "1 year",
-        "price": "699",
+        "price": "",
         "features": [
           "1-year VPN package",
           "One device",
-          "Save 489 AFN"
+          "WhatsApp support"
         ],
         "best": false
       }

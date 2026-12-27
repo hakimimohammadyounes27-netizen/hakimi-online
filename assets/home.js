@@ -6,7 +6,7 @@ Object.assign(T,{
  pt1:["مطمئن و قابل اعتماد","خوندي او باوري","Secure & Reliable"],
  ourA:["خدمات","زموږ","Our"],ourB:["ما","خدمتونه","Services"],ourP:["خدمات دیجیتال گوناگون برای نیازهای شما","ستاسو د اړتیاوو لپاره بېلابېل ډیجیټل خدمتونه","A wide range of digital services for your needs"],
  whyA:["چرا","ولې","Why Choose"],whyB:["حکیمی آنلاین؟","حکیمي آنلاین؟","Hakimi Online?"],whyP:["خدمات دیجیتال با کیفیت، سرعت و معلومات روشن.","ډیجیټل خدمتونه په کیفیت، چټکتیا او روښانه معلوماتو سره.","Digital services with quality, speed and clear information."],learn:["بیشتر بدانید","نور معلومات","Learn More"],
- cpB:["قیمت‌های روشن","روښانه بیې","Clear Prices"],cpT:["قیمت مناسب، ارزش بیشتر","مناسبه بیه، ډېر ارزښت","Affordable Prices, Great Value"],cpP:["پلان خود را انتخاب کنید و با قیمت روشن سفارش بدهید.","خپل پلان وټاکئ او په روښانه بیه فرمایش ورکړئ.","Choose your plan and order at clear prices."],cpL:["دیدن قیمت‌ها و پلان‌ها","بیې او پلانونه وګورئ","View Pricing & Plans"],
+ cpB:["قیمت در واتس‌اپ","بیه په واټساپ کې","Price on WhatsApp"],cpT:["پلان مناسب خود را بگیرید","خپل مناسب پلان واخلئ","Get the plan that suits you"],cpP:["پلان خود را انتخاب کنید و قیمت را در واتس‌اپ بپرسید.","خپل پلان وټاکئ او بیه یې په واټساپ کې وپوښتئ.","Choose your plan and ask the price on WhatsApp."],cpL:["دیدن قیمت‌ها و پلان‌ها","بیې او پلانونه وګورئ","View Pricing & Plans"],
  vA:["قیمت‌های","د Surfshark VPN","Surfshark VPN"],vB:["Surfshark VPN","بیې","Prices"],
  refT:["درخواست بازپرداخت: تا ۲۴ ساعت بعد از تحویل. اکانت‌های حرفه‌ای: گارانتی ۳۰ روزه.","د بیرته ورکړې غوښتنه: د سپارلو تر ۲۴ ساعتونو پورې. مسلکي اکاونټونه: ۳۰ ورځنۍ ګرنټي.","Refund requests: within 24 hours of delivery. Professional accounts: 30-day warranty."],
  rvA:["نظر","د پیرودونکو","Customer"],rvB:["مشتریان","نظرونه","Reviews"],fA:["سؤال‌های","عامې","Frequently Asked"],fB:["معمول","پوښتنې","Questions"],
@@ -18,6 +18,7 @@ Object.assign(T,{
 /* tile: id for the icon, address, [name], [short line] */
 const TL=[
  ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly subscription"]],
+ ['capcut','',["CapCut Pro","CapCut Pro","CapCut Pro"],["ویرایش ویدیو","د ویډیو سمون","Video editing"]],
  ['surfshark','vpn',["Surfshark VPN","Surfshark VPN","Surfshark VPN"],["امن و سریع","خوندي او چټک","Secure & fast"]],
  ['pubg-uc','pubg-uc',["یوسی پابجی","پبجي یوسي","PUBG UC"],["بسته‌های UC","د UC بستې","UC packages"]],
  ['tiktok-pro','tiktok',["تیک‌تاک","ټیک‌ټاک","TikTok"],["اکانت حرفه‌ای و لایف","مسلکي اکاونټ او لایف","Pro account & LIVE"]],
@@ -25,7 +26,6 @@ const TL=[
  ['youtube-channel','youtube',["یوتیوب","یوټیوب","YouTube"],["ساخت کانال و کمک درآمد","چینل او د عاید مرسته","Channel & earnings help"]],
  ['tg-pay','telegram-sms-fee',["تلگرام","ټلګرام","Telegram"],["پرداخت SMS Fee","د SMS Fee تادیه","SMS Fee payment"]],
  ['virtual-number','virtual-number',["شماره‌های مجازی","مجازي شمېرې","Virtual Numbers"],["برای دریافت کد تأیید","د تایید کوډ لپاره","For verification codes"]],
- ['muse-ai','muse-ai',["Muse AI","Muse AI","Muse AI"],["اکانت و راهنمایی","اکاونټ او لارښوونه","Account & guidance"]],
  ['','',["خدمات بیشتر","نور خدمتونه","More Services"],["دیدن همه خدمات","ټول خدمتونه وګورئ","See all services"]]
 ];
 const LI={fa:0,ps:1,en:2}[HK.L];
@@ -33,7 +33,7 @@ const two=(a,b)=>`${esc(t(a))} <em>${esc(t(b))}</em>`;
 R.t=(e,D,a)=>esc(t(a));
 R.two=(e,D,a)=>{const[x,y]=a.split(',');return two(x,y)};
 R.hero=(e,D)=>{const H=D.hero||{},c=H.chips||[];return `<h1>${esc(H.title)} <em>${esc(H.highlight)}</em></h1><p class="lead">${esc(H.text)}</p><div class="btns"><a class="btn or" href="${HK.url('services.html')}">${I('cart')}${esc(H.button2)}${ARR}</a><a class="btn out" href="${HK.wa()}" target="_blank" rel="noopener">${S('whatsapp')}${esc(H.button)}</a></div><ul class="pts">${c.map((x,i)=>`<li>${I(['shield','bolt','headset'][i]||'check')}${esc(x)}</li>`).join('')}</ul>`};
-R.tiles=()=>TL.map(([id,p,n,d])=>{const s=id&&HK.svc(id);return `<a class="card tile" href="${HK.url(p?p+'-afghanistan.html':'services.html')}">${id?HK.brand(id,(s||{}).icon||'star'):`<span class="bi">${I('grid')}</span>`}<b>${n[LI]}</b><span class="d">${esc(d[LI])}</span><span class="go">${ARR}</span></a>`}).join('');
+R.tiles=()=>TL.map(([id,p,n,d])=>{const s=id&&HK.svc(id);return `<a class="card tile" href="${HK.url(p?p+'-afghanistan.html':'services.html'+(id?'#'+id:''))}">${id?HK.brand(id,(s||{}).icon||'star'):`<span class="bi">${I('grid')}</span>`}<b>${n[LI]}</b><span class="d">${esc(d[LI])}</span><span class="go">${ARR}</span></a>`}).join('');
 R.why=(e,D)=>{const w=(D.why||{}).items||[];return [['star','gem'],['bolt','bolt'],['lock','shield'],['headset','headset']].map(([k,i])=>{const x=w.find(y=>y.icon===k);return x?`<div>${I(i)}<b>${esc(x.title)}</b></div>`:''}).join('')};
 R.link=(e,D,a)=>{const[k,p]=a.split(',');e.href=HK.url(p);return esc(t(k))+ARR};
 R.vlead=(e,D)=>esc((D.vpn||{}).lead);

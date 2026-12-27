@@ -37,7 +37,7 @@ const $=i=>document.getElementById(i);
 const norm=s=>String(s).toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
 
 /* ---------- services page: category filter and search ---------- */
-const GR=[['subs',/^(surfshark|netflix)/],['yt',/^youtube/],['social',/^(tiktok|fb)-/],['game',/^pubg/],['msg',/^(tg-|virtual-number)/],['ai',/^muse/],['web',/^(domain|website)$/],['courses',/^course-/],['more']];
+const GR=[['subs',/^(surfshark|netflix|capcut)/],['yt',/^youtube/],['social',/^(tiktok|fb)-/],['game',/^pubg/],['msg',/^(tg-|virtual-number)/],['ai',/^muse/],['web',/^(domain|website)$/],['courses',/^course-/],['more']];
 const ORD=['subs','social','yt','game','msg','ai','web','courses','more'];
 /* a service added later in the admin page goes to its own category, or to "more" */
 const grp=s=>(GR.find(g=>g[1]&&g[1].test(s.id))||[/^(social|courses)$/.test(s.category)?s.category:'more'])[0];
