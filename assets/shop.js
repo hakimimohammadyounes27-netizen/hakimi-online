@@ -3,6 +3,8 @@
 "use strict";
 const {t,esc,I,S,T,ARR}=HK;
 Object.assign(T,{
+ g_subs:["اشتراک‌ها","ګډونونه","Subscriptions"],g_social:["شبکه‌های اجتماعی","ټولنیزې شبکې","Social media"],g_yt:["یوتیوب","یوټیوب","YouTube"],g_game:["بازی","لوبې","Gaming"],g_msg:["تلگرام و شماره مجازی","ټلګرام او مجازي شمېرې","Telegram & numbers"],g_ai:["هوش مصنوعی","مصنوعي ځیرکتیا","AI"],g_web:["وبسایت و دامنه","ویبسایټ او ډومین","Websites & domains"],g_courses:["کورس‌ها","کورسونه","Courses"],g_more:["خدمات دیگر","نور خدمتونه","More services"],
+ p1:["سبد","ټوکرۍ","Cart"],p2:["معلومات","معلومات","Details"],p3:["روش پرداخت","د تادیې لاره","Payment method"],p4:["فرستادن در واتس‌اپ","په واټساپ کې لېږل","Send on WhatsApp"],prog:["مرحله‌های سفارش","د فرمایش پړاوونه","Order steps"],
  all:["همه","ټول","All"],search:["جستجوی خدمات","د خدمتونو لټون","Search services"],none:["خدمتی با این نام پیدا نشد. کلمهٔ دیگری بنویسید یا در واتس‌اپ بپرسید.","په دې نوم خدمت ونه موندل شو. بله کلمه ولیکئ یا په واټساپ کې وپوښتئ.","No service found. Try another word or ask us on WhatsApp."],
  empty:["سبد شما خالی است.","ستاسو ټوکرۍ تشه ده.","Your cart is empty."],browse:["دیدن خدمات","خدمتونه وګورئ","Browse Services"],goon:["ادامهٔ خرید","نور خدمتونه غوره کړئ","Continue shopping"],
  later:["قیمت در واتس‌اپ تأیید می‌شود","بیه په واټساپ کې تاییدېږي","Price confirmed on WhatsApp"],byOpt:["قیمت بعد از انتخاب کشور و مدت در فورم سفارش","بیه د فرمایش په فورمه کې د هېواد او مودې له ټاکلو وروسته","Price after you choose the country and duration in the order form"],total:["مجموع","ټولټال","Total"],totalP:["مجموع خدمات با قیمت مشخص","د ټاکلې بیې لرونکو خدمتونو ټولټال","Total of services with a price"],
@@ -35,12 +37,16 @@ const $=i=>document.getElementById(i);
 const norm=s=>String(s).toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
 
 /* ---------- services page: category filter and search ---------- */
-HK.R.tabs=(e,D)=>[['all',t('all')],...(D.categories||[]).map(c=>[c.id,c.name])].map(([i,n],k)=>`<button type="button" data-cat="${esc(i)}" aria-pressed="${!k}">${esc(n)}</button>`).join('');
+const GR=[['subs',/^(surfshark|netflix)/],['yt',/^youtube/],['social',/^(tiktok|fb)-/],['game',/^pubg/],['msg',/^(tg-|virtual-number)/],['ai',/^muse/],['web',/^(domain|website)$/],['courses',/^course-/],['more']];
+const ORD=['subs','social','yt','game','msg','ai','web','courses','more'];
+/* a service added later in the admin page goes to its own category, or to "more" */
+const grp=s=>(GR.find(g=>g[1]&&g[1].test(s.id))||[/^(social|courses)$/.test(s.category)?s.category:'more'])[0];
+HK.R.tabs=()=>['all',...ORD.filter(g=>HK.list().some(s=>grp(s)===g))].map(g=>[g,t(g==='all'?g:'g_'+g)]).map(([i,n],k)=>`<button type="button" data-cat="${esc(i)}" aria-pressed="${!k}">${esc(n)}</button>`).join('');
 HK.apps.push(D=>{const g=$('svGrid');if(!g)return;let cat='all';const q=$('q');
- const go=()=>{const w=norm(q.value).split(' ').filter(Boolean);let n=0;g.querySelectorAll('.sv').forEach(c=>{const s=HK.svc(c.dataset.item),x=norm([s.title,s.short,s.details,s.id].join(' ')),ok=(cat==='all'||s.category===cat)&&w.every(k=>x.includes(k));c.hidden=!ok;n+=ok});$('svNone').hidden=n>0};
+ const go=()=>{const w=norm(q.value).split(' ').filter(Boolean);let n=0;g.querySelectorAll('.sv').forEach(c=>{const s=HK.svc(c.dataset.item),x=norm([s.title,s.short,s.details,s.id].join(' ')),ok=(cat==='all'||grp(s)===cat)&&w.every(k=>x.includes(k));c.hidden=!ok;n+=ok});$('svNone').hidden=n>0};
  const set=c=>{cat=c;$('svTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));go()};
  $('svTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.cat)});q.addEventListener('input',go);
- const c=new URLSearchParams(location.search).get('c');if((D.categories||[]).some(x=>x.id===c))set(c);else go()});
+ const c=new URLSearchParams(location.search).get('c');if(ORD.includes(c)&&HK.list().some(s=>grp(s)===c))set(c);else go()});
 
 /* ---------- shared: lines, totals ---------- */
 const rows=a=>a.map((x,i)=>{const s=HK.svc(x.id);if(!s)return null;const o=HK.opts(x.id).find(o=>o.v===x.plan);return{i,x,s,o,p:HK.priceOf(x.id,x.plan),usd:false,byOpt:!!HK.rateText(s)}}).filter(Boolean);
@@ -49,11 +55,14 @@ const linePrice=l=>l.p?HK.cash(l.p*l.x.qty,l.usd):t(l.byOpt?'byOpt':'later');
 const sumRows=r=>{const T=totals(r);return r.map(l=>`<div class="row"><span>${esc(l.s.title)}${l.o?' · '+esc(l.o.label):''}${l.x.qty>1?' × '+HK.dig(l.x.qty):''}</span><span>${esc(linePrice(l))}</span></div>`).join('')+(T.sum?`<div class="row t"><span>${t(T.ask?'totalP':'total')}</span><span>${T.sum}</span></div>`:'')};
 const qtyBox=(q,i)=>`<div class="qty" role="group" aria-label="${t('qty')}"><button type="button" data-q="${i}" data-d="-1" aria-label="${t('less')}"${q<2?' disabled':''}>−</button><span aria-live="polite">${HK.dig(q)}</span><button type="button" data-q="${i}" data-d="1" aria-label="${t('plus')}">+</button></div>`;
 
+/* progress line above the cart and the order form. n: the step the customer is on */
+const prog=n=>`<ol class="prog" aria-label="${t('prog')}">${[1,2,3,4].map(i=>`<li class="${i<n?'ok':i===n?'on':''}"${i===n?' aria-current="step"':''}><i>${i<n?I('check'):HK.dig(i)}</i><span>${t('p'+i)}</span></li>`).join('')}</ol>`;
+
 /* ---------- cart page ---------- */
 HK.apps.push(()=>{const A=document.querySelector('[data-app=cart]');if(!A)return;
  const draw=()=>{const r=rows(HK.cart.read());
   if(!r.length){A.innerHTML=`<div class="box empty"><p>${t('empty')}</p><a class="btn or" href="${HK.url('services.html')}">${t('browse')}${ARR}</a></div>`;return}
-  A.innerHTML=`<div class="two"><div>${r.map(l=>{const os=HK.opts(l.x.id);return `<div class="card line">${HK.brand(l.s.id,l.s.icon)}<div><b>${esc(l.s.title)}</b>${os.length?`<label class="vh" for="cp${l.i}">${t('plan')}</label><select id="cp${l.i}" data-cp="${l.i}" style="margin-top:8px">${l.o?'':`<option value="">${t('choose')}</option>`}${os.map(o=>`<option value="${o.v}"${o===l.o||o.v===l.x.plan?' selected':''}>${esc(HK.optLabel(o,os))}</option>`).join('')}</select>`:''}${HK.cart.multi(l.x.id)?qtyBox(l.x.qty,l.i):''}</div><div class="end"><small${l.p?' style="font-size:19px;font-weight:800;color:var(--gold)"':''}>${esc(linePrice(l))}</small><button class="rm" type="button" data-rm="${l.i}" aria-label="${t('rm')}: ${esc(l.s.title)}">${I('trash')}</button></div></div>`}).join('')}<a class="btn out sm" href="${HK.url('services.html')}">${t('goon')}</a></div><div class="card sum"><h2 style="font-size:21px">${t('sumT')}</h2>${sumRows(r)}<p class="small">${t('sentN')}</p><a class="btn or full" style="margin-top:16px" href="${HK.url('order.html')}">${t('toOrder')}${ARR}</a></div></div>`};
+  A.innerHTML=prog(1)+`<div class="two"><div>${r.map(l=>{const os=HK.opts(l.x.id);return `<div class="card line">${HK.brand(l.s.id,l.s.icon)}<div><b>${esc(l.s.title)}</b>${os.length?`<label class="vh" for="cp${l.i}">${t('plan')}</label><select id="cp${l.i}" data-cp="${l.i}" style="margin-top:8px">${l.o?'':`<option value="">${t('choose')}</option>`}${os.map(o=>`<option value="${o.v}"${o===l.o||o.v===l.x.plan?' selected':''}>${esc(HK.optLabel(o,os))}</option>`).join('')}</select>`:''}${HK.cart.multi(l.x.id)?qtyBox(l.x.qty,l.i):''}</div><div class="end"><small${l.p?' style="font-size:19px;font-weight:800;color:var(--gold)"':''}>${esc(linePrice(l))}</small><button class="rm" type="button" data-rm="${l.i}" aria-label="${t('rm')}: ${esc(l.s.title)}">${I('trash')}</button></div></div>`}).join('')}<a class="btn out sm" href="${HK.url('services.html')}">${t('goon')}</a></div><div class="card sum"><h2 style="font-size:21px">${t('sumT')}</h2>${sumRows(r)}<p class="small">${t('sentN')}</p><a class="btn or full" style="margin-top:16px" href="${HK.url('order.html')}">${t('toOrder')}${ARR}</a></div></div>`};
  draw();document.addEventListener('hk:cart',draw);
  A.addEventListener('click',e=>{const q=e.target.closest('[data-q]'),m=e.target.closest('[data-rm]');
   if(q){const i=+q.dataset.q,d=q.dataset.d;HK.cart.qty(i,HK.cart.read()[i].qty+ +d);const b=A.querySelector(`[data-q="${i}"][data-d="${d}"]`);if(b)(b.disabled?b.parentNode.lastElementChild:b).focus()}
@@ -63,7 +72,7 @@ HK.apps.push(()=>{const A=document.querySelector('[data-app=cart]');if(!A)return
 /* ---------- order page ---------- */
 /* extra questions for some services. k: label, e: error (the field is required), o: choices, dig: digits only, n: note */
 const FX={'pubg-uc':[{k:'pid',e:'pidE',dig:1,n:'pidN'},{k:'pnm'}],'virtual-number':[{k:'ctry',e:'ctryE',o:['us','uk','au','ca']},{k:'dur',e:'durE',o:['m1','m6','y1']},{k:'app'}],'tiktok-pro':[{k:'reg',e:'regE',o:['us','de','uk','jp']}],netflix:[{k:'per',e:'perE',o:['m1','y1']}]};
-const latin=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const latin=HK.latin;
 HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return;
  const Q=new URLSearchParams(location.search),q=HK.svc(Q.get('s')||'');
  let single=!!q||!rows(HK.cart.read()).length,one={id:q?q.id:'',plan:'',qty:1},ref='',msg='',made=false,sent=false;
@@ -72,7 +81,7 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
  const rate=l=>{const r=(l.s.rates||[]).find(r=>r.country===ans[lk(l)+'|ctry']&&r.duration===ans[lk(l)+'|dur']);return r?{...l,p:HK.num(r.price),usd:r.currency==='USD',byOpt:false}:l};
  const list=()=>rows(single?(one.id?[one]:[]):HK.cart.read()).map(rate);
  const pays=((D.payments||{}).items||[]).filter(p=>!p.hidden);
- A.innerHTML=`<form class="two" id="of" novalidate><div><section class="card stp"><h2><i>${HK.dig(1)}</i>${t('yourOrder')}</h2><div id="o1"></div><p class="err" id="e1" role="alert"></p></section><section class="card stp"><h2><i>${HK.dig(2)}</i>${t('det')}</h2><div id="xf"></div><label for="d" id="dl"></label><textarea id="d" maxlength="600"></textarea><label for="n">${t('name')}</label><input id="n" maxlength="60" autocomplete="name"><p class="note">${t('warn')}</p></section><section class="card stp"><h2 id="ph"><i>${HK.dig(3)}</i>${t('payT')}</h2><p class="small">${t('payN')}</p><div class="pm" role="radiogroup" aria-labelledby="ph">${pays.map((p,i)=>`<label><input type="radio" name="pay" value="${i}"><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="" width="44" height="44">`:I(p.icon)}</span>${esc(p.name)}</label>`).join('')}</div><p class="err" id="e3" role="alert"></p></section></div><aside class="card sum" id="os"><h2 style="font-size:21px">${t('sumT')}</h2><div id="sr"></div><div id="mk"><button class="btn or full" type="submit" style="margin-top:16px">${t('make')}</button></div><div id="res" hidden aria-live="polite"><p>${t('refN')}: <span class="ref" id="rf"></span></p><a class="btn or full" id="go" target="_blank" rel="noopener" href="https://wa.me/${HK.WA}">${S('whatsapp')}${t('send')}</a></div><p class="small">${t('sentN')}</p><button class="btn out sm full" type="button" id="clr" style="margin-top:12px" hidden>${t('clear')}</button></aside></form>`;
+ A.innerHTML=`<div id="pr"></div><form class="two" id="of" novalidate><div><section class="card stp"><h2><i>${HK.dig(1)}</i>${t('yourOrder')}</h2><div id="o1"></div><p class="err" id="e1" role="alert"></p></section><section class="card stp"><h2><i>${HK.dig(2)}</i>${t('det')}</h2><div id="xf"></div><label for="d" id="dl"></label><textarea id="d" maxlength="600"></textarea><label for="n">${t('name')}</label><input id="n" maxlength="60" autocomplete="name"><p class="note">${t('warn')}</p></section><section class="card stp"><h2 id="ph"><i>${HK.dig(3)}</i>${t('payT')}</h2><p class="small">${t('payN')}</p><div class="pm" role="radiogroup" aria-labelledby="ph">${pays.map((p,i)=>`<label><input type="radio" name="pay" value="${i}"><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="" width="44" height="44">`:I(p.icon)}</span>${esc(p.name)}</label>`).join('')}</div><p class="err" id="e3" role="alert"></p></section></div><aside class="card sum" id="os"><h2 style="font-size:21px">${t('sumT')}</h2><div id="sr"></div><div id="mk"><button class="btn or full" type="submit" style="margin-top:16px">${t('make')}</button></div><div id="res" hidden aria-live="polite"><p>${t('refN')}: <span class="ref" id="rf"></span></p><a class="btn or full" id="go" target="_blank" rel="noopener" href="https://wa.me/${HK.WA}">${S('whatsapp')}${t('send')}</a></div><p class="small">${t('sentN')}</p><button class="btn out sm full" type="button" id="clr" style="margin-top:12px" hidden>${t('clear')}</button></aside></form>`;
  const F=$('of');
  /* answers to the extra questions: only in this variable, never in storage, the page address or Analytics */
  const ans={};let xk=null;
@@ -95,7 +104,8 @@ HK.apps.push(D=>{const A=document.querySelector('[data-app=order]');if(!A)return
   l.forEach((x,i)=>{L.push((l.length>1?HK.dig(i+1)+'. ':t('svc')+': ')+x.s.title);if(x.o)L.push((x.x.id==='pubg-uc'?k:t('plan'))+': '+x.o.label);if(x.x.qty>1)L.push(t('qty')+': '+HK.dig(x.x.qty));X.filter(y=>y.i===i).forEach(y=>L.push(t(y.f.k)+': '+shown(y)));L.push(x.p?t('price')+': '+linePrice(x):t('later'))});
   if(l.length>1&&T.sum)L.push(t(T.ask?'totalP':'total')+': '+T.sum);
   L.push(t('payT')+': '+pay().name);const d=$('d').value.trim(),n=$('n').value.trim();if(d)L.push(t('note')+': '+d);if(n)L.push(t('nm')+': '+n);return L.join('\n')};
- const upd=()=>{drawX();const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check(),xb=checkX(made);
+ const upd=()=>{drawX();const l=list();$('sr').innerHTML=l.length?sumRows(l):`<p class="small">${t('err')}</p>`;const e=check(),xb=checkX(made),n=e.one?1:fields().some(bad)?2:e.pay||!made?3:4;
+  if($('pr').dataset.n!==String(n)){$('pr').dataset.n=n;$('pr').innerHTML=prog(n)}
   if(!made){if(!e.one)$('e1').textContent='';if(!e.pay)$('e3').textContent='';return}
   $('e1').textContent=e.one;$('e3').textContent=e.pay;const ok=!e.one&&!e.pay&&!xb.length;$('res').hidden=!ok;$('mk').hidden=ok;if(!ok)return;
   if(sent)ref=newRef();$('rf').textContent=ref;msg=HK.wa(text())};
