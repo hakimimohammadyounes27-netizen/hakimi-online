@@ -18,7 +18,7 @@ Object.assign(T,{
 /* tile: id for the icon, address, [name], [short line] */
 const TL=[
  ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly subscription"]],
- ['capcut','',["CapCut Pro","CapCut Pro","CapCut Pro"],["ویرایش ویدیو","د ویډیو سمون","Video editing"]],
+ ['capcut','capcut',["CapCut Pro","CapCut Pro","CapCut Pro"],["ویرایش ویدیو","د ویډیو سمون","Video editing"]],
  ['surfshark','vpn',["Surfshark VPN","Surfshark VPN","Surfshark VPN"],["امن و سریع","خوندي او چټک","Secure & fast"]],
  ['pubg-uc','pubg-uc',["یوسی پابجی","پبجي یوسي","PUBG UC"],["بسته‌های UC","د UC بستې","UC packages"]],
  ['tiktok-pro','tiktok',["تیک‌تاک","ټیک‌ټاک","TikTok"],["اکانت حرفه‌ای و لایف","مسلکي اکاونټ او لایف","Pro account & LIVE"]],
@@ -26,6 +26,8 @@ const TL=[
  ['youtube-channel','youtube',["یوتیوب","یوټیوب","YouTube"],["ساخت کانال و کمک درآمد","چینل او د عاید مرسته","Channel & earnings help"]],
  ['tg-pay','telegram-sms-fee',["تلگرام","ټلګرام","Telegram"],["پرداخت SMS Fee","د SMS Fee تادیه","SMS Fee payment"]],
  ['virtual-number','virtual-number',["شماره‌های مجازی","مجازي شمېرې","Virtual Numbers"],["برای دریافت کد تأیید","د تایید کوډ لپاره","For verification codes"]],
+ ['chatgpt','chatgpt',["چت جی پی تی","ChatGPT","ChatGPT"],["هوش مصنوعی","مصنوعي ځیرکتیا","AI assistant"]],
+ ['gemini','gemini',["جیمینای","Gemini","Gemini"],["هوش مصنوعی گوگل","د ګوګل مصنوعي ځیرکتیا","AI by Google"]],
  ['','',["خدمات بیشتر","نور خدمتونه","More Services"],["دیدن همه خدمات","ټول خدمتونه وګورئ","See all services"]]
 ];
 const LI={fa:0,ps:1,en:2}[HK.L];
@@ -33,7 +35,7 @@ const two=(a,b)=>`${esc(t(a))} <em>${esc(t(b))}</em>`;
 R.t=(e,D,a)=>esc(t(a));
 R.two=(e,D,a)=>{const[x,y]=a.split(',');return two(x,y)};
 R.hero=(e,D)=>{const H=D.hero||{},c=H.chips||[];return `<h1>${esc(H.title)} <em>${esc(H.highlight)}</em></h1><p class="lead">${esc(H.text)}</p><div class="btns"><a class="btn or" href="${HK.url('services.html')}">${I('cart')}${esc(H.button2)}${ARR}</a><a class="btn out" href="${HK.wa()}" target="_blank" rel="noopener">${S('whatsapp')}${esc(H.button)}</a></div><ul class="pts">${c.map((x,i)=>`<li>${I(['shield','bolt','headset'][i]||'check')}${esc(x)}</li>`).join('')}</ul>`};
-R.tiles=()=>TL.map(([id,p,n,d])=>{const s=id&&HK.svc(id);return `<a class="card tile" href="${HK.url(p?p+'-afghanistan.html':'services.html'+(id?'#'+id:''))}">${id?HK.brand(id,(s||{}).icon||'star'):`<span class="bi">${I('grid')}</span>`}<b>${n[LI]}</b><span class="d">${esc(d[LI])}</span><span class="go">${ARR}</span></a>`}).join('');
+R.tiles=()=>TL.map(([id,p,n,d])=>{const s=id&&HK.svc(id);return `<a class="card tile" href="${HK.url(p?p+'-afghanistan.html':'services.html'+(id?'#'+id:''))}">${id?HK.brand(id,(s||{}).icon||'star'):`<span class="bi">${I('grid')}</span>`}<b>${n[LI]}</b><span class="d">${esc(d[LI])}</span>${s&&s.soon?`<span class="soont">${t('soon')}</span>`:''}<span class="go">${ARR}</span></a>`}).join('');
 R.why=(e,D)=>{const w=(D.why||{}).items||[];return [['star','gem'],['bolt','bolt'],['lock','shield'],['headset','headset']].map(([k,i])=>{const x=w.find(y=>y.icon===k);return x?`<div>${I(i)}<b>${esc(x.title)}</b></div>`:''}).join('')};
 R.link=(e,D,a)=>{const[k,p]=a.split(',');e.href=HK.url(p);return esc(t(k))+ARR};
 R.vlead=(e,D)=>esc((D.vpn||{}).lead);

@@ -109,8 +109,8 @@ a.card:hover,.sv:hover{border-color:#23b5bb;transform:translateY(-3px)}
 .bi.youtube svg{color:#F00;width:58px;height:58px;background:linear-gradient(#fff,#fff) center/40% 34% no-repeat}
 .bi.telegram svg{color:#26A5E4;background:radial-gradient(circle,#fff 56%,transparent 58%)}
 .bi.tiktok svg{color:#fff}
-.bi.pubg img,.bi.capcut img{border-radius:13px}.bi.capcut img{background:#fff}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.bi.pubg img,.bi.capcut img,.bi.chatgpt img,.bi.canva img,.bi.gemini img{border-radius:13px}.bi.capcut img{background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px 20px;min-height:150px}
 .tile b{font-size:18px;font-weight:700;margin-top:8px;line-height:1.4}
 .tile span.d{font-size:15px;color:var(--text-soft);line-height:1.5;padding-inline:36px}
@@ -153,7 +153,7 @@ a.card:hover,.sv:hover{border-color:#23b5bb;transform:translateY(-3px)}
 .plan .btns{gap:10px}.plan .btn{width:100%}
 
 /* order steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .steps li{padding:20px 18px}
 .steps i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--og);display:grid;place-items:center;font-size:19px;font-weight:800;margin-bottom:12px}
 .steps b{display:block;font-size:18px;line-height:1.5}
@@ -229,6 +229,8 @@ textarea{min-height:120px;resize:vertical}
 .sv .bd{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
 .sv h3{font-size:19px}
 .sv p{margin:8px 0 12px;color:var(--text-soft);font-size:16px}
+.fcts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;font-size:15px;font-weight:600}
+.fcts li{display:flex;gap:8px;align-items:center}.fcts .ic{width:18px;height:18px;flex:none;color:#2fd0c8}
 .sv details{margin-bottom:12px}
 .sv summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;color:#4fdcd2;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .sv summary::-webkit-details-marker{display:none}
@@ -388,7 +390,7 @@ footer a:hover{color:var(--gold)}
   .plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
   .pay{grid-template-columns:minmax(0,1fr);text-align:center}
   .ban .gift{width:140px}.ban .up{display:none}
-  .grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:820px){
@@ -453,7 +455,7 @@ footer a:hover{color:var(--gold)}
 .rel .go{bottom:auto;top:calc(50% - 17px)}
 
 /* order number form */
-.trk>div{display:flex;gap:12px}.trk .btn{flex:none}.trk label{margin-top:0}
+.trk>div{display:flex;flex-wrap:wrap;gap:12px}.trk input{flex:1 1 240px}.trk .btn{flex:none}.trk label{margin-top:0}
 
 /* order steps line */
 .prog{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 24px;padding:18px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
@@ -483,7 +485,7 @@ footer a:hover{color:var(--gold)}
   .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none}
   .tabs button{flex:none}
   .help{flex-wrap:wrap;gap:12px 16px;padding:20px 18px}.help>svg{width:40px;height:40px}.help .btn{width:100%}
-  .trk>div{flex-direction:column}
+  .trk>div{flex-direction:column}.trk input{flex:none}
   .prog{padding:14px 4px}.prog li{font-size:13px}
 }
 :is([data-app=cart],[data-app=order]) .card select{background-image:linear-gradient(45deg,transparent 50%,#00706A 50%),linear-gradient(135deg,#00706A 50%,transparent 50%)}
@@ -492,3 +494,11 @@ footer a:hover{color:var(--gold)}
 /* while prices are asked on WhatsApp: plan cards without a number, and no heading over an empty list */
 .plan .pa{margin:10px 0 14px;font-weight:700}
 .hd:has(+ .grid:empty){display:none}
+
+/* services that are coming soon */
+.soont{display:inline-block;background:var(--gold);color:#1c1300;border-radius:999px;font-size:14px;font-weight:700;padding:1px 12px}
+.sv .off.soont{background:var(--gold);color:#1c1300}
+.tile .soont{position:absolute;top:10px;inset-inline-start:10px;font-size:12px;padding:0 9px}
+.soonb{border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin:0 0 22px}.soonb b{color:var(--gold)}.soonb:empty{display:none}
+.soon .sale,.soon .svp aside>h2{display:none}
+.sale .steps{margin-bottom:0}

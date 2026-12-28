@@ -117,6 +117,9 @@
       "short": "Professional TikTok account with a US, Germany, UK or Japan region – with guidance for activating LIVE. 30-day warranty.",
       "details": "Professional TikTok account setup, US, Germany, UK or Japan region, guidance for activating LIVE, guidance for activating monetization, plus full settings and account troubleshooting. LIVE access depends on TikTok's eligibility requirements. The account has a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available.",
       "price": "",
+      "facts": [
+        "30-day warranty"
+      ],
       "available": true,
       "featured": true,
       "image": "",
@@ -225,6 +228,10 @@
       "short": "Surfshark subscription with fast and secure connection. One account, one device.",
       "details": "Surfshark VPN subscription for one phone, computer or tablet: one account, one device. See VPN prices in the prices section or ask on WhatsApp.",
       "price": "",
+      "facts": [
+        "Length: 1, 3, 6 or 12 months",
+        "One account, one device"
+      ],
       "available": true,
       "featured": false,
       "image": ""
@@ -238,6 +245,10 @@
       "short": "Surfshark VPN Premium account with a static IP, 3-month subscription (valid for 3 months). One account, one device.",
       "details": "Static, dedicated IP, high and stable speed, access to all sites and apps, suitable for TikTok, Facebook and YouTube, security and privacy.",
       "price": "",
+      "facts": [
+        "Length: 3 months",
+        "One account, one device"
+      ],
       "available": true,
       "featured": true,
       "image": "",
@@ -271,6 +282,20 @@
       "featured": false,
       "image": "",
       "imageAlt": ""
+    },
+    {
+      "id": "tg-premium",
+      "category": "digital",
+      "icon": "telegram",
+      "title": "Telegram Premium",
+      "en": "ARRAY(0xa00046648)",
+      "short": "Telegram Premium subscription with more features. This is separate from the SMS fee service.",
+      "details": "Telegram Premium subscription for your account. Ask on WhatsApp about availability, length and price before you pay.",
+      "price": "",
+      "soon": true,
+      "available": true,
+      "featured": false,
+      "image": ""
     },
     {
       "id": "virtual-number",
@@ -367,6 +392,9 @@
           "currency": "USD"
         }
       ],
+      "facts": [
+        "Length: 1 month, 6 months or 1 year"
+      ],
       "available": true,
       "featured": true,
       "image": "",
@@ -417,10 +445,27 @@
           "price": ""
         }
       ],
+      "facts": [
+        "Player ID only, no password"
+      ],
       "available": true,
       "featured": true,
       "image": "",
       "imageAlt": ""
+    },
+    {
+      "id": "pubg-rp",
+      "category": "digital",
+      "icon": "game",
+      "title": "PUBG Mobile Royale Pass",
+      "en": "ARRAY(0xa000b2688)",
+      "short": "PUBG Mobile Royale Pass: Elite Pass or Elite Pass Plus, with your Player ID only.",
+      "details": "Royale Pass for the current PUBG Mobile season. Ask on WhatsApp about availability and price before you pay. We do not need your password.",
+      "price": "",
+      "soon": true,
+      "available": true,
+      "featured": false,
+      "image": ""
     },
     {
       "id": "paypal",
@@ -444,6 +489,9 @@
       "short": "Monthly and yearly Netflix subscription for films and series on phone and TV.",
       "details": "A monthly or yearly Netflix subscription is activated for you.",
       "price": "",
+      "facts": [
+        "Length: 1 month or 1 year"
+      ],
       "available": true,
       "featured": false,
       "image": ""
@@ -462,6 +510,48 @@
       "image": ""
     },
     {
+      "id": "chatgpt",
+      "category": "digital",
+      "icon": "spark",
+      "title": "ChatGPT Plus subscription",
+      "en": "ARRAY(0xa00085de0)",
+      "short": "ChatGPT Plus subscription for writing, translation, study and work with AI.",
+      "details": "ChatGPT Plus subscription for people who use ChatGPT a lot. Ask on WhatsApp about availability, length, account type and price before you pay.",
+      "price": "",
+      "soon": true,
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "gemini",
+      "category": "digital",
+      "icon": "spark",
+      "title": "Google AI Pro subscription (Gemini)",
+      "en": "ARRAY(0xa00070500)",
+      "short": "Gemini Pro subscription for writing, research and work with Google AI.",
+      "details": "Google AI Pro subscription for using Gemini more. Ask on WhatsApp about length, account type and price before you pay.",
+      "price": "",
+      "soon": true,
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
+      "id": "canva",
+      "category": "digital",
+      "icon": "spark",
+      "title": "Canva Pro subscription",
+      "en": "ARRAY(0xa0007b720)",
+      "short": "Canva Pro subscription for making posters, logos and social media posts.",
+      "details": "Canva Pro subscription for easy design of posters, posts and short videos. Ask on WhatsApp about availability, length, account type and price before you pay.",
+      "price": "",
+      "soon": true,
+      "available": true,
+      "featured": false,
+      "image": ""
+    },
+    {
       "id": "accounts",
       "category": "digital",
       "icon": "user",
@@ -470,6 +560,9 @@
       "short": "Professional accounts with a 30-day warranty. Fully remote, no need to visit in person.",
       "details": "Professional social media accounts, created and set up carefully, all done remotely. Each account has a 30-day warranty: if there is a problem within 30 days of delivery, you can choose your money back, or a replacement account if one is available. Message us on WhatsApp for details and price.",
       "price": "",
+      "facts": [
+        "30-day warranty"
+      ],
       "available": true,
       "featured": false,
       "image": ""
@@ -760,20 +853,16 @@
     "title": "How to order",
     "items": [
       {
-        "title": "Choose a service",
+        "title": "Choose a service and package",
         "text": "Tap Order Now on any service, or add several services to the cart."
       },
       {
-        "title": "Send your order on WhatsApp",
-        "text": "Fill in the order form and press Send in WhatsApp."
+        "title": "Write your details and send",
+        "text": "Fill in the order form and send it on WhatsApp. You get the price, conditions and payment method there."
       },
       {
-        "title": "Get the price and conditions",
-        "text": "The price, conditions and payment method are sent to you."
-      },
-      {
-        "title": "Place your order and receive it",
-        "text": "Your order is registered and you receive the service."
+        "title": "Pay and send the receipt",
+        "text": "After paying, send a photo of the receipt with your tracking number on WhatsApp and receive the service."
       }
     ]
   },
