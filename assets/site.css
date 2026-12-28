@@ -502,3 +502,68 @@ footer a:hover{color:var(--gold)}
 .soonb{border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin:0 0 22px}.soonb b{color:var(--gold)}.soonb:empty{display:none}
 .soon .sale,.soon .svp aside>h2{display:none}
 .sale .steps{margin-bottom:0}
+
+/* ===== Colours 2026-12-28: navy, orange and white. To go back to the old dark teal design, delete everything from here down ===== */
+:root{
+  --bg:#F5F7FB;--bg-2:#EDF2FA;--surface:#fff;--surface-teal:#EEF3FC;--line:#D3DDED;
+  --orange:#C2410C;--gold:#8F5200;--text:#0B1B3A;--text-soft:#475672;--err:#B3261E;
+  --pay-bg:#fff;--pay-text:#0B1B3A;--blue:#1D4ED8;--ink:#0B1B3A;--sun:#FFC145;
+  --og:linear-gradient(135deg,#FFAA45,#FF8A1A);--card:#fff;--sh:0 8px 26px rgba(11,27,58,.08);
+}
+/* navy areas: header, first screen, "why us", banner, help box, footer, phone bar */
+.top,.hero,.why,.ban,.help,footer,.bbar{
+  --bg:#0B1B3A;--bg-2:#10244C;--surface:#122750;--surface-teal:#1B3566;--line:#2F4D86;
+  --orange:#FF9A3C;--gold:#FFC145;--text:#fff;--text-soft:#C3CFE6;--blue:#9DBEFF;--card:#122750;color:#fff
+}
+:focus-visible{outline-color:#2F6BFF}
+:is(.top,.hero,.why,.ban,.help,footer,.bbar) :focus-visible{outline-color:var(--sun)}
+.top{background:rgba(11,27,58,.97);border-color:#223E73}
+.hero,[dir=rtl] .hero{border:0}
+.hero{background:radial-gradient(640px 460px at 74% 48%,rgba(47,107,255,.75),rgba(47,107,255,.2) 60%,transparent 78%),linear-gradient(115deg,#0B1B3A 40%,#132C60)}
+[dir=rtl] .hero{background:radial-gradient(640px 460px at 26% 48%,rgba(47,107,255,.75),rgba(47,107,255,.2) 60%,transparent 78%),linear-gradient(245deg,#0B1B3A 40%,#132C60)}
+.hero .lead{color:#DCE6F8}
+.why{background:linear-gradient(120deg,#0B1B3A,#17336B);border-color:#17336B}
+.ban,[dir=rtl] .ban{background:radial-gradient(420px 220px at 50% 0,rgba(255,193,69,.2),transparent 70%),linear-gradient(100deg,#0F2350,#0B1B3A 55%,#17336B)}
+.ban p,.help p{color:#DCE6F8}
+.help{background:linear-gradient(100deg,#17336B,#0B1B3A);border-color:#17336B}
+.help>svg,.wi svg{color:#7FB0FF}
+footer{background:linear-gradient(180deg,#10244C,#0B1B3A);border:0}
+footer li a,.bbar a{color:#DCE6F8}
+.svl{border-color:#2F4D86}.copy nav a+a{border-color:#4C689C}
+/* buttons */
+.btn.or,.go,.steps i,.stp h2 i,[data-app=order] .stp h2 i,.tabs button[aria-pressed=true],.prog .on i,.prog .ok i{color:var(--ink)}
+.btn.or{box-shadow:0 8px 20px rgba(255,138,26,.28)}
+.btn.out{color:var(--ink);border-color:#5B6F96}
+.btn.out:hover{background:#E9F0FD}
+:is(.top,.hero,.why,.ban,.help,footer) .btn.out{color:#fff;border-color:rgba(255,255,255,.85)}
+:is(.top,.hero,.why,.ban,.help,footer) .btn.out:hover{background:rgba(255,255,255,.12)}
+.cnt{color:var(--ink)}
+/* cards, icons and links on white */
+a.card:hover,.sv:hover,.more a:hover{border-color:#2F6BFF}
+.bi,.ck svg,.fcts .ic{color:var(--blue)}
+.bi.tiktok svg{color:#000}
+.lk,.refl a,.prose a:not(.btn,.card,.bc a),.note a,.box a:not(.btn),nav.bc a,.sv .vd,.sv summary{color:var(--blue)}
+.sv .pic,.icn{background:radial-gradient(circle at 50% 45%,#DCE8FF,transparent 70%),#F1F5FD}
+.sv details p,.gal img{background:#F1F5FD}
+.prose p,.prose li{color:#26344F}
+.tabs button,.more a,.prose .more a,.qty button{color:var(--ink)}
+.stars i{color:#B9C5DA}.rate label{color:#7587A8}
+.stars,.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#D98200}
+.ban .bd,.flag,.soont,.sv .off.soont{background:var(--sun);color:#241700}
+.soonb,.note{background:#FFF7E6;border-color:#E9B24A}
+.plan.best{border:2px solid #FF8A1A}
+.pay{border:1px solid var(--line);box-shadow:var(--sh)}.pay p{color:#475672}.pi{color:var(--blue)}
+.svp .opt,.tbl td,.tbl th{border-color:var(--line)}
+input:not([type=radio]),select,textarea{color:var(--ink);background-color:#fff;border-color:#7C8FB3}
+input::placeholder,textarea::placeholder{color:#66769A}
+select,:is([data-app=cart],[data-app=order]) .card select{background-image:linear-gradient(45deg,transparent 50%,var(--blue) 50%),linear-gradient(135deg,var(--blue) 50%,transparent 50%)}
+select option{background:#fff;color:var(--ink)}
+.prog li+li:before{background:#C6D2E6}.prog li.ok+li:before{background:#FF8A1A}
+.prog i{border-color:#8FA2C4;color:var(--ink)}.prog .on{color:var(--ink)}.prog .on i,.prog .ok i{border-color:#FF8A1A}
+:is([data-app=cart],[data-app=order]) .card .lk,[data-app=cart] .card .bi{color:var(--blue)}
+:is([data-app=cart],[data-app=order]) .card{--text-soft:#475672!important;--line:#D3DDED!important}
+.toast{border:1px solid var(--line);color:var(--ink)}
+@media (max-width:1100px){.nav{background:#0B1B3A}}
+@media (max-width:820px){.hero,[dir=rtl] .hero{background:radial-gradient(460px 380px at 50% 78%,rgba(47,107,255,.7),rgba(47,107,255,.18) 62%,transparent 80%),#0B1B3A}}
+@media (max-width:767.98px){.bbar{background:#0B1B3A}}
+.wave [fill="#019F97"],.wave [fill="#017982"],.wave [fill="#00151C"]{fill:#1B3566}.wave [stroke="#019F97"]{stroke:#4D86FF}
