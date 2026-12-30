@@ -17,7 +17,7 @@ Object.assign(T,{
 });
 /* tile: id for the icon, address, [name], [short line] */
 const TL=[
- ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly plans"]],
+ ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly"]],
  ['capcut','capcut',["CapCut Pro","CapCut Pro","CapCut Pro"],["ویرایش ویدیو","د ویډیو سمون","Video editing"]],
  ['surfshark','vpn',["Surfshark VPN","Surfshark VPN","Surfshark VPN"],["امن و سریع","خوندي او چټک","Secure & fast"]],
  ['pubg-uc','pubg-uc',["یوسی پابجی","پبجي یوسي","PUBG UC"],["بسته‌های UC","د UC بستې","UC packages"]],
