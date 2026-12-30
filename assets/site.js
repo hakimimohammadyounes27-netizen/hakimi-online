@@ -34,7 +34,7 @@ const T=HK.T={
  plan:["پلان","پلان","Plan"],pack:["بستهٔ یوسی","د یوسي بسته","UC package"],choose:["— انتخاب کنید —","— وټاکئ —","— Choose —"],
  perr:["لطفاً پلان را انتخاب کنید.","مهرباني وکړئ پلان وټاکئ.","Please choose a plan."],kerr:["لطفاً بستهٔ یوسی را انتخاب کنید.","مهرباني وکړئ د یوسي بسته وټاکئ.","Please choose a UC package."],
  added:["به سبد اضافه شد","ټوکرۍ ته واچول شو","Added to cart"],view:["دیدن سبد","ټوکرۍ وګورئ","View cart"],
- off:["فعلاً موجود نیست","اوس مهال نشته","Not available now"],best:["پرفروش‌ترین","تر ټولو پلورل شوی","Best seller"],
+ off:["فعلاً موجود نیست","اوس مهال نشته","Not available now"],
  info:["سلام حکیمی آنلاین، درباره «%» معلومات می‌خواهم.","سلام حکیمي آنلاین، د «%» په اړه معلومات غواړم.","Hello Hakimi Online, I would like information about “%”."],
  barnav:["دسترسی سریع","چټک لاسرسی","Quick access"],find:["جستجو","لټون","Search"],cartS:["سبد","ټوکرۍ","Cart"],waS:["واتس‌اپ","واټساپ","WhatsApp"],
  usd:["دالر","ډالر","USD"],r_m1:["ماهانه %","میاشتنۍ %","% / month"],r_m6:["شش‌ماهه %","شپږ میاشتې %","% / 6 months"],r_y1:["سالانه %","کلنۍ %","% / year"],
@@ -42,6 +42,7 @@ const T=HK.T={
  trkE:["شماره را مثل HK-261225-4821 بنویسید.","شمېره د HK-261225-4821 په څېر ولیکئ.","Enter the number like HK-261225-4821."],
  trkM:["سلام حکیمی آنلاین، وضعیت سفارش من چیست؟ شماره پیگیری:","سلام حکیمي آنلاین، زما د فرمایش حالت څه دی؟ د تعقیب شمېره:","Hello Hakimi Online, what is the status of my order? Tracking number:"],
  rcM:["سلام حکیمی آنلاین، پرداخت کردم و عکس رسید را در همین گپ می‌فرستم. شماره پیگیری:","سلام حکیمي آنلاین، پیسې مې ورکړې او د رسید عکس په همدې چټ کې لېږم. د تعقیب شمېره:","Hello Hakimi Online, I have paid and will send a photo of the receipt in this chat. Tracking number:"],
+ askS:["قیمت را بپرسید","بیه وپوښتئ","Ask the price"],from:["از %","له %","From %"],per:["مدت اشتراک","د ګډون موده","Subscription length"],perE:["لطفاً مدت اشتراک را انتخاب کنید.","مهرباني وکړئ د ګډون موده وټاکئ.","Please choose the subscription length."],
  soon:["به‌زودی","ژر راځي","Coming soon"],soonN:["این خدمت به‌زودی اضافه می‌شود. فعلاً سفارش و پرداخت ندارد.","دا خدمت ژر اضافه کېږي. اوس فرمایش او تادیه نه لري.","This service is coming soon. There is no order or payment for it yet."],soonB:["وقتی آماده شد، خبرم کنید","چې چمتو شو، خبر راکړئ","Tell me when it is ready"],soonM:["سلام حکیمی آنلاین، وقتی «%» آماده شد، لطفاً به من خبر بدهید.","سلام حکیمي آنلاین، چې «%» چمتو شو، مهرباني وکړئ خبر راکړئ.","Hello Hakimi Online, please tell me when “%” is ready."],
  loadErr:["در بارگذاری معلومات مشکلی پیش آمد. لطفاً صفحه را دوباره باز کنید.","د معلوماتو په بارولو کې ستونزه راغله. مهرباني وکړئ پاڼه بیا پرانیزئ.","Could not load the content. Please reload the page."]
 };
@@ -117,8 +118,11 @@ HK.cash=(n,usd)=>usd?dig(n)+' '+t('usd'):HK.money(n);
 HK.list=()=>(HK.D.services||[]).filter(s=>!s.hidden);
 HK.svc=id=>HK.list().find(s=>s.id===id);
 /* choices a service needs before it can be ordered: [{v,label,price}] */
-HK.opts=id=>id==='surfshark'?((HK.D.vpn||{}).plans||[]).map((p,i)=>({v:String(i+1),label:p.name,price:num(p.price)})):((HK.svc(id)||{}).packages||[]).filter(p=>num(p.uc)).map(p=>({v:String(num(p.uc)),label:p.name||dig(num(p.uc))+' UC',price:num(p.price)}));
-/* UC packages: name, uc and price are in the data files. With an empty price the customer asks on WhatsApp */
+HK.opts=id=>id==='surfshark'?((HK.D.vpn||{}).plans||[]).map((p,i)=>({v:String(i+1),label:p.name,price:num(p.price)})):((HK.svc(id)||{}).packages||[]).filter(p=>num(p.uc)||p.duration).map(p=>({v:p.duration||String(num(p.uc)),label:p.name||dig(num(p.uc))+' UC',price:num(p.price)}));
+/* "packages" in the data files: UC packages have "uc", Netflix and CapCut have "duration" (m1, y1). With an empty price the customer asks on WhatsApp */
+HK.pk=id=>id==='pubg-uc'?'pack':id==='surfshark'?'plan':'per';HK.pkErr=id=>({pack:'kerr',plan:'perr',per:'perE'})[HK.pk(id)];
+/* the lowest price in AFN, for "from 99 AFN" on cards */
+HK.from=s=>{const a=[...HK.opts(s.id).map(o=>o.price),...(s.rates||[]).filter(r=>r.currency!=='USD').map(r=>num(r.price)),s.hidePrice?0:num(s.price)].filter(Boolean);if(!a.length)return'';const m=HK.money(Math.min(...a));return a.length>1?t('from').replace('%',()=>HK.L==='ps'?m.replace('افغانۍ','افغانیو'):m):m};
 HK.optLabel=(o,all)=>o.label+(o.price?' — '+HK.money(o.price):(all||[]).some(x=>x.price)?' — '+t('ask'):'');
 HK.priceOf=(id,p)=>{const o=HK.opts(id).find(x=>x.v===String(p||''));if(o)return o.price;const s=HK.svc(id);return s&&!s.hidePrice?num(s.price):0};
 HK.cats={social:['social','courses'],digital:['digital'],extra:['extra']};
@@ -129,14 +133,14 @@ const read=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return A
 const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}HK.count();document.dispatchEvent(new Event('hk:cart'))};
 const MULTI=['surfshark','surfshark-static','pubg-uc','virtual-number','muse-ai','netflix','capcut','accounts','tiktok-pro'];
 HK.cart={read,save,multi:id=>MULTI.includes(id),
- add(id,plan){const a=read(),x=a.find(i=>i.id===id&&i.plan===String(plan||''));if(x){if(MULTI.includes(id))x.qty=Math.min(20,x.qty+1)}else a.push({id,plan:String(plan||''),qty:1});save(a)},
+ add(id,plan,n=1){const a=read(),x=a.find(i=>i.id===id&&i.plan===String(plan||''));if(x){if(MULTI.includes(id))x.qty=Math.min(20,x.qty+n)}else a.push({id,plan:String(plan||''),qty:n});save(a)},
  qty(i,n){const a=read();if(a[i]){a[i].qty=Math.max(1,Math.min(20,n));save(a)}},
  remove(i){const a=read();a.splice(i,1);save(a)},clear(){save([])}};
 HK.count=()=>{const n=read().reduce((s,x)=>s+x.qty,0);document.querySelectorAll('[data-count]').forEach(e=>{e.textContent=dig(n);e.hidden=!n;const b=e.closest('a');if(b)b.setAttribute('aria-label',t('cart')+(n?' ('+dig(n)+')':''))})};
 
 /* ---------- blocks used on several pages ---------- */
 const R=HK.R={};
-HK.select=(id,uid)=>{const o=HK.opts(id);if(!o.length)return'';const k=id==='pubg-uc'?'pack':'plan';
+HK.select=(id,uid)=>{const o=HK.opts(id);if(!o.length)return'';const k=HK.pk(id);
  return `<div><label class="vh" for="${uid}">${t(k)}</label><select id="${uid}" data-plan><option value="">${t(k)}: ${t('choose')}</option>${o.map(x=>`<option value="${x.v}">${esc(HK.optLabel(x,o))}</option>`).join('')}</select><p class="err" role="alert"></p></div>`};
 /* virtual number: one text for each duration that has a price in "rates" */
 HK.rateText=s=>['m1','m6','y1'].map(d=>{const a=[...new Set((s.rates||[]).filter(r=>r.duration===d&&num(r.price)).map(r=>HK.cash(num(r.price),r.currency==='USD')))];return a.length?t('r_'+d).replace('%',()=>a.join(' – ')):''}).filter(Boolean).join(' · ');
@@ -150,10 +154,9 @@ R.soon=e=>{const m=document.getElementById('main'),s=HK.svc(m.dataset.soon),on=!
 HK.card=s=>{const on=s.available!==false&&!s.soon,pg=HK.page(s.id),pic=HK.L==='fa'&&s.image;
  return `<article class="card sv" id="${esc(s.id)}" data-item="${esc(s.id)}"><div class="pic">${pic?`<img class="ps" src="${HK.base}${esc(s.image)}" alt="${esc(s.imageAlt||s.title)}" width="380" height="190" loading="lazy" decoding="async">`:HK.brand(s.id,s.icon)}${on?'':`<span class="off${s.soon?' soont':''}">${t(s.soon?'soon':'off')}</span>`}</div><div class="bd"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p>${HK.facts(s)}${pg?`<a class="vd" href="${url(pg)}">${t('details')}<span class="vh">: ${esc(s.title)}</span></a>`:s.details?`<details><summary>${t('details')}<span class="vh">: ${esc(s.title)}</span></summary><p>${esc(s.details)}</p></details>`:''}<div class="ft">${s.soon?HK.soonBtn(s):HK.priceHtml(s)}${on?HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button><a class="btn out sm" data-order="${esc(s.id)}" href="${url('order.html?s='+s.id)}">${t('now')}<span class="vh">: ${esc(s.title)}</span></a></div>`:''}</div></div></article>`};
 R.cards=(e,D,a)=>{const c=HK.cats[a];return HK.list().filter(s=>!c||c.includes(s.category)).map(HK.card).join('')};
-R.plans=()=>((HK.D.vpn||{}).plans||[]).map((p,i)=>`<div class="card plan${p.best?' best':''}">${p.best?`<span class="flag">${t('best')}</span>`:''}<h3>${esc(p.name)}</h3>${num(p.price)?`<div class="amt"><b>${esc(p.price)}</b><span>${esc(HK.D.vpn.currency)}</span></div>`:`<p class="pa">${t('ask')}</p>`}<ul class="ck">${(p.features||[]).map(f=>`<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul><div class="btns"><button class="btn or sm" type="button" data-add="surfshark" data-p="${i+1}">${I('cart')}${t('add')}</button><a class="btn out sm" href="${url('order.html?s=surfshark&p='+(i+1))}">${t('now')}</a></div></div>`).join('');
+R.plans=()=>((HK.D.vpn||{}).plans||[]).map((p,i)=>`<div class="card plan"><h3>${esc(p.name)}</h3>${num(p.price)?`<div class="amt"><b>${esc(p.price)}</b><span>${esc(HK.D.vpn.currency)}</span></div>`:`<p class="pa">${t('ask')}</p>`}<ul class="ck">${(p.features||[]).map(f=>`<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul><div class="btns"><button class="btn or sm" type="button" data-add="surfshark" data-p="${i+1}">${I('cart')}${t('add')}</button><a class="btn out sm" href="${url('order.html?s=surfshark&p='+(i+1))}">${t('now')}</a></div></div>`).join('');
 R.pays=()=>((HK.D.payments||{}).items||[]).filter(p=>!p.hidden).map(p=>`<li><span class="pi">${p.image?`<img src="${HK.base}${esc(p.image)}" alt="${esc(p.name)}" width="44" height="44">`:I(p.icon)}</span><span${p.image?' aria-hidden="true"':''}>${esc(p.name)}</span></li>`).join('');
-/* order box on a service page: every service that belongs to this page */
-R.opts=(e,D,a)=>HK.list().filter(s=>HK.page(s.id)===a+'-afghanistan.html').map(s=>`<div class="opt" data-item="${esc(s.id)}"><h3>${esc(s.title)}${s.soon?` <span class="soont">${t('soon')}</span>`:''}</h3>${s.soon?'':`<p style="margin:4px 0 10px">${HK.priceHtml(s)}</p>`}${HK.facts(s)}${s.soon?`<p class="small">${t('soonN')}</p>${HK.soonBtn(s)}`:s.available===false?`<p class="small">${t('off')}</p>`:HK.select(s.id,'pl-'+s.id)+`<div class="btns"><button class="btn or sm" type="button" data-add="${esc(s.id)}">${I('cart')}${t('add')}</button><a class="btn out sm" data-order="${esc(s.id)}" href="${url('order.html?s='+s.id)}">${t('now')}</a></div>`}</div>`).join('');
+/* the buy box on service pages is R.buy in shop.js */
 /* related services on a service page: three other services that have their own page */
 const REL={gemini:['chatgpt','muse-ai','capcut'],chatgpt:['canva','capcut','surfshark'],canva:['chatgpt','capcut','fb-page'],capcut:['canva','tiktok-pro','youtube-channel'],'telegram-premium':['tg-pay','virtual-number','surfshark'],vpn:['netflix','virtual-number','tg-pay'],netflix:['surfshark','pubg-uc','capcut'],'pubg-uc':['netflix','surfshark','tiktok-pro'],tiktok:['fb-page','youtube-channel','virtual-number'],facebook:['tiktok-pro','youtube-channel','website'],youtube:['capcut','tiktok-pro','canva'],'telegram-sms-fee':['tg-premium','virtual-number','surfshark'],'virtual-number':['tg-pay','surfshark','tiktok-pro'],'muse-ai':['chatgpt','canva','surfshark'],paypal:['netflix','domain','tg-pay'],'website-domain':['fb-page','youtube-channel','paypal']};
 R.related=(e,D,a)=>{const l=(REL[a]||[]).map(HK.svc).filter(s=>s&&s.available!==false&&HK.page(s.id)&&HK.page(s.id)!==a+'-afghanistan.html');return l.length?`<h2>${t('relT')}</h2><div class="rel">${l.map(s=>`<a class="card" href="${url(HK.page(s.id))}">${HK.brand(s.id,s.icon)}<span><b>${esc(s.title)}</b><small>${esc(s.soon?t('soon'):HK.priceText(s)||t('ask'))}</small></span><span class="go">${ARR}</span></a>`).join('')}</div>`:''};
@@ -177,7 +180,7 @@ HK.toast=()=>{let e=document.getElementById('toast');if(!e){e=document.createEle
  e.innerHTML=`<span>${t('added')}</span><a href="${url('cart.html')}">${t('view')}</a>`;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4500)};
 /* returns the chosen plan, or null when one is needed and missing */
 HK.pick=el=>{if(el.dataset.p)return el.dataset.p;const b=el.closest('[data-item]'),s=b&&b.querySelector('[data-plan]');if(!s)return'';const er=s.parentNode.querySelector('.err');
- if(!s.value){er.textContent=t(b.dataset.item==='pubg-uc'?'kerr':'perr');s.setAttribute('aria-invalid','true');s.focus();return null}er.textContent='';s.removeAttribute('aria-invalid');return s.value};
+ if(!s.value){er.textContent=t(HK.pkErr(b.dataset.item));s.setAttribute('aria-invalid','true');s.focus();return null}er.textContent='';s.removeAttribute('aria-invalid');return s.value};
 document.addEventListener('click',e=>{const c=e.target.closest;if(!c)return;
  const a=e.target.closest('[data-add]');if(a){const p=HK.pick(a);if(p!==null){HK.cart.add(a.dataset.add,p);HK.toast()}return}
  const o=e.target.closest('[data-order]');if(o){const p=HK.pick(o);if(p===null){e.preventDefault();return}o.href=url('order.html?s='+o.dataset.order+(p?'&p='+p:''))}
