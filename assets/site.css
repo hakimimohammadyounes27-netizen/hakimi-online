@@ -670,3 +670,33 @@ a.card:hover,.sv:hover{box-shadow:var(--sh2)}
   .tile{padding:16px 8px 8px}.sh{margin-top:32px}
 }
 @media print{body.prt-on>*:not(.prt){display:none!important}body.prt-on{background:#fff;padding:0}html:has(.prt-on){background:#fff}.slip.prt{border:1px solid #999;max-width:640px;margin:0 auto}.slb-n{font-weight:800;margin:0 0 8px;text-align:center}}
+
+/* ===== Navy page background 2026-12-30. White cards stay white. To go back to the light background, delete from here down ===== */
+:root{
+  --bg:#0B1B3A;--bg-2:#10244C;--line:#2F4D86;
+  --orange:#FF9A3C;--gold:#FFC145;--text:#fff;--text-soft:#C3CFE6;--err:#FFB4A6;--blue:#9DBEFF;
+  --sh:0 1px 2px rgba(3,9,24,.3),0 12px 32px rgba(3,9,24,.35);--sh2:0 2px 4px rgba(3,9,24,.3),0 24px 56px rgba(3,9,24,.5)
+}
+/* white areas keep their dark text */
+.card,.box,.pay,.prog,.note,.faq details,.tw,.tbl,.bst,.slip,.svp .sv-b,.toast,.tabs button,.more a,.buyb,.tl,.soonb{
+  --bg:#F5F7FB;--bg-2:#EDF2FA;--line:#D3DDED;
+  --orange:#C2410C;--gold:#8F5200;--text:#0B1B3A;--text-soft:#475672;--err:#B3261E;--blue:#1D4ED8;color:#0B1B3A
+}
+/* navy areas inside or beside them */
+.top,.hero,.why,.ban,.help,.svh,footer,.bbar{
+  --bg:#0B1B3A;--bg-2:#10244C;--line:#2F4D86;
+  --orange:#FF9A3C;--gold:#FFC145;--text:#fff;--text-soft:#C3CFE6;--blue:#9DBEFF;color:#fff
+}
+.why,.help,.svh{border:1px solid #2F4D86}
+footer{border-top:1px solid #223E73}
+main .btn.out{color:#fff;border-color:rgba(255,255,255,.85)}main .btn.out:hover{background:rgba(255,255,255,.12)}
+main :is(.card:not(.why,.help),.box,.bst,.slip,.note,.sv-b,.pay) .btn.out{color:var(--ink);border-color:#5B6F96}
+main :is(.card:not(.why,.help),.box,.bst,.slip,.note,.sv-b,.pay) .btn.out:hover{background:#E9F0FD}
+.prose p,.prose li{color:#DCE6F8}
+:is(.card,.box,.note,.sv-b,.faq details,.tbl) :is(p,li):not(.lead,.small,.err),.prose.sv-b>:is(p,ul,ol),.prose .note,.prose p.note{color:#26344F}
+.card:is(.why,.help) p:not(.err){color:#DCE6F8}
+.box p.small{color:#475672!important}
+main :focus-visible{outline-color:var(--sun)}
+main :is(.card:not(.why,.help),.box,.bst,.pay,.sv-b,.faq details) :focus-visible{outline-color:#2F6BFF}
+.hero .wrap{position:relative;z-index:1}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(11,27,58,0),#0B1B3A);pointer-events:none}
