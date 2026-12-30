@@ -288,7 +288,7 @@
       "category": "digital",
       "icon": "telegram",
       "title": "Telegram Premium",
-      "en": "ARRAY(0xa00046648)",
+      "en": "Telegram Premium",
       "short": "Telegram Premium subscription with more features. This is separate from the SMS fee service.",
       "details": "Telegram Premium subscription for your account. Ask on WhatsApp about availability, length and price before you pay.",
       "price": "",
@@ -458,7 +458,7 @@
       "category": "digital",
       "icon": "game",
       "title": "PUBG Mobile Royale Pass",
-      "en": "ARRAY(0xa000b2688)",
+      "en": "PUBG Mobile Royale Pass",
       "short": "PUBG Mobile Royale Pass: Elite Pass or Elite Pass Plus, with your Player ID only.",
       "details": "Royale Pass for the current PUBG Mobile season. Ask on WhatsApp about availability and price before you pay. We do not need your password.",
       "price": "",
@@ -489,6 +489,18 @@
       "short": "Monthly and yearly Netflix subscription for films and series on phone and TV.",
       "details": "A monthly or yearly Netflix subscription is activated for you.",
       "price": "",
+      "packages": [
+        {
+          "name": "1 month",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "1 year",
+          "duration": "y1",
+          "price": ""
+        }
+      ],
       "facts": [
         "Length: 1 month or 1 year"
       ],
@@ -505,6 +517,18 @@
       "short": "CapCut Pro subscription for video editing. Ask on WhatsApp for the length and price.",
       "details": "CapCut Pro subscription for video editing. Ask on WhatsApp for the length and price.",
       "price": "",
+      "packages": [
+        {
+          "name": "1 month",
+          "duration": "m1",
+          "price": ""
+        },
+        {
+          "name": "1 year",
+          "duration": "y1",
+          "price": ""
+        }
+      ],
       "available": true,
       "featured": false,
       "image": ""
@@ -514,7 +538,7 @@
       "category": "digital",
       "icon": "spark",
       "title": "ChatGPT Plus subscription",
-      "en": "ARRAY(0xa00085de0)",
+      "en": "ChatGPT Plus Subscription",
       "short": "ChatGPT Plus subscription for writing, translation, study and work with AI.",
       "details": "ChatGPT Plus subscription for people who use ChatGPT a lot. Ask on WhatsApp about availability, length, account type and price before you pay.",
       "price": "",
@@ -528,7 +552,7 @@
       "category": "digital",
       "icon": "spark",
       "title": "Google AI Pro subscription (Gemini)",
-      "en": "ARRAY(0xa00070500)",
+      "en": "Google AI Pro (Gemini)",
       "short": "Gemini Pro subscription for writing, research and work with Google AI.",
       "details": "Google AI Pro subscription for using Gemini more. Ask on WhatsApp about length, account type and price before you pay.",
       "price": "",
@@ -542,7 +566,7 @@
       "category": "digital",
       "icon": "spark",
       "title": "Canva Pro subscription",
-      "en": "ARRAY(0xa0007b720)",
+      "en": "Canva Pro Subscription",
       "short": "Canva Pro subscription for making posters, logos and social media posts.",
       "details": "Canva Pro subscription for easy design of posters, posts and short videos. Ask on WhatsApp about availability, length, account type and price before you pay.",
       "price": "",
