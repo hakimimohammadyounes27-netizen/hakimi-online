@@ -17,15 +17,15 @@ Object.assign(T,{
 });
 /* tile: id for the icon, address, [name], [short line] */
 const TL=[
- ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly subscription"]],
+ ['netflix','netflix',["نتفلیکس","نټفلیکس","Netflix"],["اشتراک ماهانه و سالانه","میاشتنی او کلنی ګډون","Monthly & yearly plans"]],
  ['capcut','capcut',["CapCut Pro","CapCut Pro","CapCut Pro"],["ویرایش ویدیو","د ویډیو سمون","Video editing"]],
  ['surfshark','vpn',["Surfshark VPN","Surfshark VPN","Surfshark VPN"],["امن و سریع","خوندي او چټک","Secure & fast"]],
  ['pubg-uc','pubg-uc',["یوسی پابجی","پبجي یوسي","PUBG UC"],["بسته‌های UC","د UC بستې","UC packages"]],
  ['tiktok-pro','tiktok',["تیک‌تاک","ټیک‌ټاک","TikTok"],["اکانت حرفه‌ای و لایف","مسلکي اکاونټ او لایف","Pro account & LIVE"]],
  ['fb-page','facebook',["فیسبوک","فیسبوک","Facebook"],["ساخت پیج حرفه‌ای","د مسلکي پېج جوړول","Page creation"]],
- ['youtube-channel','youtube',["یوتیوب","یوټیوب","YouTube"],["ساخت کانال و کمک درآمد","چینل او د عاید مرسته","Channel & earnings help"]],
+ ['youtube-channel','youtube',["یوتیوب","یوټیوب","YouTube"],["کانال و کمک درآمد","چینل او د عاید مرسته","Channel & earnings"]],
  ['tg-pay','telegram-sms-fee',["تلگرام","ټلګرام","Telegram"],["پرداخت SMS Fee","د SMS Fee تادیه","SMS Fee payment"]],
- ['virtual-number','virtual-number',["شماره‌های مجازی","مجازي شمېرې","Virtual Numbers"],["برای دریافت کد تأیید","د تایید کوډ لپاره","For verification codes"]],
+ ['virtual-number','virtual-number',["شماره‌های مجازی","مجازي شمېرې","Virtual Numbers"],["برای دریافت کد تأیید","د تایید کوډ لپاره","For OTP codes"]],
  ['chatgpt','chatgpt',["چت جی پی تی","ChatGPT","ChatGPT"],["هوش مصنوعی","مصنوعي ځیرکتیا","AI assistant"]],
  ['gemini','gemini',["جیمینای","Gemini","Gemini"],["هوش مصنوعی گوگل","د ګوګل مصنوعي ځیرکتیا","AI by Google"]],
  ['','',["خدمات بیشتر","نور خدمتونه","More Services"],["دیدن همه خدمات","ټول خدمتونه وګورئ","See all services"]]

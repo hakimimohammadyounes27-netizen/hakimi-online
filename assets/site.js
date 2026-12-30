@@ -122,7 +122,7 @@ HK.opts=id=>id==='surfshark'?((HK.D.vpn||{}).plans||[]).map((p,i)=>({v:String(i+
 /* "packages" in the data files: UC packages have "uc", Netflix and CapCut have "duration" (m1, y1). With an empty price the customer asks on WhatsApp */
 HK.pk=id=>id==='pubg-uc'?'pack':id==='surfshark'?'plan':'per';HK.pkErr=id=>({pack:'kerr',plan:'perr',per:'perE'})[HK.pk(id)];
 /* the lowest price in AFN, for "from 99 AFN" on cards */
-HK.from=s=>{const a=[...HK.opts(s.id).map(o=>o.price),...(s.rates||[]).filter(r=>r.currency!=='USD').map(r=>num(r.price)),s.hidePrice?0:num(s.price)].filter(Boolean);if(!a.length)return'';const m=HK.money(Math.min(...a));return a.length>1?t('from').replace('%',()=>HK.L==='ps'?m.replace('افغانۍ','افغانیو'):m):m};
+HK.from=s=>{const a=[...HK.opts(s.id).map(o=>o.price),...(s.rates||[]).filter(r=>r.currency!=='USD').map(r=>num(r.price)),s.hidePrice?0:num(s.price)].filter(Boolean);if(!a.length)return'';const m=HK.money(Math.min(...a));return a.length>1||HK.opts(s.id).length>1?t('from').replace('%',()=>HK.L==='ps'?m.replace('افغانۍ','افغانیو'):m):m};
 HK.optLabel=(o,all)=>o.label+(o.price?' — '+HK.money(o.price):(all||[]).some(x=>x.price)?' — '+t('ask'):'');
 HK.priceOf=(id,p)=>{const o=HK.opts(id).find(x=>x.v===String(p||''));if(o)return o.price;const s=HK.svc(id);return s&&!s.hidePrice?num(s.price):0};
 HK.cats={social:['social','courses'],digital:['digital'],extra:['extra']};

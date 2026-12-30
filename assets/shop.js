@@ -35,6 +35,7 @@ Object.assign(T,{
  err:["لطفاً یک خدمت انتخاب کنید.","مهرباني وکړئ یو خدمت وټاکئ.","Please choose a service."],payE:["لطفاً روش پرداخت را انتخاب کنید.","مهرباني وکړئ د تادیې لاره وټاکئ.","Please choose a payment method."],
  hd:["سلام حکیمی آنلاین، سفارش جدید:","سلام حکیمي آنلاین، نوی فرمایش:","Hello Hakimi Online, new order:"],ref:["شماره پیگیری","د تعقیب شمېره","Tracking number"],note:["توضیحات","تشریح","Details"],nm:["نام","نوم","Name"],
  b1:["بسته را انتخاب کنید","بسته وټاکئ","Choose your package"],b1s:["خدمت را انتخاب کنید","خدمت وټاکئ","Choose the service"],b2:["معلومات لازم را بنویسید","اړین معلومات ولیکئ","Enter your details"],b3:["سفارش بدهید","فرمایش ورکړئ","Place your order"],
+ pickS:["بسته را انتخاب کنید","بسته وټاکئ","Choose a package"],pickV:["خدمت را انتخاب کنید","خدمت وټاکئ","Choose a service"],
  nopick:["هنوز چیزی انتخاب نشده است.","تر اوسه څه نه دي ټاکل شوي.","Nothing chosen yet."],needS:["چه کمکی لازم دارید؟ کوتاه بنویسید (اختیاری)","څه مرستې ته اړتیا لرئ؟ لنډ یې ولیکئ (اختیاري)","What do you need? Write it briefly (optional)"],
  cartN:["معلوماتی که در مرحلهٔ ۲ می‌نویسید در سبد ذخیره نمی‌شود. فورم سفارش آن را دوباره می‌پرسد.","هغه معلومات چې په ۲ پړاو کې یې لیکئ، په ټوکرۍ کې نه خوندي کېږي. د فرمایش فورمه یې بیا پوښتي.","The details from step 2 are not saved in the cart. The order form asks for them again."],
  chk:["این آیدی را دوباره دیدم و درست است:","دا آیډي مې بیا وکتله او سمه ده:","I checked this ID again and it is correct:"],chkE:["لطفاً آیدی را دوباره ببینید و تأیید کنید.","مهرباني وکړئ آیډي بیا وګورئ او تایید یې کړئ.","Please check the ID again and confirm it."],
@@ -209,12 +210,12 @@ HK.apps.push(D=>{const e=document.querySelector('[data-r^="buy:"]'),F=$('of');if
  const upd=()=>{const l=C.list(),ok=picked(),L=ok?l[0]:null;F.querySelectorAll('input[name=pk]').forEach(i=>i.checked=i.value===one.id+'|'+one.plan);
   C.draw($('xf1'),f=>f.s1,true);C.draw($('xf'),f=>!f.s1,true);$('dl').textContent=t(!one.id||C.has()?'moreD':'needS');
   const qk=L&&HK.cart.multi(one.id)?one.id+one.qty:'';if($('bq').dataset.k!==qk){$('bq').dataset.k=qk;$('bq').innerHTML=qk?`<div class="qr"><span class="lbl">${t('qty')}</span>${qtyBox(one.qty,0)}</div>`:''}
-  $('sr').innerHTML=L?sumRows(l):`<p class="small">${t('nopick')}</p>`;$('bf').innerHTML=L?HK.facts(L.s):'';$('cn').hidden=!(L&&(FX[one.id]||[]).length);
-  if(L)$('e1').textContent='';bar.querySelector('b').textContent=L?L.o?L.o.label:L.s.title:t('nopick');bar.querySelector('span').textContent=L?L.p?linePrice(L):t('askS'):'';
+  $('sr').innerHTML=L?sumRows(l):`<p class="small">${t('nopick')}</p>`;$('bf').innerHTML=L?HK.facts(L.s):'';$('cn').hidden=fin||!(L&&(FX[one.id]||[]).length);
+  if(L)$('e1').textContent='';bar.querySelector('b').textContent=L?L.o?L.o.label:L.s.title:t(T.some(x=>x.o)?"pickS":"pickV");bar.querySelector('span').textContent=L?L.p?linePrice(L):t('askS'):'';
   const xb=C.check(made);if(C.pay())$('e3').textContent='';if(made)C.result(!!L&&!xb.length&&!!C.pay());bar.hidden=fin};
  const need1=()=>{if(picked())return false;$('e1').textContent=t(T.some(x=>x.o)?HK.pkErr(T[0].s.id):'err');F.querySelector('input[name=pk]').focus();$('b1h').scrollIntoView({block:'start'});return true};
  const step3=()=>{if(need1())return;const xb=C.check(true);if(xb.length){C.focus(xb[0]);return}
-  if(!fin){fin=true;$('fin').hidden=false;$('bb').hidden=true;upd();$('cn').hidden=true;$('ph').focus({preventScroll:true});$('ph').scrollIntoView({block:'start'});return}
+  if(!fin){fin=true;$('fin').hidden=false;$('bb').hidden=true;upd();$('ph').focus({preventScroll:true});$('ph').scrollIntoView({block:'start'});return}
   if(!C.pay()){$('e3').textContent=t('payE');F.querySelector('input[name=pay]').focus();return}
   C.make();made=true;upd();$('go').focus()};
  F.addEventListener('input',e=>{const x=e.target;if(x.name==='pk'){const v=x.value.split('|');take(T.find(y=>y.s.id===v[0]&&(y.o?y.o.v:'')===v[1]))}C.input(e);upd()});
